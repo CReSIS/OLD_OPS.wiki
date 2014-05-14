@@ -30,3 +30,19 @@ This VM has CentOS Linux installed, a few additional packages, and the OPS git r
 `opsTests`
 
 * If all tests pass the OPS VM is provisioned and running. Finally you can make sure the GeoPortal is working by visiting [192.168.111.222](192.168.111.222) in your local computers browser.
+
+* To finish up the process enter the following commands in a new terminal (close all others):
+
+`sudo -i`
+`yum clean all`
+`history -c`
+`exit`
+`history -c`
+`exit`
+`shutdown -h now`
+
+* In Oracle VirtualBox VM Manager right-click on the bare VM and rename the VM.
+
+`ops-build-[yyyy-mm-dd]`
+
+* In Oracle VirtualBox VM Manager select `File > Export Appliance` and select the renamed VM. Select the `/cresis/scratch1/projects/ops/builds/[ouputName].ova` as the directory and OVF 1.0 as the format.
