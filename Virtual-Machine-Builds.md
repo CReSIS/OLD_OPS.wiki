@@ -2,4 +2,31 @@
 The OPS is distributed on pre-built VM's. These must be built when changes are made.
 
 ### Template VM
-The OPS template VM is called ops-bare.ova
+The OPS template VM is called ops-bare.ova and is located on /cresis/scratch1/projects/ops/builds/.
+
+This VM has CentOS Linux installed, a few additional packages, and the OPS git repo cloned locally.
+
+### Create a new build from the template VM
+* Import and boot the template VM
+* Open a terminal and enter the following code:
+
+`sudo -i`
+`yum update -y`
+`cd /vagrant && git pull`
+`reboot`
+
+* After the VM is rebooted log in and open the terminal, enter the following code:
+
+`sudo -i`
+`cd /vagrant`
+`sh conf/provisions.sh`
+
+* CURRENT ISSUE, a user with create permissions must manually be created. See:
+
+[createUserExample.py](https://github.com/CReSIS/OPS/blob/master/conf/tools/createUserExample.py)
+
+* After the VM is provisioned (30-40 minutes) you can check run the tests. Open MATLAB (cresis only) and run the following command:
+
+`opsTests`
+
+* If all tests pass the OPS VM is provisioned and running. Finally you can make sure the GeoPortal is working by visiting [192.168.111.222](192.168.111.222) in your local computers browser.
