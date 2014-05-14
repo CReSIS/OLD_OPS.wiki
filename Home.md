@@ -1,4 +1,7 @@
-Welcome to the OPS wiki!
+# Welcome to the OPS wiki!
+
+***
+
 
 [General User Information](https://github.com/CReSIS/OPS/wiki/General-User-Information)
 
