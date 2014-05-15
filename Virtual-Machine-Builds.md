@@ -21,6 +21,7 @@ This VM has CentOS Linux installed, a few additional packages, and the OPS git r
 `sudo -i`
 `cd /vagrant`
 `sh conf/provisions.sh`
+`reboot`
 
 You will be prompted for a database user/password. Accept the defaults be entering `admin` and `pubAdmin`. At some point you will be asked to accept 2 JAVA licence agreements. A `[MORE]` prompt will appear. You can use your space bar to skip to the YES/NO (hit it until you see YES/NO). Type `YES` for both. This is the last time you need to give input to the process.
 
