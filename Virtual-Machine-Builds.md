@@ -12,10 +12,9 @@ This VM has CentOS Linux installed, a few additional packages, and the OPS git r
 
 `sudo -i`
 `yum update -y`
-`cd /vagrant && git pull`
+`mkdir -p /vagrant && cd /vagrant`
+`git clone https://github.com/cresis/OPS.git .`
 `reboot`
-
-Note if you get any errors with the `git pull` you may need to execute (after `cd /vagrant`) `git checkout .` (don't forget the ".") to revert any changes in the local repository.
 
 * After the VM is rebooted log in and open the terminal, enter the following code:
 
