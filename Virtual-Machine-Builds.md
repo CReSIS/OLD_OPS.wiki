@@ -2,7 +2,7 @@
 The OPS is distributed on pre-built VM's. These must be built when changes are made.
 
 ### Template VM
-The OPS template VM is called ops-bare.ova and is located on /cresis/scratch1/projects/ops/builds/.
+The OPS template VM is called ops.base.ova and is located on /cresis/scratch1/projects/ops/builds/.
 
 This VM has CentOS Linux installed, a few additional packages, and the OPS git repo cloned locally.
 
@@ -14,6 +14,8 @@ This VM has CentOS Linux installed, a few additional packages, and the OPS git r
 `yum update -y`
 `cd /vagrant && git pull`
 `reboot`
+
+Note if you get any errors with the `git pull` you may need to execute (after `cd /vagrant`) `git checkout .` (don't forget the ".") to revert any changes in the local repository.
 
 * After the VM is rebooted log in and open the terminal, enter the following code:
 
