@@ -37,11 +37,11 @@ You will be prompted for a database user/password. Accept the defaults be enteri
 `history -c`
 `exit`
 `history -c`
-`exit`
+`sudo -i`
 `shutdown -h now`
 
 * In Oracle VirtualBox VM Manager right-click on the bare VM and rename the VM.
 
-`ops-build-[yyyy-mm-dd]`
+`ops.build.yyyy.mm.dd` (eg. "ops.build.2014.05.15")
 
 * In Oracle VirtualBox VM Manager select `File > Export Appliance` and select the renamed VM. Select the `/cresis/scratch1/projects/ops/builds/[ouputName].ova` as the directory and OVF 1.0 as the format.
