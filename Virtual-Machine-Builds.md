@@ -22,15 +22,13 @@ This VM has CentOS Linux installed, a few additional packages, and the OPS git r
 `cd /vagrant`
 `sh conf/provisions.sh`
 
-* CURRENT ISSUE, a user with create permissions must manually be created. See:
+You will be prompted for a database user/password. Accept the defaults be entering `admin` and `pubAdmin`.
 
-[createUserExample.py](https://github.com/CReSIS/OPS/blob/master/conf/tools/createUserExample.py)
+* CURRENT ISSUE, a user with create permissions must manually be created. See: [createUserExample.py](https://github.com/CReSIS/OPS/blob/master/conf/tools/createUserExample.py)
 
-* After the VM is provisioned (30-40 minutes) you can check run the tests. Open MATLAB (cresis only) and run the following command:
+* After the VM is provisioned (30-40 minutes) you can check run the tests. Open MATLAB (cresis only) and run the following command (you MUST create a privileged user on the VM first and log-in as that user): `opsTests`
 
-`opsTests`
-
-* If all tests pass the OPS VM is provisioned and running. Finally you can make sure the GeoPortal is working by visiting [192.168.111.222](192.168.111.222) in your local computers browser.
+* If all tests pass the OPS VM is provisioned and running. Finally you can make sure the GeoPortal is working by visiting [192.168.111.222](192.168.111.222) on your host machine (your computer, not the VM).
 
 * To finish up the process enter the following commands in a new terminal (close all others):
 
