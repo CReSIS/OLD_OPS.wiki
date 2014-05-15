@@ -41,7 +41,7 @@ You will be prompted for a database user/password. Accept the defaults be enteri
 `sudo -i`
 `shutdown -h now`
 
-* In Oracle VirtualBox VM Manager right-click on the bare VM and rename the VM.
+* In Oracle VirtualBox VM Manager right-click on the bare VM and rename the VM (in settings).
 
 `ops.build.yyyy.mm.dd` (eg. "ops.build.2014.05.15")
 
