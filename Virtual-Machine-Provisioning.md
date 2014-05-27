@@ -252,4 +252,167 @@ yum -y install geos-devel
 
 Pip and Yum are used to install all of the needed python packages.
 
-## NEXT
+## Install and Configure Django
+
+```
+# INSTALL DJANGO
+pip install Django==1.6.4
+
+# CREATE DIRECTORY AND COPY PROJECT
+mkdir -p /var/django/
+cp -rf /vagrant/conf/django/* /var/django/
+
+# GENERATE A NEW SECRET_KEY
+NEW_SECRET_KEY=$(cat /dev/urandom | tr -dc 'a-zA-Z0-9*^+()@' | fold -w 40 | head -n 1);
+echo $NEW_SECRET_KEY >> /etc/secret_key.txt
+
+# MODIFY THE DATABASE NAME
+sed -i "s,		'NAME': 'ops',		'NAME': '$dbName',g" /var/django/ops/ops/settings.py
+sed -i "s,		'USER': 'admin',		'USER': '$dbUser',,g" /var/django/ops/ops/settings.py
+```
+
+This section uses Pip to install a fixed version of Django, copy the CReSIS Django project into place, create and write a new secret key and modify the django settings.py file.
+
+```
+if [ $newDb -eq 1 ]; then
+
+	# SYNC THE DJANGO DEFINED DATABASE
+	python /var/django/$appName/manage.py syncdb --noinput 
+
+	# CREATE DATABASE VIEWS FOR CROSSOVER ERRORS
+	viewstr='psql -U postgres -d '$dbName' -c "CREATE VIEW app_crossover_errors AS WITH cx1 AS (SELECT cx.id, cx.angle, cx.geom,cx.point_path_1_id,cx.point_path_2_id, lp.layer_id, lp.twtt FROM app_crossovers cx LEFT JOIN app_layer_points lp ON cx.point_path_1_id=lp.point_path_id), cx2 AS (SELECT cx.id, cx.angle, cx.geom,cx.point_path_1_id,cx.point_path_2_id, lp.layer_id, lp.twtt FROM app_crossovers cx LEFT JOIN app_layer_points lp ON cx.point_path_2_id=lp.point_path_id) SELECT COALESCE(cx1.id,cx2.id) cross_id, COALESCE(cx1.angle,cx2.angle) angle, COALESCE(cx1.geom,cx2.geom) geom, COALESCE(cx1.layer_id,cx2.layer_id) layer_id, cx1.twtt twtt_1, cx2.twtt twtt_2,pp1.id point_path_1_id, pp2.id point_path_2_id, pp1.location_id, pp1.gps_time gps_time_1, pp2.gps_time gps_time_2, pp1.heading heading_1, pp2.heading heading_2, pp1.roll roll_1, pp2.roll roll_2, pp1.pitch pitch_1, pp2.pitch pitch_2, pp1.geom point_path_1_geom, pp2.geom point_path_2_geom, (SELECT name FROM app_frames WHERE id=pp1.frame_id) frame_1_name, (SELECT name FROM app_frames WHERE id=pp2.frame_id) frame_2_name, pp1.segment_id segment_1_id, pp2.segment_id segment_2_id, (SELECT name FROM app_seasons WHERE id=pp1.season_id) season_1_name, (SELECT name FROM app_seasons WHERE id=pp2.season_id) season_2_name, CASE WHEN COALESCE(cx1.layer_id,cx2.layer_id) IS NULL THEN NULL WHEN COALESCE(cx1.layer_id,cx2.layer_id) = 1 THEN ABS((ST_Z(pp1.geom) - cx1.twtt*299792458.0003452/2)) ELSE ABS((ST_Z(pp1.geom) - (SELECT twtt FROM app_layer_points WHERE layer_id=1 AND point_path_id = pp1.id)*299792458.0003452/2 - (cx1.twtt - (SELECT twtt FROM app_layer_points WHERE layer_id = 1 AND point_path_id = pp1.id))*299792458.0003452/2/sqrt(3.15))) END AS layer_elev_1, CASE WHEN COALESCE(cx1.layer_id,cx2.layer_id) IS NULL THEN NULL WHEN COALESCE(cx1.layer_id,cx2.layer_id) = 1 THEN ABS((ST_Z(pp2.geom) - cx2.twtt*299792458.0003452/2)) ELSE ABS((ST_Z(pp2.geom) - (SELECT twtt FROM app_layer_points WHERE layer_id=1 AND point_path_id = pp2.id)*299792458.0003452/2 - (cx2.twtt - (SELECT twtt FROM app_layer_points WHERE layer_id = 1 AND point_path_id = pp2.id))*299792458.0003452/2/sqrt(3.15))) END AS layer_elev_2 FROM cx1 FULL OUTER JOIN cx2 ON (cx1.id=cx2.id AND cx1.layer_id=cx2.layer_id) JOIN app_point_paths pp1 ON pp1.id=COALESCE(cx1.point_path_1_id,cx2.point_path_1_id) JOIN app_point_paths pp2 ON pp2.id=COALESCE(cx1.point_path_2_id,cx2.point_path_2_id) WHERE (cx1.layer_id IS NOT NULL OR cx2.layer_id IS NOT NULL);"'
+	eval ${viewstr//app/rds}
+	eval ${viewstr//app/snow}
+	eval ${viewstr//app/accum}
+	eval ${viewstr//app/kuband}
+
+fi
+```
+
+If a new database is being installed the syncdb command is called (creating the schema defined by Django in the database and creating all initial data (fixtures). And a crossover errors view is created for each application.
+
+## Bulk Data Loading
+
+```
+if [ $installPgData -eq 1 ]; then
+	fCount=$(ls -A /vagrant/data/postgresql/ | wc -l);
+	if [ $fCount -gt 1 ]; then
+		
+		# INSTALL pg_bulkload AND DEPENDENCIES
+		cd ~ && cp -f /vagrant/conf/software/pg_bulkload-3.1.5-1.pg93.rhel6.x86_64.rpm ./
+		cd ~ && cp -f /vagrant/conf/software/compat-libtermcap-2.0.8-49.el6.x86_64.rpm ./
+		yum install -y openssl098e;
+		rpm -Uvh ./compat-libtermcap-2.0.8-49.el6.x86_64.rpm;
+		rpm -ivh ./pg_bulkload-3.1.5-1.pg93.rhel6.x86_64.rpm;
+		rm -f compat-libtermcap-2.0.8-49.el6.x86_64.rpm && rm -f pg_bulkload-3.1.5-1.pg93.rhel6.x86_64.rpm
+		
+		# ADD pg_bulkload FUNCTION TO THE DATABASE
+		su postgres -c "psql -f /usr/pgsql-9.3/share/contrib/pg_bulkload.sql "$appName"";
+		
+		# LOAD INITIAL DATA INTO THE DATABASE
+		sh /vagrant/conf/bulkload/initdataload.sh
+	fi
+fi
+```
+
+This section optionally installs and bulkloads data using the pg_bulkload tool.
+
+## Constraints
+
+```
+psql -U postgres -d $dbName -c "ALTER TABLE rds_layer_points ADD UNIQUE (layer_id, point_path_id);ALTER TABLE accum_layer_points ADD UNIQUE (layer_id, point_path_id);ALTER TABLE snow_layer_points ADD UNIQUE (layer_id, point_path_id);ALTER TABLE kuband_layer_points ADD UNIQUE (layer_id, point_path_id);"
+```
+
+This code creates a unique constraint in the database for each applications layer points in an effort to prevent duplicates.
+
+## Apache Tomcat & GeoServer WAR
+
+```
+
+# INSALL APACHE TOMCAT
+yum install -y tomcat6
+
+# CONFIGURE TOMCAT6
+echo 'JAVA_HOME="/usr/java/jre1.8.0/"' >> /etc/tomcat6/tomcat6.conf
+echo 'JAVA_OPTS="-server -Xms512m -Xmx512m -XX:+UseParallelGC -XX:+UseParallelOldGC"' >> /etc/tomcat6/tomcat6.conf
+echo 'CATALINA_OPTS="-DGEOSERVER_DATA_DIR='$snfsBasePath'geoserver"' >> /etc/tomcat6/tomcat6.conf
+
+# MAKE THE EXTERNAL GEOSERVER DATA DIRECTORY (IF IT DOESNT EXIST)
+geoServerDataPath=$snfsBasePath"geoserver/"
+if [ ! -d $geoServerDataPath ]; then
+	mkdir -p $geoServerDataPath
+fi
+
+# EXTRACT THE OPS GEOSERVER DATA DIR TO THE DIRECTORY
+cp -rf /vagrant/conf/geoserver/geoserver/* $geoServerDataPath
+
+# GET THE GEOSERVER REFERENCE DATA
+if [ -f /vagrant/data/geoserver/geoserver.zip ]; then
+
+	unzip /vagrant/data/geoserver/geoserver.zip -d $geoServerDataPath"data/"
+
+else
+
+	# DOWNLOAD THE DATA PACK FROM CReSIS (MINIMAL LAYERS)
+	cd /vagrant/data/geoserver/ && wget https://ops.cresis.ku.edu/data/geoserver/geoserver.zip
+	
+	# UNZIP THE DOWNLOADED DATA PACK
+	unzip /vagrant/data/geoserver/geoserver.zip -d $geoServerDataPath"data/"
+
+fi
+
+# TEMPORARY HACK UNTIL THE GEOSERVER.ZIP STRUCTURE CHANGES
+mv $geoServerDataPath"data/geoserver/data/arctic" $geoServerDataPath"data/"
+mv $geoServerDataPath"data/geoserver/data/antarctic" $geoServerDataPath"data/"
+rm -rf $geoServerDataPath"data/geoserver/"
+
+# COPY THE GEOSERVER WAR TO TOMCAT
+cp /vagrant/conf/geoserver/geoserver.war /var/lib/tomcat6/webapps
+
+# SET OWNERSHIP/PERMISSIONS OF GEOSERVER DATA DIRECTORY
+chmod -R u=rwX,g=rwX,o=rX $geoServerDataPath
+chown -R tomcat:tomcat $geoServerDataPath
+
+# START APACHE TOMCAT
+service tomcat6 start
+```
+
+In this section Apache Tomcat 6 (tomcat6) is installed and configured for the custom JAVA installation. The custom geoserver data directory is copied into place and the correct permissions set. The GeoServer reference data is also downloaded and unzipped.
+
+## GeoPortal
+
+```
+cp -rf /vagrant/conf/geoportal/* /var/www/html/ # COPY THE APPLICATION
+
+# WRITE THE BASE URL TO app.js
+# sed -i "s,	 baseUrl: ""http://192.168.111.222"",	 baseUrl: ""$serverName"",g" /var/www/html/app.js
+
+# CREATE AND CONFIGURE ALL THE OUTPUT DIRECTORIES
+mkdir -m 777 -p $snfsBasePath"data/csv/"
+mkdir -m 777 -p $snfsBasePath"data/kml/"
+mkdir -m 777 -p $snfsBasePath"data/mat/"
+mkdir -m 777 -p $snfsBasePath"datapacktmp/"
+mkdir -m 777 -p  $snfsBasePath"data/datapacks/"
+mkdir -m 777 -p $snfsBasePath"data/reports/"
+mkdir -m 777 -p /var/profile_logs/txt/
+```
+
+This section copies the GeoPortal configuration and sets up output directories. It also makes sure the URL is correctly set in app.js for the GeoPortal.
+
+## Final Setups
+
+```
+# APACHE HTTPD
+service httpd start
+chkconfig httpd on
+
+# POSTGRESQL
+service postgresql-9.3 start
+chkconfig postgresql-9.3 on
+
+# APACHE TOMCAT
+service tomcat6 start
+chkconfig tomcat6 on
+```
+
+This section makes sure the web, web application, and database server are always on and start on any reboot. Finally the system is updated and your good to go.
