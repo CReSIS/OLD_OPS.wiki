@@ -18,9 +18,14 @@
 
 [GeoServer Basics](GeoServer-Basics)
 
-## MATLAB Documentation
-
 ## Database Documentation
+
+[Database Basics](Database-Basics)
 
 ## CentOS Documentation
 
+[CentOS Basics](CentOS-Basics)
+
+## MATLAB Documentation
+
+See the [OSP-MATLAB](https://github.com/CReSIS/OPS-MATLAB) repo for more information. Each function has it's own MATLAB help documentation.
