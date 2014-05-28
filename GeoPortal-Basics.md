@@ -35,3 +35,7 @@ OPS-GEOPORTAL/
 `app/store/` this directory contains all of the stores. Stores are where data is contained, accessed, manipulated, and saved throughout the application. Stores can use AJAX to get data, contain hard-coded fixed data, or use other means of retrieving data via the web.
 
 `app/view` this directory contains all of the views. Views deifne how the application is visually laid out. In some cases (for example the arctic/antarctic maptab views) the logic is contained in the view itself. Having logic in a view is not following MVC exactly but GeoExt + Ext makes this difficult to do sometimes.
+
+`ext/` `geoext/` `ol/` are the library source directories. They contain the raw source code for the libraries downloaded directly from the web. No modifications are generally made in these directories.
+
+`ol-custom/` is the OPS custom built ol (OpenLayers) library which essentially is a subset of the complete ol source code, but only the pieces the OPS GeoPortal needs/uses. This allows it to load fast. (More Information Here)[http://docs.openlayers.org/library/deploying.html]
