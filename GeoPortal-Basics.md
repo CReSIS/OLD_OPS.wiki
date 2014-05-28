@@ -22,7 +22,6 @@ OPS-GEOPORTAL/
    geoext/
    ol/
    ol-custom/
-   app.js
    opsBuildPortal.py
 ```
 
@@ -36,6 +35,12 @@ OPS-GEOPORTAL/
 
 `app/view` this directory contains all of the views. Views deifne how the application is visually laid out. In some cases (for example the arctic/antarctic maptab views) the logic is contained in the view itself. Having logic in a view is not following MVC exactly but GeoExt + Ext makes this difficult to do sometimes.
 
+`app/Application.js` is the primary JS file that defines all of the pieces of the Application. Take a look at the file, it is self-explanatory. Make sure to add things here is you create new views/controllers/models/stores.
+
+`app/Global.js` is a custom file for the OPS-GeoPortal that contains the baseURL for all subsequent requests. Make sure this gets edited in the build (or before the build) to match the system url you are building for.
+
 `ext/` `geoext/` `ol/` are the library source directories. They contain the raw source code for the libraries downloaded directly from the web. No modifications are generally made in these directories.
 
-`ol-custom/` is the OPS custom built ol (OpenLayers) library which essentially is a subset of the complete ol source code, but only the pieces the OPS GeoPortal needs/uses. This allows it to load fast. (More Information Here)[http://docs.openlayers.org/library/deploying.html]
+`ol-custom/` is the OPS custom built ol (OpenLayers) library which essentially is a subset of the complete ol source code, but only the pieces the OPS GeoPortal needs/uses. This allows it to load fast. [More Information Here](http://docs.openlayers.org/library/deploying.html)
+
+`opsBuildPortal.py` this python script is used to create new builds of the source code found in `app/`. For more details on this see (GeoPortal-Build-Process)[GeoPortal-Build-Process]
