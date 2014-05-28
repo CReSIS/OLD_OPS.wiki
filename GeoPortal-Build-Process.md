@@ -99,3 +99,7 @@ logFileObj.close()
 ```
 
 This section writes the log entry.
+
+## Deploying a Build
+
+Once a build is complete it is located in `build/[production/testing]/OPS/*` Everything under the OPS/ directory is what you want to copy to the OPS project (PRODUCTION ONLY) or your local VM (TESTING).
