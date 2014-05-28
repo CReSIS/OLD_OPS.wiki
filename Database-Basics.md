@@ -7,3 +7,7 @@
 As root enter `su postgres -c "psql ops"` to access the PSQL command-line interface. From here you can enter SQL directly on the database. (DO SO CAUTIOUSLY)
 
 Enter `\q` to quit PSQL.
+
+## ER Diagram
+
+![](https://www.lucidchart.com/publicSegments/view/538616a8-c4d0-47cf-afdb-70e50a00492b/image.png)
