@@ -13,3 +13,44 @@ cd /vagrant
 git pull
 sh conf/tools/updateDjangoProject.sh
 ````
+
+## Django Directory Structure
+
+```
+django/
+   ops/
+      rds/
+         fixtures/
+            initial_data.json
+         __init__.py
+         models.py
+      accum/
+         fixtures/
+            initial_data.json
+         __init__.py
+         models.py
+      snow/
+         fixtures/
+            initial_data.json
+         __init__.py
+         models.py
+      kuband/
+         fixtures/
+            initial_data.json
+         __init__.py
+         models.py
+      opsuser/
+         __init__.py
+         models.py
+      ops/
+         __init__.py
+         authip.py
+         monitor.py
+         settings.py
+         urls.py
+         utility.py
+         views.py
+         wsgi.py
+      manage.py
+```
+
