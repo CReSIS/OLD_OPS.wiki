@@ -1,4 +1,4 @@
-The Django project is the brains of the OPS server. It's what controls all of the functionality (not including map generation) on the OPS server.
+The Django project is the brains of the OPS server. It's what controls all of the functionality (not including map generation) on the OPS server. Any Django tests/tools should be run in the Virtual Environment on the OPS server (especially manage.py, see below).
 
 ## Django Paths
 
