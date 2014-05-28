@@ -16,7 +16,7 @@
 
 ## MATLAB Documentation
 
-## Database Documentation (PostgreSQL PostGIS)
+## Database Documentation
 
 ## CentOS Documentation
 
