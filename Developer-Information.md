@@ -16,6 +16,8 @@
 
 ## GeoServer Documentation
 
+[GeoServer Basics](GeoServer-Basics)
+
 ## MATLAB Documentation
 
 ## Database Documentation
