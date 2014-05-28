@@ -12,6 +12,8 @@
 
 ## Django Documentation
 
+[Django Basics](Django-Basics)
+
 ## GeoServer Documentation
 
 ## MATLAB Documentation
