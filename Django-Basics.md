@@ -10,5 +10,6 @@ To copy a new version of the Django project from the repo to the server enter th
 
 ```bash
 cd /vagrant
+git pull
 sh conf/tools/updateDjangoProject.sh
 ````
