@@ -63,10 +63,10 @@ Add `'opsuser',` to `INSTALLED_APPS`
 
 Creating users is simple, however eventually a user-management interface of some sort will be needed. Follow these steps:
 
-1. Become user root (`sudo -i`)
+1. Become user root `sudo -i`
 2. Activate the virtual environment `source /usr/bin/venv/bin/activate`
 3. Start the Django shell `python /var/django/ops/mange.py shell`
-4. Modify the following code (set username,email,password) and paste into the Django shell.
+4. Modify the following code (set username,email,password) and paste into the Django shell. You can also edit the default permissions if you want to. The permissions shown are for a default CReSIS internal data user.
 
 ```python
 from django.contrib.auth.models import User
@@ -100,4 +100,21 @@ userProfile.seasonRelease = True
 userProfile.save()
 ```
 
+To add/remove permissions from an existing user you can execute the following commands in the Django shell:
+
+```python
+from django.contrib.auth.models import User
+
+userObj = User.objects.get(username_exact='ENTERNAMEHERE')
+userProf = userObj.get_profile()
+
+# TO ADD SOMETHING
+userProf.rds_layer_groups.add(SOMEGROUPID)
+
+# TO REMOVE SOMETHING
+userProf.rds_layer_groups.delete(SOMEGROUPID)
+
+# TO SAVE CHANGES
+userProf.save()
+```
 ## Basic Authentication Example
