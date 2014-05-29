@@ -16,9 +16,13 @@
 
 [Django Basics](Django-Basics)
 
+[Django Authentication Basics](Django-Authentication-Basics)
+
 ## GeoServer Documentation
 
 [GeoServer Basics](GeoServer-Basics)
+
+[GeoServer Examples](GeoServer-Examples)
 
 ## Database Documentation
 
