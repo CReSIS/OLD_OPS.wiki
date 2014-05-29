@@ -53,6 +53,11 @@ class UserProfile(models.Model):
 
 This file defines an additional schema in the database for a user profile. Note the last line `post_save.connect(create_profile, sender=User)` which tells Django to create a new profile with a 1-1 relationship with a Django user each time a new user is created.
 
+In settings.py we need to add the following:
+
+Add the line `AUTH_PROFILE_MODULE = 'opsuser.UserProfile'`
+Add `'opsuser',` to `INSTALLED_APPS`
+
 ## Creating & Editing Users
 
 ## Basic Authentication Example
