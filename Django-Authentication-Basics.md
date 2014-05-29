@@ -56,8 +56,48 @@ This file defines an additional schema in the database for a user profile. Note 
 In settings.py we need to add the following:
 
 Add the line `AUTH_PROFILE_MODULE = 'opsuser.UserProfile'`
+
 Add `'opsuser',` to `INSTALLED_APPS`
 
 ## Creating & Editing Users
+
+Creating users is simple, however eventually a user-management interface of some sort will be needed. Follow these steps:
+
+1. Become user root (`sudo -i`)
+2. Activate the virtual environment `source /usr/bin/venv/bin/activate`
+3. Start the Django shell `python /var/django/ops/mange.py shell`
+4. Modify the following code (set username,email,password) and paste into the Django shell.
+
+```python
+from django.contrib.auth.models import User
+
+# set new user properties
+userName=''
+userEmail=''
+userPassword=''
+
+# create the new user
+newUser = User.objects.create_user(userName, userEmail, userPassword)
+
+# get the new users profile
+userProfile = newUser.get_profile()
+
+# set the user profile options (example for cresis superuser)
+userProfile.rds_layer_groups = [1,2]
+userProfile.accum_layer_groups = [1,2]
+userProfile.kuband_layer_groups = [1,2]
+userProfile.snow_layer_groups = [1,2]
+userProfile.rds_season_groups = [1,2]
+userProfile.accum_season_groups = [1,2]
+userProfile.kuband_season_groups = [1,2]
+userProfile.snow_season_groups = [1,2]
+userProfile.layerGroupRelease = True
+userProfile.bulkDeleteData = True
+userProfile.createData = True
+userProfile.seasonRelease = True
+
+# save the user profile
+userProfile.save()
+```
 
 ## Basic Authentication Example
