@@ -1,3 +1,5 @@
+[Official Django Documentation](https://docs.djangoproject.com/en/1.6/)
+
 The Django project is the brains of the OPS server. It's what controls all of the functionality (not including map generation) on the OPS server. Any Django tests/tools should be run in the Virtual Environment on the OPS server (especially manage.py, see below).
 
 ## Django Paths
@@ -78,7 +80,11 @@ There are a few more files in the ops/ops directory but they are not very import
 
 # Django manage.py
 
+You must have the Virtual Environment activated `source /usr/bin/venv/bin activate`
+
 The file manage.py allows you to manage the Django application. Below are some of the useful functions.
+
+`python /var/django/ops/mange.py shell` This will open a python shell with all Django modules added to the path.
 
 `python /var/django/ops/mange.py syncdb` This runs the database synchronization and actually creates the full structure defined by Django models in the database defined in settings.py.
 
