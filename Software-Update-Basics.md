@@ -16,6 +16,8 @@ Updating ANY software intalled with Python is simple:
 
 `pip install --upgrade [PACKAGE]`
 
+[Some Docs](https://pypi.python.org/pypi/pip)
+
 Generally no reboot is needed on python upgrades.
 
 ## Software Upgrade Warnings
