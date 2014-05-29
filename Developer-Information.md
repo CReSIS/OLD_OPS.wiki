@@ -6,6 +6,10 @@
 
 [Virtual Machine Provisioning](Virtual-Machine-Provisioning)
 
+## Updating Software
+
+[Software Update Basics](Software-Update-Basics)
+
 ## GeoPortal Documentation
 
 [GeoPortal Basics](GeoPortal-Basics)
