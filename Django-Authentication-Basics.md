@@ -118,3 +118,18 @@ userProf.rds_layer_groups.delete(SOMEGROUPID)
 userProf.save()
 ```
 ## Basic Authentication Example
+
+An example would be to check if a user is allowed to create data. From createPath in views.py:
+
+```python
+models,data,app,cookies = utility.getInput(request) # get the input and models
+	
+userProfileObj,status = utility.getUserProfile(cookies)
+if status:
+	if not userProfileObj.createData:
+		return utility.response(0,'ERROR: USER NOT AUTHORIZED TO CREATE DATA.',{})
+else:
+	return utility.response(0,userProfileObj,{});
+```
+
+The cookies (from whatever client, see `getData` in utility.py) are retrieved in the call to `getInput`. Then the function `getUserProfile(cookies)` is used to retrieve the user profile object. At that point it's just logical checks against permissions.
