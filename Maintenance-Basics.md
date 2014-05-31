@@ -35,7 +35,7 @@ To start the server:
 service postgresql-9.3 start
 service tomcat6 start
 service httpd start
-``
+```
 
 ## Why are they different?
 
