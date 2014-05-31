@@ -16,7 +16,7 @@ To start the server:
 /usr/pgsql-9.3/bin/pg_ctl start -D /cresis/snfs1/web/ops/pgsql/9.3
 service tomcat6 start
 service httpd start
-``
+```
 
 ## OPS2
 
