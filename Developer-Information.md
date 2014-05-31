@@ -10,6 +10,10 @@
 
 [Software Update Basics](Software-Update-Basics)
 
+## Maintenance Procedures
+
+[Maintenance Basics](Maintenance-Basics)
+
 ## GeoPortal Documentation
 
 [GeoPortal Basics](GeoPortal-Basics)
