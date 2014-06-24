@@ -23,7 +23,11 @@ This VM has CentOS Linux installed, a few additional packages, and the OPS git r
 `sh conf/provisions.sh`
 `reboot`
 
-You will be prompted for a database user/password. Accept the defaults be entering `admin` and `pubAdmin`. At some point you will be asked to accept 2 JAVA licence agreements. A `[MORE]` prompt will appear. You can use your space bar to skip to the YES/NO (hit it until you see YES/NO). Type `YES` for both. This is the last time you need to give input to the process.
+You will be prompted for a database user/password. Accept the defaults be entering `admin` and `pubAdmin`. At some point you will be asked to accept 2 JAVA licence agreements. A `[MORE]` prompt will appear. You can use your space bar to skip to the YES/NO (hit it until you see YES/NO). Type `YES` for both. 
+
+Next, you will be prompted to add django admins. There can be zero or more admins that will be emailed error information if/when django encounters errors. It is recommended that at least one person be on the admin list to receive and deal with such errors.
+
+Finally, you will be asked if django should operate in debug mode. The answer to this question should always be 'no' in a production environment. If working in a development environment, however, activating django's debug mode may provide insight to errors encountered during development. This is the last time you need to give input to the process.
 
 * CURRENT ISSUE, a user with create permissions must manually be created. See: [createUserExample.py](https://github.com/CReSIS/OPS/blob/master/conf/tools/createUserExample.py)
 
