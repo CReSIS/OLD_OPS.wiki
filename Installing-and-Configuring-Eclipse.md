@@ -33,8 +33,13 @@ $ECLIPSE_HOME/eclipse $*
 Pydev is a plugin for Eclipse that enables Python and Django projects. 
 
 1) From the toolbar, navigate to Help->Install New Software...
+
 2) Click 'Add' next to the 'Work with' and enter `PyDev` for name and `http://pydev.org/updates` for location.
+
 3) Check the 'PyDev' selection box after it appears and click Next.
+
 4) Select PyDev for Eclipse and click Next.
+
 5) Accept the terms of the license agreement and click Finish. When a 'Selection Needed' box appears, check the box next to 'Brainwy Softward; PyDev; Brainwy' and press OK.
+
 6) Restart eclipse when prompted. 
