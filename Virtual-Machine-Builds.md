@@ -29,6 +29,8 @@ Next, you will be prompted to add django admins. There can be zero or more admin
 
 Finally, you will be asked if django should operate in debug mode. The answer to this question should always be 'no' in a production environment. If working in a development environment, however, activating django's debug mode may provide insight to errors encountered during development. This is the last time you need to give input to the process.
 
+* If one wants to have the eclipse IDE pre-installed and configured for the build, follow [these instructions](https://github.com/CReSIS/OPS/wiki/Installing-and-Configuring-Eclipse).
+
 * CURRENT ISSUE, a user with create permissions must manually be created. See: [createUserExample.py](https://github.com/CReSIS/OPS/blob/master/conf/tools/createUserExample.py)
 
 * After the VM is provisioned (30-40 minutes) you can check run the tests. Open MATLAB (cresis only) and run the following command (you MUST create a privileged user on the VM first and log-in as that user): `opsTests`
