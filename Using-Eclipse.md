@@ -20,7 +20,11 @@ python manage.py shell
 
 ## Debugging in Eclipse
 Use the Debug perspective for debugging.
-* The 'Console' View in the Debug perspective shows output, notices and warnings/errors. One can add a new console by pressing the 'Open Console' button at the upper left side of the Console view. 
-..* The PyDev console can be used to enter python code (use of the Django shell is recommended - see above).
-..* A Debug console can be opened during a debugging session. This will allow one to enter commands within the context of the currently running process. 
+
+* The 'Console' View in the Debug perspective shows output, notices and warnings/errors. One can add a new console by pressing the 'Open Console' button at the upper left side of the Console view. The PyDev console can be used to enter python code (use of the Django shell is recommended - see above). A Debug console can be opened during a debugging session. This will allow one to enter commands within the context of the currently running process. 
+* The other Debug perspective views provide important information on the status of a debugging session. The 'Variables' view, for example, shows what variables have been initialized and the values they have at any given time. Use `Window -> Show View` to customize what views are shown in a perspective.
+
+
+## Using the Remote Debugger in Eclipse
+Coming soon!
 
