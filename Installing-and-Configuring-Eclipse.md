@@ -1,4 +1,4 @@
-Eclipse is an integrated development environment that can be useful for editing and debugging the OPS Django application. This page is intended to be a guide for setting up Eclipse in the OPS development VMs. For information on how to use eclipse, see the "Using Eclipse" page (not available yet). 
+Eclipse is an integrated development environment that can be useful for editing and debugging the OPS Django application. This page is intended to be a guide for setting up Eclipse in the OPS development VMs. For information on how to use eclipse, see [Using Eclipse](https://github.com/CReSIS/OPS/wiki/Using-Eclipse). 
 
 ## Downloading and installing Eclipse
 1) Download the latest version of eclipse with firefox [here](http://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/luna/R/eclipse-standard-luna-R-linux-gtk-x86_64.tar.gz&r=1).
@@ -77,4 +77,4 @@ Pydev is a plugin for Eclipse that enables Python and Django projects.
 
 16) Right-Click the OPS project again and go to Properties. Select the PyDev-Django properties and put `manage.py` for Django manage.py and `ops.settings` for Django settings module. Press 'Apply' and then 'OK.'
 
-17) Eclipse and PyDev are now configured to recognize the OPS project as a Django application. See the 'Using Eclipse' page for more information on how to effectively use Eclipse with OPS (Not available yet).
+17) Eclipse and PyDev are now configured to recognize the OPS project as a Django application. See the [Using Eclipse](https://github.com/CReSIS/OPS/wiki/Using-Eclipse) page for more information on how to effectively use Eclipse with OPS (Not available yet).
