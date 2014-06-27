@@ -17,3 +17,10 @@ source /usr/bin/venv/bin/activate
 python manage.py shell
 ```
 * One can save custom manage.py commands by right clicking the OPS project in the PyDev package Explorer and using the `Django ->  Custom command` interface. This makes executing frequent manage.py commands a snap. [Here](https://docs.djangoproject.com/en/1.6/ref/django-admin/#available-commands) are the Django manage.py commands.
+
+## Debugging in Eclipse
+Use the Debug perspective for debugging.
+* The 'Console' View in the Debug perspective shows output, notices and warnings/errors. One can add a new console by pressing the 'Open Console' button at the upper left side of the Console view. 
+* * The PyDev console can be used to enter python code (use of the Django shell is recommended - see above).
+* * A Debug console can be opened during a debugging session. This will allow one to enter commands within the context of the currently running process. 
+
