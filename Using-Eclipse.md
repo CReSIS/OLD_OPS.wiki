@@ -3,13 +3,13 @@ Eclipse is an Integrated Development Environment (IDE) that can be used to write
 In addition to this page, please consult the [PyDev](http://pydev.org/manual.html) and [Eclipse] (http://help.eclipse.org/luna/index.jsp) documentation for how to use eclipse with Python code.
 
 ***
-[Getting started with eclipse](getting-started-with-eclipse)
+[Getting started with eclipse](https://github.com/CReSIS/OPS/wiki/Using-Eclipse#getting-started-with-eclipse)
 
-[Using Eclipse with the OPS Django project](using-eclipse-with-the-ops-django-project)
+[Using Eclipse with the OPS Django project](https://github.com/CReSIS/OPS/wiki/Using-Eclipse#using-eclipse-with-the-ops-django-project)
 
-[Debugging in Eclipse](debugging-in-eclipse)
+[Debugging in Eclipse](https://github.com/CReSIS/OPS/wiki/Using-Eclipse#debugging-in-eclipse)
 
-[Remote Debugging](remote-debugging)
+[Remote Debugging](https://github.com/CReSIS/OPS/wiki/Using-Eclipse#remote-debugging)
 ***
 
 ## Getting started with eclipse
