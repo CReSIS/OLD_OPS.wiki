@@ -4,7 +4,7 @@ Information to be aware of:
 
 1) The createPath view is logged by python to /cresis/snfs1/web/ops2/django_logs/createPath.log. This log can be used to monitor progress and track down potential inefficiencies during large path insertions. Currently, the createPath.log is cleared on the 1st of every month.
 
-2) The debugView.py script located in the /var/django/ops/ops/ directory can be used to debug views on the server line-by-line using an IDE such as eclipse. See the [Using Eclipse](https://github.com/CReSIS/OPS/wiki/Using-Eclipse) page for more information.
+2) The debugView.py script located in the /var/django/ops/ops/ directory can be used to debug views on the server line-by-line using an IDE such as eclipse. See the [Using Eclipse - Debugging in Eclipse](https://github.com/CReSIS/OPS/wiki/Using-Eclipse#debugging-in-eclipse) page for more information.
 
 3) The Pydev plugin for eclipse provides a method of remote debugging code running on the server. Please see [Using Eclipse - Remote Debugging](https://github.com/CReSIS/OPS/wiki/Using-Eclipse#remote-debugging) for more information. 
 
