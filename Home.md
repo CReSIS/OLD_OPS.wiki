@@ -5,7 +5,7 @@
 
 ## [Developer Information](https://github.com/CReSIS/OPS/wiki/Developer-Information)
 
-##### [Virtual Machine Documentation](virtual-machine-documentation)
+##### [Virtual Machine Documentation](https://github.com/CReSIS/OPS/wiki/Developer-Information#virtual-machine-documentation)
 ##### [Updating Software](https://github.com/CReSIS/OPS/wiki/Developer-Information#updating-software)
 ##### [Maintenance Procedures](https://github.com/CReSIS/OPS/wiki/Developer-Information#maintenance-procedures)
 ##### [GeoPortal Documentation](https://github.com/CReSIS/OPS/wiki/Developer-Information#geoportal-documentation)
