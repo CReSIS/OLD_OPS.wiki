@@ -5,7 +5,7 @@ Eclipse is an integrated development environment that can be useful for editing 
 
 2) Enter the following lines of code in a terminal:
 ```bash
-tar -zxf eclipse*.tar.gz -C /opt 
+tar -zxf /home/ops/Downloads/eclipse*.tar.gz -C /opt 
 chmod -R +r /opt/eclipse
 touch /usr/bin/eclipse
 chmod 755 /usr/bin/eclipse
