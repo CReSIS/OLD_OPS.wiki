@@ -44,7 +44,7 @@ Use the Debug perspective for debugging.
 # =========================================================================================
 ```
 
-## Using the Remote Debugger in Eclipse
+## Remote Debugging
 
 * The PyDev plugin for Eclipse includes a Python module called pydevd. The pydevd module provides a means of debugging a script running on a server (known as remote debugging). In this case, one can use calls to pydevd in the OPS django application to do line-by-line debugging of code initiated by an external http request from MATLAB. This is especially useful in cases where a MATLAB script makes multiple calls to the OPS and debugging with the debugView.py method requires frequent, new, and potentially long json strings. 
 
