@@ -47,7 +47,23 @@ Use the Debug perspective for debugging.
 ## Using the Remote Debugger in Eclipse
 [Useful page on how to set up remote debugging.](http://blueprintforge.com/blog/2012/01/16/remote-debugging-django-mod-wsgi-applications/) 
 
-The PyDev plugin for Eclipse includes a Python module called pydevd. The pydevd module provides a means of debugging a script running on a server (known as remote debugging). In this case, one can use calls to pydevd in the OPS django application to do line-by-line debugging of code initiated by an external http request from MATLAB. This is especially useful in cases where a MATLAB script makes multiple calls to the OPS and debugging with the debugView.py method is by the need to frequently provide new and potentially long json strings. 
+* The PyDev plugin for Eclipse includes a Python module called pydevd. The pydevd module provides a means of debugging a script running on a server (known as remote debugging). In this case, one can use calls to pydevd in the OPS django application to do line-by-line debugging of code initiated by an external http request from MATLAB. This is especially useful in cases where a MATLAB script makes multiple calls to the OPS and debugging with the debugView.py method requires frequent, new, and potentially long json strings. 
+
+* NOTE: Remote debugging is not considered safe for production environments and should therefore only be used on the OPS development VMs. If debugging must occur in a development environment, the use of debugView.py should be used with caution. 
+
+* Remote debugging requires some setup before debugging can occur and cleanup after debugging is complete. The manageRemoteDebugger.sh tool can be used to aid in this process and can be found in the /vagrant/conf/tools/ directory. One should run the manageRemoteDebugger tool before and after a remote debugging session.
+
+To start remote debugging in eclipse, the following steps should be taken: 
+
+1.  Run the following script, choosing the 'Start Remote Debugger' option and following the instructions provided: `sh manageRemoteDebugger.sh`
+
+2. Add `import pydevd` to whatever file is to be debugged. 
+
+3. Add `pydevd.settrace()` before the line you wish to have the debugger stop (sets a breakpoint). 
+
+4. Send a request to the server from MATLAB or other external application. The process will hang wherever the `pydevd.settrace()` call is placed. 
+
+5. Debug within the Eclipse debug perspective!
 
 More coming soon!
 
