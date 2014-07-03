@@ -27,6 +27,8 @@
 
 [Django Authentication Basics](Django-Authentication-Basics)
 
+[Debugging Django](https://github.com/CReSIS/OPS/wiki/Debugging-Django)
+
 ## GeoServer Documentation
 
 [GeoServer Basics](GeoServer-Basics)
