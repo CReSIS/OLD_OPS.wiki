@@ -46,3 +46,8 @@
 ## MATLAB Documentation
 
 See the [OSP-MATLAB](https://github.com/CReSIS/OPS-MATLAB) repo for more information. Each function has it's own MATLAB help documentation.
+
+## Eclipse Documentation
+
+[Installing and Configuring Eclipse](Installing-and-Configuring-Eclipse)
+[Using Eclipse](Using-Eclipse)
