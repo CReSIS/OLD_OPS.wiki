@@ -19,6 +19,7 @@ Enter `\q` to quit PSQL.
 ## Database Backup
 
 Firstly, stop the server:
+
 sudo -i
 
 service httpd stop
@@ -30,6 +31,7 @@ service postgresql-9.3 stop
 Then, contact IT to back up the folder and everything below that located at /cresis/snfs1/web/ops.
 
 Finally, start the server:
+
 service postgresql-9.3 start
 
 service tomcat6 start
