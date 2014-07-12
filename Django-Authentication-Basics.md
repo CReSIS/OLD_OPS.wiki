@@ -61,7 +61,7 @@ Add `'opsuser',` to `INSTALLED_APPS`
 
 ## Creating & Editing Users
 
-Creating users is simple, however eventually a user-management interface of some sort will be needed. Follow these steps:
+Creating users is simple. One can use the createUser() view or follow the procedure outlined below:
 
 1. Become user root `sudo -i`
 2. Activate the virtual environment `source /usr/bin/venv/bin/activate`
@@ -100,7 +100,7 @@ userProfile.seasonRelease = True
 userProfile.save()
 ```
 
-To add/remove permissions from an existing user you can execute the following commands in the Django shell:
+To add/remove permissions from an existing user, root users can use the alterUserPermissions() view. Administrators can also execute the following commands in the Django shell:
 
 ```python
 from django.contrib.auth.models import User
