@@ -29,6 +29,8 @@
 
 [Debugging Django](Debugging-Django)
 
+[OPS tests](OPS-tests)
+
 ## GeoServer Documentation
 
 [GeoServer Basics](GeoServer-Basics)
