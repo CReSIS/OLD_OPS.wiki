@@ -22,7 +22,7 @@ Tests are used to ensure the application functions without returning explicit er
 ## How to add new tests
 New tests should be defined in `/var/django/ops/opsTests.py` when new views are added. It may also be necessary to alter existing tests if an existing view is altered dramatically or new functionality introduced. 
 
-New tests should follow approximately the same pattern as existing tests:
+New tests should follow approximately the same pattern as existing tests. A test for the deleteLayer() view is shown below:
 
 ```python
 def test_deleteLayer(self):
@@ -30,7 +30,7 @@ def test_deleteLayer(self):
 	jsonStr = '{ "properties": { "lyr_name": "fixtureTest" } }'
 	
 	#Create the request from the above app & jsonStr
-	request = self.factory.post('delete/Llyer',{'app':'rds','data':jsonStr})
+	request = self.factory.post('delete/Layer',{'app':'rds','data':jsonStr})
 	#Get the response
 	response = self.views.deleteLayer(request)
 	
@@ -38,5 +38,9 @@ def test_deleteLayer(self):
 	self.checkStatus(response)
 ```
 
+* A test database is created at the beginning of testing and is freshly populated with data defined in `/var/django/ops/opsTests/testFixtures.json` for each test. All data is cleared from the test database at the conclusion of each test, thus ensuring that each test is independent.
+
+* The checkStatus() function checks for good server (200) and OPS (1) response statuses from the view being tested. If either does not pass the check, an error is logged to the terminal. Note, therefore, that the most simple test one can define is one that makes sure a view executed without any explicit errors. More sophisticated testing should be implemented if one wishes to ensure a response has the correct result given known input.
+ 
 ## More
 * More coming soon!
