@@ -41,12 +41,16 @@ django/
             initial_data.json
          __init__.py
          models.py
+      opsTests/
+         testFixtures.json
+         testOps.py
       opsuser/
          __init__.py
          models.py
       ops/
          __init__.py
          authip.py
+         debugView.py
          monitor.py
          settings.py
          urls.py
