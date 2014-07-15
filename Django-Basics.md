@@ -94,7 +94,7 @@ The file manage.py allows you to manage the Django application. Below are some o
 
 `python /var/django/ops/manage.py syncdb` This runs the database synchronization and actually creates the full structure defined by Django models in the database defined in settings.py.
 
-`python /var/django/ops/manage.py test /var/django/ops/opsTests/` will run all of the tests defined in the `/var/django/ops/opsTests/testOps.py` file.
+`python /var/django/ops/manage.py test /var/django/ops/opsTests/` will run all of the tests defined in the `/var/django/ops/opsTests/testOps.py` file. More information about automated testing can be found [here](https://github.com/CReSIS/OPS/wiki/OPS-tests)
 
 `python /var/django/ops/manage.py flush` DO NOT RUN THIS IN PRODUCTION!!! This command completely wipes the database and returns it to the a state directly after the syncdb command was originally run.
 
