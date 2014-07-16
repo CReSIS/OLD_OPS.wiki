@@ -64,6 +64,7 @@ Tests are used to ensure the application functions as expected. Running automate
 * Before pushing commits.
 * For testing modifications to code.
 * Debugging revisions or additions to existing Django views.
+
 ## When to add new tests
 New tests should be added as frequently as the need arises. It is suggested that there can never be too many tests! Tests should provide a relatively comprehensive means of ensuring the application functions as expected. The continuous addition of new tests creates a more robust system of testing the OPS. Some of the reasons new tests should be added:
 
