@@ -33,7 +33,7 @@ Finally, you will be asked if django should operate in debug mode. The answer to
 
 * CURRENT ISSUE, a user with create permissions must manually be created. See: [createUserExample.py](https://github.com/CReSIS/OPS/blob/master/conf/tools/createUserExample.py)
 
-* After the VM is provisioned (30-40 minutes) one should run tests to ensure everything is working as expected. First, run the OPS tests using manage.py (see [here](https://github.com/CReSIS/OPS/wiki/OPS-tests) for more info). Next, open MATLAB (cresis only) and run the following command: `opsTests`.
+* After the VM is provisioned (30-40 minutes) one should run tests to ensure everything is working as expected. First, run the OPS tests using manage.py (see [this](https://github.com/CReSIS/OPS/wiki/OPS-tests#how-to-run-tests) for more info). Next, open MATLAB (cresis only) and run the following command: `opsTests`.
 
 * If all tests pass the OPS VM is provisioned and running. Finally you can make sure the GeoPortal is working by visiting [192.168.111.222](192.168.111.222) on your host machine (your computer, not the VM).
 
