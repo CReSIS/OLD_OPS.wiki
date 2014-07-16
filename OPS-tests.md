@@ -58,7 +58,7 @@ can be run using `python manage.py opsTests.testOps.createPathTests`. A single t
 * Errors will be output to the terminal if any are encountered.
 
 ## When to run tests
-Tests are used to ensure the application functions as expected. Running automated tests should not replace normal testing of changes to OPS that may produce unexpected behavior. Nevertheless, it may be a good idea to run tests for a variety of reasons, including: 
+Tests are used to ensure the application functions as expected. Running automated tests should not completely replace normal testing of changes to OPS that may produce unexpected behavior. Nevertheless, it is a good idea to run tests for a variety of reasons, including: 
 
 * Whenever major changes to code are made.
 * Before pushing commits.
