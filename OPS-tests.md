@@ -1,4 +1,6 @@
-This page covers the basics of automated testing of the OPS django application. Documentation on Django tests can be found [here](https://docs.djangoproject.com/en/1.6/topics/testing/overview/). Python's unittest documentation can be found [here](https://docs.python.org/2.7/library/unittest.html#module-unittest).
+This page covers the basics of automated testing of the OPS django application. 
+
+The Documentation on Django tests can be found [here](https://docs.djangoproject.com/en/1.6/topics/testing/overview/). Python's unittest documentation can be found [here](https://docs.python.org/2.7/library/unittest.html#module-unittest). Both should be reviewed before adding or modifying tests.
 
  The resources that make OPS automated testing possible are located at `/var/django/ops/opsTests/`. 
 
