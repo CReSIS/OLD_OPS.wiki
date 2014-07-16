@@ -102,6 +102,8 @@ class deleteLayerTests(TestCase):
 * A test database is created at the beginning of testing and is freshly populated with data defined in `/var/django/ops/opsTests/testFixtures.json` for each test. All data is cleared from the test database at the conclusion of each test, thus ensuring that each test is independent.
 
 * The checkStatus() function checks for good server (200) and OPS (1) response statuses from the view being tested. If either does not pass the check, an error is logged to the terminal. Note, therefore, that the most simple test one can define is one that makes sure a view executed without any explicit errors. More sophisticated testing should be implemented if one wishes to ensure a response has the correct result given known input.
+
+* Every test is passed or failed depending on the outcome of calls to one or more assertions. These include self.assertEqual(), self.assertTrue(), and self.assertFalse(). More information on these assertions are found [here](https://docs.djangoproject.com/en/1.6/topics/testing/tools/#assertions) and [here](https://docs.python.org/2/library/unittest.html#unittest.TestCase.assertEqual).
  
 ## More
 * More coming soon!
