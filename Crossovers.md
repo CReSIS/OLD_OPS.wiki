@@ -71,6 +71,29 @@ line AS (SELECT ST_MakeLine(ST_GeomFromText('POINTZ('||ST_X(pts.geom)||' '||ST_Y
 '||pts.rn||')',4326)) AS ln FROM pts GROUP BY pts.segment_id)
 
 ```
+
+After the above two queries are run and the results retrieved, the data is extracted and the angle of intersection is determined base on the angles returned above:
+```Python
+for idx in range(len(cross_info1)):
+	cross_pts.append(cross_info1[idx][0])
+	point_path_1_id.append(cross_info1[idx][1])
+	point_path_2_id.append(cross_info2[idx][0])
+	#Determine the angle of intersection
+	angle1 = cross_info1[idx][2]
+	angle2 = cross_info2[idx][1]
+	angle = math.fabs(angle1-angle2)
+	#Only record the acute angle.
+	if angle > 90:
+		angle = math.fabs(180 - angle)
+		if angle > 90:
+			angle = math.fabs(180 - angle)
+	cross_angles.append(angle)
+```
+
+Next, self-intersecting crossovers are found.
+
+##### Self-Intersecting Crossovers
+
 ### getCrossovers()
 The getCrossovers() view is used to retrieve crossover data from the database.
 
