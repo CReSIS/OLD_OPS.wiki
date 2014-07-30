@@ -93,7 +93,12 @@ for idx in range(len(cross_info1)):
 Next, self-intersecting crossovers are found.
 
 ##### Self-Intersecting Crossovers
-
+Only one query to the database is used for determining self-intersecting crossovers. Note that there is no pre-existing function like ST_Intersection() to find points of self-intersection.
+```SQL
+WITH pts AS (SELECT id, geom FROM {app}_point_paths WHERE segment_id = {seg} ORDER BY gps_time) SELECT
+ ST_UnaryUnion(ST_Transform(ST_MakeLine(ST_GeomFromText('POINTZ('||ST_X(pts.geom)||' '||ST_Y(pts.geom)||' 
+'||pts.id||')',4326)),{proj})) FROM pts;
+```
 ### getCrossovers()
 The getCrossovers() view is used to retrieve crossover data from the database.
 
