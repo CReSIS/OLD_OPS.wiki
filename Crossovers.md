@@ -98,6 +98,54 @@ Only one query to the database is used for determining self-intersecting crossov
 WITH pts AS (SELECT id, geom FROM {app}_point_paths WHERE segment_id = {seg} ORDER BY gps_time) SELECT
  ST_UnaryUnion(ST_Transform(ST_MakeLine(ST_GeomFromText('POINTZ('||ST_X(pts.geom)||' '||ST_Y(pts.geom)||' 
 '||pts.id||')',4326)),{proj})) FROM pts;
+
+```
+The above query gets the point paths from the segment, creates a linestring from them with the id of each point path as the Z value of the vertices, and then uses the [ST_UnaryUnion()](http://postgis.net/docs/ST_UnaryUnion.html) function to break up the linestring at points of intersection. The ST_UnaryUnion() operation on linestrings with self-intersection results in a multilinestring where the last point of every linestring except the last linestring is a crossover (also, the first point of every linestring except the first linestring is a crossover).
+
+If a multilinestring result is fetched from the database (indicating self-intersection), the point path ids for all of the points in a segment are retrieved:
+```Python
+pt_ids = models.point_paths.objects.filter(segment_id=segmentsObj.pk).values_list('id',flat=True)
+
+``` 
+Next, all of the linestrings in the mulilinestring are looped through. The point path before and after the intersection point is found and the distance between each of these points and the intersection point calculated. The point path closest to the intersection point is kept:
+```Python
+self_crosses = {}; nxt_pts = {}
+#Loop through all linestrings created by ST_UnaryUnion 
+for idx in range(len(lines) - 1): 
+	#Set the value of idx2:
+	idx2 = idx + 1
+	
+	#Keep track of intersection point w/ dictionary:
+	i_point = lines[idx][-1]
+	if  i_point not in self_crosses.keys():
+		self_crosses[i_point] = []
+		nxt_pts[i_point] = []
+	
+	#Fall back/forward to point w/ z in pt_ids.
+	#For the point before the crossover:
+	coord_idx = -1 #Include the crossover pt in the search (could be on top of point_path geom)
+	while lines[idx][coord_idx][2] not in pt_ids:
+		coord_idx -= 1
+		if math.fabs(coord_idx) > len(lines[idx].coords):
+			coord_idx = -1
+			idx -= 1
+	pt_1 = lines[idx][coord_idx]
+	#For the point after the crossover:
+	coord_idx = 1 #Start after the crossover point. 
+	while lines[idx2][coord_idx][2] not in pt_ids:
+		coord_idx += 1
+		if coord_idx >= len(lines[idx2].coords):
+			coord_idx = 0
+			idx2 += 1
+	pt_2 = lines[idx2][coord_idx]
+	
+	#select pt closest to current intersection point
+	if LineString(pt_1,i_point).length <= LineString(i_point,pt_2).length:
+		self_crosses[i_point].append(pt_1[2])
+		
+	else:
+		self_crosses[i_point].append(pt_2[2])
+	nxt_pts[i_point].append(pt_2)
 ```
 ### getCrossovers()
 The getCrossovers() view is used to retrieve crossover data from the database.
