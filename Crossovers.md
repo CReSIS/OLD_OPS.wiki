@@ -188,7 +188,37 @@ if len(point_path_1_id) > 0:
 	_ = models.crossovers.objects.bulk_create(crossovers)
 ```
 ### getCrossovers()
-The getCrossovers() view is used to retrieve crossover data from the database. The following query is used to retrieve crossover information and calculate the error for the surface layer:
+The getCrossovers() view is used to retrieve crossover data from the database. The docstring for getCrossovers() is below: 
+```Python
+""" Get crossover values from the OPS.
+
+Input:
+	location: (string)
+	lyr_name: (string or list of strings)
+	
+	point_path_id: (integer or list of integers)
+		OR
+	frame: (string or list of strings)
+	
+Output:
+	status: (integer) 0:error 1:success 2:warning
+	data:
+		source_point_path_id: (list of integer/s) point path ids of the source points
+		cross_point_path_id: (list of integer/s) point path ids of the crossovers
+		source_elev: (list of float/s) aircraft elevation of the source points
+		cross_elev: (list of float/s) aircraft elevation of the crossovers
+		layer_id: (list of integer/s) layer ids of the crossovers
+		season_name: (list of string/s) season names of the crossovers
+		frame_name: (list of string/s) frame names of the crossovers
+		segment_id: (list of integer/s) segment ids of the crossovers
+		twtt: (list of float/s) two-way travel time of the crossovers
+		angle: (list of float/s) acute angle (degrees) of the crossovers path
+		abs_error: (list of float/s) absolute difference (meters) between the source and crossover layer points
+	
+"""
+```
+
+The following query is used to retrieve crossover information and calculate the error for the surface layer:
 ```SQL
 WITH cx1 AS (SELECT cx.id, cx.angle, cx.geom,cx.point_path_1_id,pp1.geom AS pp1_geom, pp1.frame_id, 
 pp1.segment_id,pp1.season_id,lp.layer_id, lp.twtt,lp.quality FROM {app}_crossovers cx JOIN {app}_point_paths pp1
