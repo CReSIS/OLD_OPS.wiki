@@ -36,7 +36,7 @@ After this, a CTE is created called 'i_pts'. This CTE finds the points of inters
 i_pts AS (SELECT (ST_Dump(ST_Intersection(ST_Transform(line.ln,{proj}),ST_Transform(o.geom,{proj})))).geom AS
  i_pt FROM line, {app}_segments AS o WHERE o.id != {seg})
 ```
-Finally, the points of intersection are selected, the nearest point path on the current segment is selected, and the angle formed by the vector defined by the intersection point and the next point path along the line is found and returned. The nearest point path is determined by the rounded Z value of the intersection point (this corresponds to the row number of the nearest point path):
+Finally, the points of intersection are selected, the nearest point path on the current segment is selected, and the angle formed by the vector defined by the intersection point and the next point path along the line is found and returned (See [ST_Azimuth()](http://www.postgis.org/docs/ST_Azimuth.html) for more information). The nearest point path is determined by the rounded Z value of the intersection point (this corresponds to the row number of the nearest point path):
 ```SQL
 SELECT ST_Transform(ST_Force_2D(i_pt),4326) AS i, pts1.id, CASE WHEN ST_Equals(i_pt,pts1.geom) THEN 
 degrees(ST_Azimuth(i_pt,ST_Transform(pts2.geom,{proj}))) ELSE degrees(ST_Azimuth(i_pt,ST_Transform(pts1.geom,
