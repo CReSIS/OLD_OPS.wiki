@@ -1,11 +1,11 @@
 This page details how crossovers are identified and retrieved using with the OPS system. 
 
 ***
-[views.py](https://github.com/CReSIS/OPS/wiki/Crossovers#viewspy)
+**[views.py](https://github.com/CReSIS/OPS/wiki/Crossovers#viewspy)**
 
-[Geoserver](https://github.com/CReSIS/OPS/wiki/Crossovers#geoserver)
+**[Geoserver](https://github.com/CReSIS/OPS/wiki/Crossovers#geoserver)**
 
-[Provisions](https://github.com/CReSIS/OPS/wiki/Crossovers#provisions)
+**[Provisions](https://github.com/CReSIS/OPS/wiki/Crossovers#provisions)**
 
 ***
 
