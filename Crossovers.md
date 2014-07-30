@@ -281,6 +281,8 @@ Output:
 """
 ```
 
+* Note: the crossovers returned are *currently* ONLY from those seasons/frames specified in the request. If only one frame or only the frames from one segment are specified, only self-intersecting crossovers will be returned. If only one season is specified, crossovers and errors only from within that season will be reported.
+
 The query for generating a crossovers report for a given set of seasons is shown below:
 ```SQL
 WITH cx1 AS (SELECT cx.point_path_1_id,cx.id, cx.angle, cx.geom, pp1.geom AS pp1_geom,pp1.gps_time, frm1.name AS
