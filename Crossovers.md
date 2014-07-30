@@ -21,6 +21,12 @@ FROM pts WHERE rn != ST_Z(i_pts.i_pt)::int ORDER BY ABS(ST_Z(i_pts.i_pt)::int - 
 
 ```
 
+The above query first creates a temporary view, known as a common table expression (CTE), called 'pts' which gets the point paths from the current segment ordered by gps_time. A column called 'rn' is generated that contains each row's position (1-n) using the [row_number()](http://www.postgresql.org/docs/current/interactive/functions-window.html) function: 
+```SQL
+WITH pts AS (SELECT row_number() over (ORDER BY gps_time) AS rn, id,geom FROM {app}_point_paths WHERE
+ segment_id = {seg} ORDER BY gps_time), 
+```
+
 ### getCrossovers()
 The getCrossovers() view is used to retrieve crossover data from the database.
 
