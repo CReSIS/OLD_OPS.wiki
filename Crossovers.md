@@ -147,6 +147,37 @@ for idx in range(len(lines) - 1):
 		self_crosses[i_point].append(pt_2[2])
 	nxt_pts[i_point].append(pt_2)
 ```
+Note that each crossover is found twice, once for each part of the line that crosses itself (crossover from one direction and then the other). 
+
+Next, the angle of intersection is determined:
+```Python
+#Find the angle of self-intersection
+change_x1 = i_pt[0] - nxt_pts[i_pt][0][0]
+change_y1 = i_pt[1] - nxt_pts[i_pt][0][1]
+change_x2 = i_pt[0] - nxt_pts[i_pt][1][0]
+change_y2 = i_pt[1] - nxt_pts[i_pt][1][1]
+angle1 = math.degrees(math.atan2(change_y1,change_x1))
+angle2 = math.degrees(math.atan2(change_y2,change_x2))
+angle = math.fabs(angle1-angle2)
+#Get the acute angle:
+if angle > 90:
+	angle = math.fabs(180 - angle)
+	if angle > 90:
+		angle = math.fabs(180-angle)
+cross_angles.append(angle)
+
+```
+Finally, any self and non-self-intersecting crossovers are inserted into the database: 
+```Python
+if len(point_path_1_id) > 0:
+	logging.info('Crossovers for segment %s of season %s are being inserted.',inSegment,inSeason)
+	crossovers = []
+	#If so, package for bulk insert.
+	for i in range(len(point_path_1_id)):
+		crossovers.append(models.crossovers(point_path_1_id=point_path_1_id[i], point_path_2_id=point_path_2_id[i], angle=cross_angles[i], geom=cross_pts[i]))
+	#Bulk insert found crossovers into the database. 
+	_ = models.crossovers.objects.bulk_create(crossovers)
+```
 ### getCrossovers()
 The getCrossovers() view is used to retrieve crossover data from the database.
 
