@@ -107,7 +107,7 @@ If a multilinestring result is fetched from the database (indicating self-inters
 pt_ids = models.point_paths.objects.filter(segment_id=segmentsObj.pk).values_list('id',flat=True)
 
 ``` 
-Next, all of the linestrings in the mulilinestring are looped through. The point path before and after the intersection point is found and the distance between each of these points and the intersection point calculated. The point path closest to the intersection point is kept:
+Next, all of the linestrings in the mulilinestring are looped through. The point path before and after the intersection point is found and the distance between each of these points and the intersection point calculated. The point path closest to the intersection point and the point path directly after the intersection point are kept (could be the same point):
 ```Python
 self_crosses = {}; nxt_pts = {}
 #Loop through all linestrings created by ST_UnaryUnion 
