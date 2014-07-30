@@ -192,5 +192,7 @@ There are 8 layers in Geoserver that have SQL views defined for crossover errors
 ### arctic/antarctic_crossover_errors Styled Layer Descriptors (SLD)
 There are two .sld files that define the crossover_errors layers' style (one for each workspace: arctic and antarctic).
 
-### More
-* More to come!
+## Provisions
+Crossover errors views are created for each of the apps (rds,accum,kuband,snow) in provisions. This view should be used sparingly and should eventually be removed. Its only use is for the geoserver crossover errors layers. Functions like getCrossovers() now use more efficient/faster queries. 
+
+* The crossover errors views are as follows: rds_crossover_errors, snow_crossover_errors, kuband_crossover_errors, and accum_crossover_errors. These can be referenced like any other table in the database.
