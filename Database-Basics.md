@@ -19,6 +19,7 @@ This page contains basic information about the Database.
 ## ER Diagram
 
 ![](https://www.lucidchart.com/publicSegments/view/538616a8-c4d0-47cf-afdb-70e50a00492b/image.png)
+[Full Resolution ER Diagram](https://camo.githubusercontent.com/4d038aea3b4ee7d29ce63f86075dfc3a0afc0712/68747470733a2f2f7777772e6c7563696463686172742e636f6d2f7075626c69635365676d656e74732f766965772f35333836313661382d633464302d343763662d616664622d3730653530613030343932622f696d6167652e706e67)
 
 * Note: by entering `\d table_name;` into psql, one can see the columns (including their type and modifiers), indexes, foreign key constraints, and references of any table in the database (replacing 'table_name' with a table of interest). 
 
