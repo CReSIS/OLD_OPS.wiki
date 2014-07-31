@@ -6,6 +6,8 @@ This page contains information about the logs maintained by the OPS system. Logs
 **[Django Logs](https://github.com/CReSIS/OPS/wiki/Logs#django-logs)**
 
 **[PostgreSQL Logs](https://github.com/CReSIS/OPS/wiki/Logs#postgresql-log)**
+
+**[GeoServer Log](https://github.com/CReSIS/OPS/wiki/Logs#geoserver-log)**
 ***
 
 ## Server Logs
