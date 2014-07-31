@@ -2,7 +2,6 @@ This page details how crossovers are identified and retrieved using with the OPS
 
 ***
 **[views.py](https://github.com/CReSIS/OPS/wiki/Crossovers#viewspy)**
---
 
 [createPath()](https://github.com/CReSIS/OPS/wiki/Crossovers#createpath)
 
@@ -11,12 +10,13 @@ This page details how crossovers are identified and retrieved using with the OPS
 [getCrossoversReport()](https://github.com/CReSIS/OPS/wiki/Crossovers#getcrossoversreport)
 
 **[Geoserver](https://github.com/CReSIS/OPS/wiki/Crossovers#geoserver)**
---
+
 [arctic/antarctic_app_crossover_errors Layers](https://github.com/CReSIS/OPS/wiki/Crossovers#arcticantarctic_app_crossover_errors-layers)
 
 [arctic/antarctic_crossover_errors Styled Layer Descriptors (SLD)](https://github.com/CReSIS/OPS/wiki/Crossovers#arcticantarctic_crossover_errors-styled-layer-descriptors-sld)
+
 **[Provisions](https://github.com/CReSIS/OPS/wiki/Crossovers#provisions)**
---
+
 
 ***
 
