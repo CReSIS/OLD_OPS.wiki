@@ -15,6 +15,8 @@
 
 [Maintenance Basics](Maintenance-Basics)
 
+[Logs](Logs)
+
 ## GeoPortal Documentation
 
 [GeoPortal Basics](GeoPortal-Basics)
