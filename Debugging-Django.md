@@ -1,4 +1,4 @@
-This page contains information relevant to debugging Django views. This page is still in development. 
+This page contains information relevant to debugging Django views. 
 
 Information to be aware of:
 
