@@ -10,6 +10,8 @@ Logs concerning server access and errors can be found in `/var/www/sites/ops.cre
 ## Django Logs
 [Python](https://docs.python.org/2/library/logging.html) and [Django](https://docs.djangoproject.com/en/1.6/topics/logging/) have documentation on logging. Note that the Django logging documentation draws heavily on the python documentation. This is because Django employs the Python logging module directly. 
 
+* Note: the Django logs are currently set to be cleared on the first of every month by a [CRON](https://github.com/CReSIS/OPS/wiki/CentOS-Basics#cron) job.
+
 * There is currently only one view in the OPS Django application that maintains logs: createPath(). The log keeps track of the progress of path insert and can be used to monitor progress of especially large inserts. This log can be found in `/cresis/snfs1/web/ops/django_logs/`.
 
 * More logs can be added to views and other parts of the OPS Django application if needed by following the examples in the documentation and createPath().
@@ -20,7 +22,9 @@ in the `/cresis/snfs1/web/ops/pgsql/9.3/` directory.
 
 * PostgreSQL logs are text documents that can become very large and difficult to interpret. for this reason, a report based on the logs is generated each week. This report is an html document that can be opened with any standard web browser and makes reviewing database activity and performance very easy. It is highly recommended that these reports be looked at on a weekly basis to find areas where the database could be optimized. The PostgreSQL html report is located in the `/cresis/snfs1/web/ops/postgresql_reports/` directory.
 
-* Note that the PostgreSQL reports are generated each week on Sunday by a [CRON](https://github.com/CReSIS/OPS/wiki/CentOS-Basics#cron) job. 
+* Note that the PostgreSQL reports are generated each week on Sunday by a [CRON](https://github.com/CReSIS/OPS/wiki/CentOS-Basics#cron) job.
+
+* Note that PostgreSQL reports are currently set to be removed from `/cresis/snfs1/web/ops/postgresql_reports/` by a CRON job when they are more than 2 months old.
 
 * PostgreSQL reports are generated using [pgBadger](http://dalibo.github.io/pgbadger/).
 
