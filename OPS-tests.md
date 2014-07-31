@@ -105,5 +105,3 @@ class deleteLayerTests(TestCase):
 
 * Every test is passed or failed depending on the outcome of calls to one or more assertions. These include self.assertEqual(), self.assertTrue(), and self.assertFalse(). More information on these assertions are found [here](https://docs.djangoproject.com/en/1.6/topics/testing/tools/#assertions) and [here](https://docs.python.org/2/library/unittest.html#unittest.TestCase.assertEqual).
  
-## More
-* More coming soon!
