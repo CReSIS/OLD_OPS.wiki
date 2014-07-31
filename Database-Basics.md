@@ -68,7 +68,7 @@ service httpd start
 ## Database Dump and Restore
 See the documentation on [SQL Dump](http://www.postgresql.org/docs/9.1/static/backup-dump.html), the [pg_dump](http://www.postgresql.org/docs/9.1/static/app-pgdump.html) function, and the [pg_restore](http://www.postgresql.org/docs/9.1/static/app-pgrestore.html) function for more information. 
 
-* Dumping the database may be useful when migrating data to a new server, creating a static back up of all the data, and when replicating the production database in a development environment. 
+* Dumping the database may be useful when migrating data to a new server, creating a static backup of all the data, and when replicating the production database in a development environment. 
 
 To dump the database, the following commands can be issued as root, substituting the `/path/to/output/dir`:
 ```BASH
@@ -83,13 +83,13 @@ cd /var/django/ops
 source /usr/bin/venv/bin/activate
 
 python manage.py flush --no-initial-data
-
 ```
 Next, the following commands can be issued, substituting the `/path/to/dump/dir`:
 ```BASH
 su postgres
 pg_restore --data-only --disable-triggers --no-data-for-failed-tables -d ops /path/to/dump/dir
 ```
+
 
 * Once the database has been restored, check that there were no warnings or errors and make sure the data looks correct. Note that warning/errors may occur for tables postgres manages automatically (tables that contain no CReSIS-specific OPS data, only metadata maintained by postgres internally). 
 
