@@ -236,6 +236,12 @@ cx1.id=cx2.id JOIN {app}_frames frm1 ON cx1.frame_id=frm1.id JOIN {app}_frames f
  {app}_seasons s1 ON cx1.season_id=s1.id JOIN {app}_seasons s2 ON cx2.season_id=s2.id;
 
 ```
+The above query calculates the error for the surface layer with the following sql:
+```SQL
+ ABS((ST_Z(pp1_geom)-(cx1.twtt*299792458.0003452/2)) - (ST_Z(pp2_geom)-(cx2.twtt*299792458.0003452/2)))
+```
+This calculation boils down to finding the absolute difference between the elevation of the the two layer points at the crossover point. To find the elevation of a surface layer point, the following formula can be applied:
+`[Elevation of Aircraft] - [surface twtt] * [speed of light] / 2`
 
 The following query is used to retreive and calculate the error of crossovers for any other specified layers:
 ```SQL
@@ -259,6 +265,19 @@ OUTER JOIN cx2 ON cx1.id=cx2.id JOIN {app}_frames frm1 ON cx1.frame_id=frm1.id J
 cx2.frame_id=frm2.id JOIN {app}_seasons s1 ON cx1.season_id=s1.id JOIN {app}_seasons s2 ON cx2.season_id=s2.id;
 
 ```
+The above query calculates the error for internal layers with the following sql:
+```SQL
+ ABS((((ST_Z(pp1_geom) - (SELECT twtt FROM {app}_layer_points WHERE layer_id=1 AND point_path_id = 
+cx1.point_path_1_id)*299792458.0003452/2) - ((cx1.twtt - (SELECT twtt FROM {app}_layer_points WHERE layer_id = 1 
+AND point_path_id = cx1.point_path_1_id))*299792458.0003452/2/sqrt(3.15)))  - (((ST_Z(pp2_geom) - (SELECT twtt 
+FROM {app}_layer_points WHERE layer_id=1 AND point_path_id = cx2.point_path_2_id)*299792458.0003452/2) - 
+((cx2.twtt - (SELECT twtt FROM {app}_layer_points WHERE layer_id = 1 AND point_path_id = 
+cx2.point_path_2_id))*299792458.0003452/2/sqrt(3.15))))))
+
+```
+The previous calculation, like the one for surface crossovers, finds the absolute difference between two layer points for an internal layer at a crossover point. To find the elevation of an internal layer point, the following formula can be applied:
+`([Elevation of Aircraft] - [surface twtt]*[speed of light] / 2) - (([layer twtt] - [surface twtt]) * [speed of light] / 2 / squareRoot([electrical resistivity of ice])`
+
 ### getCrossoversReport() 
 The getCrossoversReport() view is used to generate a report with crossover information as a csv file that can be downloaded from the server. 
 
