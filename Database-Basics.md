@@ -31,13 +31,13 @@ Enter `\q` to quit PSQL.
 
 * Submit the output of EXPLAIN ANALYZE to [this website](http://explain.depesz.com/) to make understanding the output easier.
 
-* Review the [PostgreSQL Logs]() to help identify slow queries.
+* Review the [PostgreSQL logs/reports](https://github.com/CReSIS/OPS/wiki/Logs#postgresql-log) to help identify slow queries.
 
 ## Database Tuning
 
 * [Tuning Your PostgreSQL Serve (PostgreSQL Wiki)](https://wiki.postgresql.org/wiki/Tuning_Your_PostgreSQL_Server)
 
-* Review the [PostgreSQL Logs]()
+* Review the [PostgreSQL logs/reports](https://github.com/CReSIS/OPS/wiki/Logs#postgresql-log)
 
 ## Database Backup
 The database data directory is backed up automatically every night by CReSIS IT. Note that this does not ensure transaction control and may result in corrupted data if the data directory is backed up during an active transaction. 
