@@ -37,3 +37,6 @@ in the `/cresis/snfs1/web/ops/pgsql/9.3/` directory.
 cd /vagrant/conf/tools/
 sh createPostgresqlReport.sh /path/to/output/dir/
 ```
+
+##GeoServer Log
+The GeoServer log can be found in the GeoServer web administration interface (ops.cresis.ku.edu/geoserver/web) under the `About & Status` header in the sidebar. 
