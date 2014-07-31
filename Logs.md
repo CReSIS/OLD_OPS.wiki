@@ -21,3 +21,11 @@ in the `/cresis/snfs1/web/ops/pgsql/9.3/` directory.
 * PostgreSQL logs are text documents that can become very large and difficult to interpret. for this reason, a report based on the logs is generated each week. This report is an html document that can be opened with any standard web browser and makes reviewing database activity and performance very easy. It is highly recommended that these reports be looked at on a weekly basis to find areas where the database could be optimized. The PostgreSQL html report is located in the `/cresis/snfs1/web/ops/postgresql_reports/` directory.
 
 * Note that the PostgreSQL reports are generated each week on Sunday by a [CRON](https://github.com/CReSIS/OPS/wiki/CentOS-Basics#cron) job. 
+
+* PostgreSQL reports are generated using [pgBadger](http://dalibo.github.io/pgbadger/).
+
+* PostgreSQL reports can be created on demand using the createPostgresqlReport.sh tool located in `/vagrant/conf/tools/`: 
+```BASH
+cd /vagrant/conf/tools/
+sh createPostgresqlReport.sh /path/to/output/dir/
+```
