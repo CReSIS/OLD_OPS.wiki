@@ -1,3 +1,13 @@
+This page contains basic information about the Database.
+
+***
+
+***
+
+## ER Diagram
+
+![](https://www.lucidchart.com/publicSegments/view/538616a8-c4d0-47cf-afdb-70e50a00492b/image.png)
+
 ## Paths
 
 `/cresis/snfs1/web/[ops or ops2]/pgsql/*` is the database data directory which contains the data and configuration.
@@ -8,17 +18,25 @@ As root enter `su postgres -c "psql ops"` to access the PSQL command-line interf
 
 Enter `\q` to quit PSQL.
 
+## Optimizing Slow Queries
+* Enter `\timing` to the psql interface to time all queries entered into psql.
+
+* Use `EXPLAIN ANALYZE` in front of slow queries to identify slow components. See the [documentation](http://www.postgresql.org/docs/9.1/static/sql-explain.html) for more information. 
+
+* Submit the output of EXPLAIN ANALYZE to [this website](http://explain.depesz.com/) to make understanding the output easier.
+
+* Review the [PostgreSQL Logs]() to help identify slow queries.
+
 ## Database Tuning
 
-[Tuning Your PostgreSQL Serve (PostgreSQL Wiki)](https://wiki.postgresql.org/wiki/Tuning_Your_PostgreSQL_Server)
+* [Tuning Your PostgreSQL Serve (PostgreSQL Wiki)](https://wiki.postgresql.org/wiki/Tuning_Your_PostgreSQL_Server)
 
-## ER Diagram
-
-![](https://www.lucidchart.com/publicSegments/view/538616a8-c4d0-47cf-afdb-70e50a00492b/image.png)
+* Review the [PostgreSQL Logs]()
 
 ## Database Backup
 
 Firstly, stop the server:
+```BASH
 
 sudo -i
 
@@ -27,13 +45,45 @@ service httpd stop
 service tomcat6 stop
 
 service postgresql-9.3 stop
+```
 
 Then, contact IT to back up the folder and everything below that located at /cresis/snfs1/web/ops.
 
 Finally, start the server:
-
+```BASH
 service postgresql-9.3 start
 
 service tomcat6 start
 
 service httpd start
+```
+
+## Database Dump and Restore
+See the documentation on [SQL Dump](http://www.postgresql.org/docs/9.1/static/backup-dump.html), the [pg_dump](http://www.postgresql.org/docs/9.1/static/app-pgdump.html) function, and the [pg_restore](http://www.postgresql.org/docs/9.1/static/app-pgrestore.html) function for more information. 
+
+* Dumping the database may be useful when migrating data to a new server, creating a static back up of all the data, and when replicating the production database in a development environment. 
+
+To dump the database, the following commands can be issued as root, substituting the `/path/to/output/dir`:
+```BASH
+su postgres
+pg_dump --data-only -Fd ops -f /path/to/output/dir
+
+```
+
+To restore the database from a dump, one should first clear the contents of the database (THIS IS IRREVERSIBLE AND WILL RESULT IN ALL CURRENT DATA BEING WIPED FROM THE DATABASE. DO THIS WITH CAUTION):
+```BASH
+cd /var/django/ops
+source /usr/bin/venv/bin/activate
+
+python manage.py flush --no-initial-data
+
+```
+Next, the following commands can be issued, substituting the `/path/to/dump/dir`:
+```BASH
+su postgres
+pg_restore --data-only --disable-triggers --no-data-for-failed-tables -d ops /path/to/dump/dir
+```
+
+* Once the database has been restored, check that there were no warnings or errors and make sure the data looks correct. Note that warning/errors may occur for tables postgres manages automatically (tables that contain no CReSIS-specific OPS data, only metadata maintained by postgres internally). 
+
+* Issue a `VACUUM ANALYZE` after the database has been restored. 
