@@ -1,4 +1,4 @@
-This page contains information about the logs maintained by the OPS system. Logs can be useful for monitoring the system and for tracking down unexpected errors.
+This page contains information about the logs maintained by the OPS system. Logs can be useful for monitoring the system and for tracking down the source of unexpected errors.
 
 ***
 **[Server Logs](https://github.com/CReSIS/OPS/wiki/Logs#server-logs)**
