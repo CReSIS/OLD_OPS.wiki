@@ -1,7 +1,11 @@
 This page contains information about the logs maintained by the OPS system. Logs can be useful for monitoring the system and for tracking down unexpected errors.
 
 ***
+**[Server Logs](https://github.com/CReSIS/OPS/wiki/Logs#server-logs)**
 
+**[Django Logs](https://github.com/CReSIS/OPS/wiki/Logs#django-logs)**
+
+**[PostgreSQL Logs](https://github.com/CReSIS/OPS/wiki/Logs#postgresql-log)**
 ***
 
 ## Server Logs
@@ -16,7 +20,7 @@ Logs concerning server access and errors can be found in `/var/www/sites/ops.cre
 
 * More logs can be added to views and other parts of the OPS Django application if needed by following the examples in the documentation and createPath().
 
-## PostgreSQL Log
+## PostgreSQL Logs
 PostgreSQL maintains logs in the `/cresis/snfs1/web/ops/pgsql/9.3/pg_log/` directory. Currently, the PostgreSQL configuration is set to keep a log for each day of the week, which is overwritten each week. The format, verbosity, and frequency of the logs maintained by postgreSQL can be edited in the `postgresql.conf` file located 
 in the `/cresis/snfs1/web/ops/pgsql/9.3/` directory.
 
