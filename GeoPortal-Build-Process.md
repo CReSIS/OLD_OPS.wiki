@@ -1,5 +1,14 @@
-Building the GeoPortal means creating a directory that includes a single JavaScript file that is compiled and contains the complete application and library source. In addition and index HTML file and a resources directory are also created. The "build" is the actual directory that gets put in the web directory on the server.
+Building the GeoPortal means creating a directory that includes a single JavaScript file that is compiled and contains the complete application and library source. In addition an index HTML file and a resources directory are also created. The "build" is the actual directory that gets put in the web directory on the server.
 
+***
+**[Introduction](https://github.com/CReSIS/OPS/wiki/GeoPortal-Build-Process#introduction)**
+
+**[Build Types](https://github.com/CReSIS/OPS/wiki/GeoPortal-Build-Process#build-types)**
+
+**[Script Details](https://github.com/CReSIS/OPS/wiki/GeoPortal-Build-Process#script-details)**
+
+**[Deploying a Build](https://github.com/CReSIS/OPS/wiki/GeoPortal-Build-Process#deploying-a-build)**
+***
 ## Introduction
 
 A python script has been created to simplify the building process. To run it you must have the following installed on your local system:
