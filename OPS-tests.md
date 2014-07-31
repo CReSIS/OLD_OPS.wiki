@@ -2,7 +2,19 @@ This page covers the basics of automated testing of the OPS django application.
 
 The Documentation on Django tests can be found [here](https://docs.djangoproject.com/en/1.6/topics/testing/overview/). Python's unittest documentation can be found [here](https://docs.python.org/2.7/library/unittest.html#module-unittest). Both should be reviewed before adding or modifying tests.
 
- The resources that make OPS automated testing possible are located at `/var/django/ops/opsTests/`. 
+***
+**[Paths](https://github.com/CReSIS/OPS/wiki/OPS-tests#paths)**
+
+**[How to run tests](https://github.com/CReSIS/OPS/wiki/OPS-tests#how-to-run-tests)**
+
+**[When to run tests](https://github.com/CReSIS/OPS/wiki/OPS-tests#when-to-run-tests)**
+
+**[When to add new tests](https://github.com/CReSIS/OPS/wiki/OPS-tests#when-to-add-new-tests)**
+
+**[How to add new tests](https://github.com/CReSIS/OPS/wiki/OPS-tests#how-to-add-new-tests)**
+***
+## Paths
+The resources that make OPS automated testing possible are located at `/var/django/ops/opsTests/`. 
 
 ## How to run tests
 The following lines of code can be entered into a terminal and will initiate ALL of the tests defined in `/var/django/ops/opsTests/testOps.py`:
