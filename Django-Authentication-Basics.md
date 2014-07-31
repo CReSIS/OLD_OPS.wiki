@@ -22,7 +22,7 @@ from django.contrib.auth.models import User
 from django.db.models.signals import post_save
 
 class UserProfile(models.Model):
-	user = models.OneToOneField(User, unique=True)
+	user = models.OneToOneField(User,related_name="profile", unique=True)
 	rds_season_groups = models.ManyToManyField('rds.season_groups',null=True)
 	rds_layer_groups = models.ManyToManyField('rds.layer_groups',null=True)
 	accum_season_groups = models.ManyToManyField('accum.season_groups',null=True)
@@ -35,6 +35,7 @@ class UserProfile(models.Model):
 	seasonRelease = models.BooleanField(default=False)
 	createData = models.BooleanField(default=False)
 	bulkDeleteData = models.BooleanField(default=False)
+	isRoot = models.BooleanField(default=False)
 	
 	def create_profile(sender, instance, created, **kwargs):
 		if created:
