@@ -1,5 +1,17 @@
 A VERY BASIC and not very secure cookie-based authentication system has been implemented in Django for the OPS. The actual storage and management of the authentication (in the database) is secure, but how clients authenticate (by passing simple cookies and plain-text passwords) is not.
 
+
+***
+**[Django Authentication Model](https://github.com/CReSIS/OPS/wiki/Django-Authentication-Basics#django-authentication-model)**
+
+**[Django User Profile Application](https://github.com/CReSIS/OPS/wiki/Django-Authentication-Basics#django-user-profile-application)**
+
+**[Creating & Editing New Users](https://github.com/CReSIS/OPS/wiki/Django-Authentication-Basics#creating--editing-users)**
+
+**[Basic Authentication Example](https://github.com/CReSIS/OPS/wiki/Django-Authentication-Basics#basic-authentication-example)**
+
+***
+
 ## Django Authentication Model
 
 Telling Django to include the models (database schema) for authentication is as simple as including the following lines in the settings.py file.
