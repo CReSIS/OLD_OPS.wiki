@@ -1,5 +1,12 @@
 Eclipse is an integrated development environment that can be useful for editing and debugging the OPS Django application. This page is intended to be a guide for setting up Eclipse in the OPS development VMs. For information on how to use eclipse, see [Using Eclipse](https://github.com/CReSIS/OPS/wiki/Using-Eclipse). 
 
+***
+**[Downloading and installing Eclipse](https://github.com/CReSIS/OPS/wiki/Installing-and-Configuring-Eclipse#downloading-and-installing-eclipse)**
+
+**[Installing PyDev](https://github.com/CReSIS/OPS/wiki/Installing-and-Configuring-Eclipse#installing-pydev)**
+
+**[Configuring OPS as a Django Project](https://github.com/CReSIS/OPS/wiki/Installing-and-Configuring-Eclipse#configuring-ops-as-a-django-project)**
+***
 ## Downloading and installing Eclipse
 1) Download the latest version of eclipse with firefox [here](http://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/luna/R/eclipse-standard-luna-R-linux-gtk-x86_64.tar.gz&r=1).
 
