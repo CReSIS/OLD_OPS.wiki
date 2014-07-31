@@ -317,7 +317,14 @@ There are 8 layers in Geoserver that have SQL views defined for crossover errors
 * Note: The crossover errors layers are seem to be difficult for Geoserver to render over large areas. For now, crossovers are disabled in the Geoportal. It may be necessary to limit the rendering of crossovers to small geographic subsets (only appear when zoomed-in; this can be done through custom modification to the crossover_errors SLD.).
 
 ### arctic/antarctic_crossover_errors Styled Layer Descriptors (SLD)
-There are two .sld files that define the crossover_errors layers' style (one for each workspace: arctic and antarctic).
+There are two .sld files that define the crossover_errors layers' style: arctic_crossover_errors and antarctic_crossover_errors.
+
+* The SLD files specify the color scheme for crossover errors based on the error (hollow points for NULL values, green for low error values, red for high error values.
+
+* The SLD files also specify the size of each crossover point based on zoom level (small when zoomed out, large when zoomed further in). 
+
+* The SLD may need to be edited to display crossovers only when zoomed in to prevent geoserver from querying the database for many thousands of crossovers at once. 
+
 
 ## Provisions
 Crossover errors views are created for each of the apps (rds,accum,kuband,snow) in provisions. This view should be used sparingly and should eventually be removed. Its only use is for the geoserver crossover errors layers. Functions like getCrossovers() now use more efficient/faster queries. 
