@@ -20,6 +20,8 @@ This page contains basic information about the Database.
 
 ![](https://www.lucidchart.com/publicSegments/view/538616a8-c4d0-47cf-afdb-70e50a00492b/image.png)
 
+* Note: by entering `\d table_name;` into psql, one can see the columns (including their type and modifiers), indexes, foreign key constraints, and references of any table in the database (replacing 'table_name' with a table of interest). 
+
 ## Paths
 
 `/cresis/snfs1/web/[ops or ops2]/pgsql/*` is the database data directory which contains the data and configuration.
