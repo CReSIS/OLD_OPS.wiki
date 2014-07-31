@@ -2,13 +2,13 @@
 
 To start/stop the basic services you use the `service` command.
 
-`service httpd [start/stop/restart]`
+`service httpd [start/stop/restart/reload]`
 
-`service tomcat6 [start/stop/restart]`
+`service tomcat6 [start/stop/restart/reload]`
 
-`service postgresql-9.3 [start/stop/restart]`
+`service postgresql-9.3 [start/stop/restart/reload]`
 
-`service crond [start/stop/restart]`
+`service crond [start/stop/restart/reload]`
 
 ## Software Update/Installation
 
