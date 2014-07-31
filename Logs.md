@@ -5,7 +5,7 @@ This page contains information about the logs maintained by the OPS system. Logs
 ***
 
 ## Server Logs
-Logs concerning server access and errors can be found in `/var/www/sites/ops.cresis.ku.edu/logs/` and in `etc/httpd/logs/`
+Logs concerning server access and errors can be found in `/var/www/sites/ops.cresis.ku.edu/logs/` and in `/etc/httpd/logs/`
 
 ## Django Logs
 [Python](https://docs.python.org/2/library/logging.html) and [Django](https://docs.djangoproject.com/en/1.6/topics/logging/) have documentation on logging. Note that the Django logging documentation draws heavily on the python documentation. This is because Django employs the Python logging module directly. 
