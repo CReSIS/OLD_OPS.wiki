@@ -312,6 +312,10 @@ cx1.pp1_geom, cx2.pp2_geom, cx1.geom FROM cx1 JOIN cx2 ON cx1.id=cx2.id AND cx1.
 ### arctic/antarctic_app_crossover_errors Layers
 There are 8 layers in Geoserver that have SQL views defined for crossover errors: (arctic,antarctic)_(rds,kuband,snow,accum)_crossover_errors.
 
+* Note: these layers currently use the crossover errors views created in [provisions](https://github.com/CReSIS/OPS/wiki/Crossovers#provisions). This view is slow and inefficient in comparison to those used by getCrossovers().
+
+* Note: The crossover errors layers are seem to be difficult for Geoserver to render over large areas. For now, crossovers are disabled in the Geoportal. It may be necessary to limit the rendering of crossovers to small geographic subsets (only appear when zoomed-in; this can be done through custom modification to the crossover_errors SLD.).
+
 ### arctic/antarctic_crossover_errors Styled Layer Descriptors (SLD)
 There are two .sld files that define the crossover_errors layers' style (one for each workspace: arctic and antarctic).
 
