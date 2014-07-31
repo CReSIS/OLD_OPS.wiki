@@ -15,7 +15,7 @@ GeoServer drives all of the map generation on the server.
 
 **[Requests](https://github.com/CReSIS/OPS/wiki/GeoServer-Basics#requests)**
 
-**[GeoServer via MATLAB](https://github.com/CReSIS/OPS/wiki/GeoServer-Basics#geoserver-via-matlab)
+**[GeoServer via MATLAB](https://github.com/CReSIS/OPS/wiki/GeoServer-Basics#geoserver-via-matlab)**
 
 **[Upgrading GeoServer](https://github.com/CReSIS/OPS/wiki/GeoServer-Basics#upgrading-geoserver)**
 ***
