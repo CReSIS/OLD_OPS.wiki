@@ -1,7 +1,13 @@
 This page contains basic information about the Database.
 
 ***
-
+[ER Diagram](https://github.com/CReSIS/OPS/wiki/Database-Basics#er-diagram)
+[Paths](https://github.com/CReSIS/OPS/wiki/Database-Basics#paths)
+[Executing Queries](https://github.com/CReSIS/OPS/wiki/Database-Basics#executing-queries)
+[Optimizing Slow Queries](https://github.com/CReSIS/OPS/wiki/Database-Basics#optimizing-slow-queries)
+[Database Tuning](https://github.com/CReSIS/OPS/wiki/Database-Basics#database-tuning)
+[Database Backup](https://github.com/CReSIS/OPS/wiki/Database-Basics#database-backup)
+[Database Dump and Restore](https://github.com/CReSIS/OPS/wiki/Database-Basics#database-dump-and-restore)
 ***
 
 ## ER Diagram
@@ -34,6 +40,7 @@ Enter `\q` to quit PSQL.
 * Review the [PostgreSQL Logs]()
 
 ## Database Backup
+The database data directory is backed up automatically every night by CReSIS IT. Note that this does not ensure transaction control and may result in corrupted data if the data directory is backed up during an active transaction. 
 
 Firstly, stop the server:
 ```BASH
