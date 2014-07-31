@@ -55,7 +55,7 @@ HOME=/
 0 2 * * * root rm -f $(find "$webDataDir"/reports/*.csv -mtime +7);
 0 2 * * * root rm -f $(find "$webDataDir"/datapacks/*.tar.gz -mtime +7);
 
-# VACUUM ANALYZE-ONLY THE ENTIRE OPS DATABASE AT 2 AM DAILY
+# VACUUM ANALYZE THE ENTIRE OPS DATABASE AT 2 AM DAILY
 0 2 * * * root sh /vagrant/conf/tools/vacuumAnalyze.sh ops
 
 # WEEKLY POSTGRESQL REPORT CREATION AT 2 AM SUNDAY
