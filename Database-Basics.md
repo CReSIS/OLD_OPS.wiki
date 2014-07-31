@@ -1,13 +1,19 @@
 This page contains basic information about the Database.
 
 ***
-[ER Diagram](https://github.com/CReSIS/OPS/wiki/Database-Basics#er-diagram)
-[Paths](https://github.com/CReSIS/OPS/wiki/Database-Basics#paths)
-[Executing Queries](https://github.com/CReSIS/OPS/wiki/Database-Basics#executing-queries)
-[Optimizing Slow Queries](https://github.com/CReSIS/OPS/wiki/Database-Basics#optimizing-slow-queries)
-[Database Tuning](https://github.com/CReSIS/OPS/wiki/Database-Basics#database-tuning)
-[Database Backup](https://github.com/CReSIS/OPS/wiki/Database-Basics#database-backup)
-[Database Dump and Restore](https://github.com/CReSIS/OPS/wiki/Database-Basics#database-dump-and-restore)
+**[ER Diagram](https://github.com/CReSIS/OPS/wiki/Database-Basics#er-diagram)**
+
+**[Paths](https://github.com/CReSIS/OPS/wiki/Database-Basics#paths)**
+
+**[Executing Queries](https://github.com/CReSIS/OPS/wiki/Database-Basics#executing-queries)**
+
+**[Optimizing Slow Queries](https://github.com/CReSIS/OPS/wiki/Database-Basics#optimizing-slow-queries)**
+
+**[Database Tuning](https://github.com/CReSIS/OPS/wiki/Database-Basics#database-tuning)**
+
+**[Database Backup](https://github.com/CReSIS/OPS/wiki/Database-Basics#database-backup)**
+
+**[Database Dump and Restore](https://github.com/CReSIS/OPS/wiki/Database-Basics#database-dump-and-restore)**
 ***
 
 ## ER Diagram
