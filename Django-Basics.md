@@ -2,6 +2,13 @@
 
 The Django project is the brains of the OPS server. It's what controls all of the functionality (not including map generation) on the OPS server. Any Django tests/tools should be run in the Virtual Environment on the OPS server (especially manage.py, see below).
 
+***
+**[Django Paths](https://github.com/CReSIS/OPS/wiki/Django-Basics#django-paths)**
+
+**[Django Directory Structure](https://github.com/CReSIS/OPS/wiki/Django-Basics#django-directory-structure)**
+
+**[Django manage.py](https://github.com/CReSIS/OPS/wiki/Django-Basics#django-managepy)**
+***
 ## Django Paths
 
 `/vagrant/conf/django/*` is the GitHub repo checkout location on the OPS server.
