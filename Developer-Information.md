@@ -47,7 +47,7 @@
 
 ## MATLAB Documentation
 
-See the [OSP-MATLAB](https://github.com/CReSIS/OPS-MATLAB) repo for more information. Each function has it's own MATLAB help documentation.
+See the [OPS-MATLAB](https://github.com/CReSIS/OPS-MATLAB) repo for more information. Each function has it's own MATLAB help documentation.
 
 ## Eclipse Documentation
 
