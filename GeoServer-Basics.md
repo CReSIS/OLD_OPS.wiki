@@ -1,5 +1,24 @@
 GeoServer drives all of the map generation on the server.
 
+***
+**[GeoServer Paths](https://github.com/CReSIS/OPS/wiki/GeoServer-Basics#geoserver-paths)**
+
+**[Proxy](https://github.com/CReSIS/OPS/wiki/GeoServer-Basics#proxy)**
+
+**[External Data Directory](https://github.com/CReSIS/OPS/wiki/GeoServer-Basics#external-data-directory)**
+
+**[JAVA](https://github.com/CReSIS/OPS/wiki/GeoServer-Basics#java)**
+
+**[Wen Admin](https://github.com/CReSIS/OPS/wiki/GeoServer-Basics#web-admin)**
+
+**[SQL Views](https://github.com/CReSIS/OPS/wiki/GeoServer-Basics#sql-views)**
+
+**[Requests](https://github.com/CReSIS/OPS/wiki/GeoServer-Basics#requests)**
+
+**[GeoServer via MATLAB](https://github.com/CReSIS/OPS/wiki/GeoServer-Basics#geoserver-via-matlab)
+
+**[Upgrading GeoServer](https://github.com/CReSIS/OPS/wiki/GeoServer-Basics#upgrading-geoserver)**
+***
 ## GeoServer Paths
 
 `/var/lib/tomcat6/webapps/geoserver.war` Is the actual GeoServer application running under the tomcat6 web application server.
