@@ -276,6 +276,7 @@ cx2.point_path_2_id))*299792458.0003452/2/sqrt(3.15))))))
 
 ```
 The previous calculation, like the one for surface crossovers, finds the absolute difference between two layer points for an internal layer at a crossover point. To find the elevation of an internal layer point, the following formula can be applied:
+
 `([Elevation of Aircraft] - [surface twtt]*[speed of light] / 2) - (([layer twtt] - [surface twtt]) * [speed of light] / 2 / squareRoot([electrical resistivity of ice])`
 
 ### getCrossoversReport() 
