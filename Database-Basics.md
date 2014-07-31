@@ -48,6 +48,8 @@ Enter `\q` to quit PSQL.
 
 * Review the [PostgreSQL logs/reports](https://github.com/CReSIS/OPS/wiki/Logs#postgresql-log)
 
+* [PostgreSQL 9.0 High Performance](http://2ndquadrant.com/en/books/postgresql-90-high-performance/) is considered one of the leading texts on how to most effectively optimize PostgreSQL. This resource is available free through the KU library [here](http://site.ebrary.com/lib/kansas/docDetail.action?docID=10428670).
+
 ## Database Backup
 The database data directory is backed up automatically every night by CReSIS IT. Note that this does not ensure transaction control and may result in corrupted data if the data directory is backed up during an active transaction. 
 
