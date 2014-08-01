@@ -371,7 +371,7 @@ cx1.location_id = %location_id%
 * Note: The crossover errors layers seem to be difficult for Geoserver to render over large areas. For now, crossovers are disabled in the Geoportal. It may be necessary to limit the rendering of crossovers to small geographic subsets (only appear when zoomed-in; this can be done through custom modification to the crossover_errors SLD.).
 
 ### arctic/antarctic_crossover_errors Styled Layer Descriptors (SLD)
-There are two .sld files that define the crossover_errors layers' style: arctic_crossover_errors and antarctic_crossover_errors.
+There are two .sld files that define the crossover_errors layers' style: [arctic_crossover_errors](https://github.com/CReSIS/OPS/blob/master/conf/geoserver/geoserver/workspaces/arctic/styles/crossover_errors.sld) and [antarctic_crossover_errors](https://github.com/CReSIS/OPS/blob/master/conf/geoserver/geoserver/workspaces/antarctic/styles/crossover_errors.sld).
 
 * The SLD files specify the color scheme for crossover errors based on the error (hollow points for NULL values, green for low error values, red for high error values.
 
