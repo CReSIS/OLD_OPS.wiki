@@ -343,9 +343,32 @@ cx1.pp1_geom, cx2.pp2_geom, cx1.geom FROM cx1 JOIN cx2 ON cx1.id=cx2.id AND cx1.
 ### arctic/antarctic_app_crossover_errors Layers
 There are 8 layers in Geoserver that have SQL views defined for crossover errors: (arctic,antarctic)_(rds,kuband,snow,accum)_crossover_errors.
 
-* Note: these layers currently use the crossover errors views created in [provisions](https://github.com/CReSIS/OPS/wiki/Crossovers#provisions). This view is slow and inefficient in comparison to those used by getCrossovers().
+The following SQL is used by GeoServer to query the database for crossovers:
 
-* Note: The crossover errors layers are seem to be difficult for Geoserver to render over large areas. For now, crossovers are disabled in the Geoportal. It may be necessary to limit the rendering of crossovers to small geographic subsets (only appear when zoomed-in; this can be done through custom modification to the crossover_errors SLD.).
+```SQL
+WITH cx1 AS (SELECT pp1.location_id,cx.point_path_1_id,cx.id, cx.geom, lp.layer_id, lp.twtt, pp1.geom AS pp1_geom 
+FROM {app}_crossovers cx JOIN {app}_point_paths pp1 ON cx.point_path_1_id=pp1.id JOIN {app}_segments seg ON 
+pp1.segment_id=seg.id JOIN {app}_seasons ss1 ON pp1.season_id=ss1.id  LEFT JOIN {app}_layer_points lp ON 
+cx.point_path_1_id=lp.point_path_id AND lp.layer_id = %layer_id%  WHERE ss1.name IN (%season_name%) AND 
+ss1.season_group_id IN (%season_group_ids%) AND seg.name > %start_seg% AND seg.name < %stop_seg%), cx2 AS (SELECT 
+cx.point_path_2_id, cx.id, lp.layer_id, lp.twtt, pp2.geom AS pp2_geom FROM {app}_crossovers cx JOIN 
+{app}_point_paths pp2 ON cx.point_path_2_id=pp2.id JOIN {app}_segments seg ON pp2.segment_id=seg.id JOIN 
+{app}_seasons ss2 ON pp2.season_id=ss2.id LEFT JOIN {app}_layer_points lp ON cx.point_path_2_id=lp.point_path_id 
+AND lp.layer_id=%layer_id% WHERE ss2.name IN (%season_name%) AND ss2.season_group_id IN (%season_group_ids%) AND 
+seg.name > %start_seg% AND seg.name < %stop_seg%) SELECT cx1.geom, CASE WHEN COALESCE(cx1.layer_id,cx2.layer_id) 
+= 1 THEN ABS((ST_Z(cx1.pp1_geom) - cx1.twtt*299792458.0003452/2) - (ST_Z(cx2.pp2_geom) - 
+cx2.twtt*299792458.0003452/2)) ELSE ABS((ST_Z(cx1.pp1_geom) - (SELECT twtt FROM {app}_layer_points WHERE 
+layer_id=1 AND point_path_id = cx1.point_path_1_id)*299792458.0003452/2 - (cx1.twtt - (SELECT twtt FROM 
+{app}_layer_points WHERE layer_id = 1 AND point_path_id = cx1.point_path_1_id))*299792458.0003452/2/sqrt(3.15)) - 
+(ST_Z(cx2.pp2_geom) - (SELECT twtt FROM {app}_layer_points WHERE layer_id=1 AND point_path_id = 
+cx2.point_path_2_id)*299792458.0003452/2 - (cx2.twtt - (SELECT twtt FROM {app}_layer_points WHERE layer_id = 1 
+AND point_path_id = cx2.point_path_2_id))*299792458.0003452/2/sqrt(3.15))) END AS error FROM cx1 JOIN cx2 ON 
+cx1.id=cx2.id AND (cx1.layer_id=cx2.layer_id OR (cx1.layer_id IS NULL OR cx2.layer_id IS NULL)) WHERE 
+cx1.location_id = %location_id% 
+
+```
+
+* Note: The crossover errors layers seem to be difficult for Geoserver to render over large areas. For now, crossovers are disabled in the Geoportal. It may be necessary to limit the rendering of crossovers to small geographic subsets (only appear when zoomed-in; this can be done through custom modification to the crossover_errors SLD.).
 
 ### arctic/antarctic_crossover_errors Styled Layer Descriptors (SLD)
 There are two .sld files that define the crossover_errors layers' style: arctic_crossover_errors and antarctic_crossover_errors.
@@ -358,11 +381,11 @@ There are two .sld files that define the crossover_errors layers' style: arctic_
 
 
 ## Provisions
-Crossover errors views are created for each of the apps (rds,accum,kuband,snow) in provisions. This view should be used sparingly and should eventually be removed. Its only use is for the geoserver crossover errors layers. Functions like getCrossovers() now use more efficient/faster queries. 
+Crossover errors views USED TO BE created for each of the apps (rds,accum,kuband,snow) in provisions. These views were phased out as it became apparent that they were extremely inefficient. This section of the wiki remains for reference only. The crossover errors views should only be re-implemented if it becomes necessary for some unforeseen reason in the future. The one major advantage to such a view is the ease with which it can be queried. This makes writing functions that use crossover errors very simple. The tradeoff is speed.  
 
-* The crossover errors views are as follows: rds_crossover_errors, snow_crossover_errors, kuband_crossover_errors, and accum_crossover_errors. These can be referenced like any other table in the database.
+* The crossover errors views were as follows: rds_crossover_errors, snow_crossover_errors, kuband_crossover_errors, and accum_crossover_errors. These could be referenced like any other table in the database.
 
-The crossover errors view is created for each of the applications with the following code in provisions:
+The crossover errors view was created for each of the applications with the following code in provisions:
 ```BASH
 # CREATE DATABASE VIEWS FOR CROSSOVER ERRORS (CURRENTLY ONLY USED FOR GEOSERVER CROSSOVER ERRORS LAYER. SHOULD EVENTUALLY BE REMOVED/REPLACED!)
 viewstr='psql -U postgres -d '$dbName' -c "CREATE VIEW app_crossover_errors AS WITH cx1 AS (SELECT cx.id, 
@@ -396,3 +419,5 @@ eval ${viewstr//app/accum}
 eval ${viewstr//app/kuband}
 
 ```
+
+Note that the above code is no longer in provisions. If crossover errors views are ever re-implemented, this code should be put back into provisions after the installation of postgreSQL. Alternatively, this code can be directly entered into a terminal of an already built version of OPS. 
