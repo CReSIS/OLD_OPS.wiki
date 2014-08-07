@@ -10,7 +10,7 @@ service tomcat6 stop
 
 2) use the mv command to move `/var/www/sites/[current server name]/` to `/var/www/sites/[new server name]/`
 
-3) Edit httpd.conf and replace the line `Include /var/www/sites/[current server name]/conf/ops.conf` with `Include /var/www/sites/[new server name]/conf/ops.conf`
+3) Edit `/etc/httpd/conf/httpd.conf` and replace the line `Include /var/www/sites/[current server name]/conf/ops.conf` with `Include /var/www/sites/[new server name]/conf/ops.conf`
 
 4) Edit the /var/www/sites/[server name]/conf/ops.conf and replace all instances of the current server's name with the new server's name. 
 
