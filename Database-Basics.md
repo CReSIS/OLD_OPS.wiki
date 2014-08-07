@@ -21,6 +21,8 @@ This page contains basic information about the Database.
 ![](https://www.lucidchart.com/publicSegments/view/53e3ec4e-4ee4-493a-b65e-19020a004c35/image.png)
 [Full Resolution ER Diagram](https://camo.githubusercontent.com/aa6b4776b31f111452ca6eaea5e1b60eac96d52a/68747470733a2f2f7777772e6c7563696463686172742e636f6d2f7075626c69635365676d656e74732f766965772f35336533656334652d346565342d343933612d623635652d3139303230613030346333352f696d6167652e706e67)
 
+* The .pdf and .vdx versions of the most recent ER diagram can be found [here](https://github.com/CReSIS/OPS/tree/master/ER_diagrams)
+
 * Note: by entering `\d table_name;` into psql, one can see the columns (including their type and modifiers), indexes, foreign key constraints, and references of any table in the database (replacing 'table_name' with a table of interest). 
 
 ## Paths
