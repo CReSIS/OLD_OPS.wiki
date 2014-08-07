@@ -17,6 +17,8 @@
 
 [Logs](Logs)
 
+[Changing the Server Name](Changing-the-Server-Name)
+
 ## GeoPortal Documentation
 
 [GeoPortal Basics](GeoPortal-Basics)
