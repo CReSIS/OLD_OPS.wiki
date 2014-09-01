@@ -7,13 +7,16 @@ sudo -i
 service httpd stop
 service tomcat6 stop
 su postgres
-/usr/pgsql-9.3/bin/pg_ctl stop -m fast -D /cresis/snfs1/web/ops/pgsql/9.3
+/usr/pgsql-9.3/bin/pg_ctl stop -m fast -D /db/pgsql/9.3
 ```
 
 To start the server:
 
 ```bash
-/usr/pgsql-9.3/bin/pg_ctl start -D /cresis/snfs1/web/ops/pgsql/9.3
+sudo -i
+su postgres
+/usr/pgsql-9.3/bin/pg_ctl start -D /db/pgsql/9.3
+exit # to log out of postgres and run the next commands as root
 service tomcat6 start
 service httpd start
 ```
