@@ -107,3 +107,17 @@ pg_restore --data-only --disable-triggers --no-data-for-failed-tables -d ops /pa
 * Once the database has been restored, check that there were no warnings or errors and make sure the data looks correct. Note that warning/errors may occur for tables postgres manages automatically (tables that contain no CReSIS-specific OPS data, only metadata maintained by postgres internally). 
 
 * Issue a `VACUUM ANALYZE` after the database has been restored. 
+
+## Database Monitoring
+
+Need to expand this section to discuss ways to monitor all the different things going on and where connections/requests are coming from.
+
+sudo -i
+su postgres
+psql ops
+# SELECT datname,usename,client_addr,waiting,query_start FROM pg_stat_activity;
+ datname | usename  | client_addr | waiting |          query_start          
+---------+----------+-------------+---------+-------------------------------
+ ops     | admin    | 127.0.0.1   | f       | 2014-10-01 10:30:04.878004-05
+ ops     | admin    | 127.0.0.1   | f       | 2014-10-01 10:29:48.931431-05
+ ops     | postgres |             | f       | 2014-10-01 10:36:22.515665-05
