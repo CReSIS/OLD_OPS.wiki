@@ -114,6 +114,7 @@ pg_restore --data-only --disable-triggers --no-data-for-failed-tables -d ops /pa
 
 Need to expand this section to discuss ways to monitor all the different things going on and where connections/requests are coming from.
 
+<PRE>
 sudo -i
 su postgres
 psql ops
@@ -123,3 +124,4 @@ SELECT datname,usename,client_addr,waiting,query_start FROM pg_stat_activity;
  ops     | admin    | 127.0.0.1   | f       | 2014-10-01 10:30:04.878004-05
  ops     | admin    | 127.0.0.1   | f       | 2014-10-01 10:29:48.931431-05
  ops     | postgres |             | f       | 2014-10-01 10:36:22.515665-05
+</PRE>
