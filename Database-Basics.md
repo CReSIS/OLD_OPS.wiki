@@ -14,6 +14,8 @@ This page contains basic information about the Database.
 **[Database Backup](https://github.com/CReSIS/OPS/wiki/Database-Basics#database-backup)**
 
 **[Database Dump and Restore](https://github.com/CReSIS/OPS/wiki/Database-Basics#database-dump-and-restore)**
+
+**[Database Monitoring](https://github.com/CReSIS/OPS/wiki/Database-Basics#database-monitoring)**
 ***
 
 ## ER Diagram
@@ -115,7 +117,7 @@ Need to expand this section to discuss ways to monitor all the different things 
 sudo -i
 su postgres
 psql ops
-# SELECT datname,usename,client_addr,waiting,query_start FROM pg_stat_activity;
+SELECT datname,usename,client_addr,waiting,query_start FROM pg_stat_activity;
  datname | usename  | client_addr | waiting |          query_start          
 ---------+----------+-------------+---------+-------------------------------
  ops     | admin    | 127.0.0.1   | f       | 2014-10-01 10:30:04.878004-05
