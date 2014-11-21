@@ -4,7 +4,7 @@ Say we get a new GeoTIFF and want to add it as a reference layer in GeoServer. H
 
 Copy the file to the server and place it in the data directory:
 
-`/cresis/snfs1/web/[ops or ops2]/geoserver/data/*` and then place it in the correct directory. An arctic GeoTiff would go in `/arctic/raster/`
+`/db/geoserver/data/*` and then place it in the correct directory. An arctic GeoTiff would go in `/arctic/raster/`
 
 Note that to permanently include the GeoTIFF you will have to add it to the geoserver.zip file [here](https://ops.cresis.ku.edu/data/geoserver/). This file is used in provisions.
 
