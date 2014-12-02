@@ -23,14 +23,14 @@ Logs concerning server access and errors can be found in `/var/www/sites/ops.cre
 * More logs can be added to views and other parts of the OPS Django application if needed by following the examples in the documentation and createPath().
 
 ## PostgreSQL Logs
-PostgreSQL maintains logs in the `/cresis/snfs1/web/ops/pgsql/9.3/pg_log/` directory. Currently, the PostgreSQL configuration is set to keep a log for each day of the week, which is overwritten each week. The format, verbosity, and frequency of the logs maintained by postgreSQL can be edited in the `postgresql.conf` file located 
-in the `/cresis/snfs1/web/ops/pgsql/9.3/` directory.
+PostgreSQL maintains logs in the `/db/pgsql/9.3/pg_log/` directory. Currently, the PostgreSQL configuration is set to keep a log for each day of the week, which is overwritten each week. The format, verbosity, and frequency of the logs maintained by postgreSQL can be edited in the `postgresql.conf` file located 
+in the `/db/pgsql/9.3/` directory.
 
-* PostgreSQL logs are text documents that can become very large and difficult to interpret. for this reason, a report based on the logs is generated each week. This report is an html document that can be opened with any standard web browser and makes reviewing database activity and performance very easy. It is highly recommended that these reports be looked at on a weekly basis to find areas where the database could be optimized. The PostgreSQL html report is located in the `/cresis/snfs1/web/ops/postgresql_reports/` directory.
+* PostgreSQL logs are text documents that can become very large and difficult to interpret. For this reason, a report based on the logs is generated each week. This report is an html document that can be opened with any standard web browser and makes reviewing database activity and performance very easy. It is highly recommended that these reports be looked at on a weekly basis to find areas where the database could be optimized. The PostgreSQL html report is located in the `/db/postgresql_reports/` directory.
 
 * Note that the PostgreSQL reports are generated each week on Sunday by a [CRON](https://github.com/CReSIS/OPS/wiki/CentOS-Basics#cron) job.
 
-* Note that PostgreSQL reports are currently set to be removed from `/cresis/snfs1/web/ops/postgresql_reports/` by a CRON job when they are more than 2 months old.
+* Note that PostgreSQL reports are currently set to be removed from `/db/postgresql_reports/` by a CRON job when they are more than 2 months old.
 
 * PostgreSQL reports are generated using [pgBadger](http://dalibo.github.io/pgbadger/).
 
