@@ -29,7 +29,7 @@ This page contains basic information about the Database.
 
 ## Paths
 
-`/cresis/snfs1/web/[ops or ops2]/pgsql/*` is the database data directory which contains the data and configuration.
+`/db/pgsql/*` is the database data directory which contains the data and configuration.
 
 ## Executing Queries
 
