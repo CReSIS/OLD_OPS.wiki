@@ -1,0 +1,1 @@
+After you install the VM, you need to do the following setup. 'File'--'Preferences'--'Network'--Click 'Host-only Networks'--Click 'Edit host-only network'--On the 'Adapter' tab, change IPv4 Address to 192.168.111.222
