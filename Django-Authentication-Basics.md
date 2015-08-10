@@ -78,7 +78,7 @@ Creating users is simple. One can use the createUser() view or follow the proced
 
 1. Become user root `sudo -i`
 2. Activate the virtual environment `source /usr/bin/venv/bin/activate`
-3. Start the Django shell `python /var/django/ops/mange.py shell`
+3. Start the Django shell `python /var/django/ops/manage.py shell`
 4. Modify the following code (set username,email,password) and paste into the Django shell. You can also edit the default permissions if you want to. The permissions shown are for a default CReSIS internal data user.
 
 ```python
