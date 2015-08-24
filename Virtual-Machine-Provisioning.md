@@ -14,7 +14,7 @@ Updated 05/27/2014 for [conf/provisions.sh VERSION](https://github.com/CReSIS/OP
 
 `dbName` sets the name of the database
 
-`installPgData` if set the bulkloader (requiring datapacks) is used. At this update it doesn't work.
+`installPgData` if set the bulkloader (requiring datapacks) is used.  See more about this process [here](https://github.com/CReSIS/OPS/wiki/Data-bulkload)
 
 `snfsBasePath` the base path to the system on snfs1 (eg. "/cresis/snfs1/web/ops2/")
 
@@ -315,7 +315,7 @@ if [ $installPgData -eq 1 ]; then
 fi
 ```
 
-This section optionally installs and bulkloads data using the pg_bulkload tool.
+This section optionally installs and bulkloads data using the pg_bulkload tool.  See more about this process [here](https://github.com/CReSIS/OPS/wiki/Installing-and-Configuring-Eclipse).
 
 ## Constraints
 
@@ -354,7 +354,7 @@ if [ -f /vagrant/data/geoserver/geoserver.zip ]; then
 else
 
 	# DOWNLOAD THE DATA PACK FROM CReSIS (MINIMAL LAYERS)
-	cd /vagrant/data/geoserver/ && wget https://ops.cresis.ku.edu/data/geoserver/geoserver.zip
+	cd /vagrant/data/geoserver/ && wget https://data.cresis.ku.edu/data/ops/geoserver.zip
 	
 	# UNZIP THE DOWNLOADED DATA PACK
 	unzip /vagrant/data/geoserver/geoserver.zip -d $geoServerDataPath"data/"
