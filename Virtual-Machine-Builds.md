@@ -29,7 +29,7 @@ Next, you will be prompted to add django admins. There can be zero or more admin
 
 Finally, you will be asked if django should operate in debug mode. The answer to this question should always be 'no' in a production environment. If working in a development environment, however, activating django's debug mode may provide insight to errors encountered during development. This is the last time you need to give input to the process.
 
-* Should you want to preload a portion of the database (i.e. for a field deployment), follow [these instructions] instead (https://github.com/CReSIS/OPS/wiki/Data-bulkload).
+* Should you want to preload a portion of the database (i.e. for a field deployment), follow [these instructions](https://github.com/CReSIS/OPS/wiki/Data-bulkload) instead.
 
 * If one wants to have the eclipse IDE pre-installed and configured for the build, follow [these instructions](https://github.com/CReSIS/OPS/wiki/Installing-and-Configuring-Eclipse).
 
