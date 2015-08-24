@@ -4,7 +4,7 @@ If you would like to load a portion of the database when creating a new build, u
 ### Select the desired data
 * Use [OPS](http://ops.cresis.ku.edu/) to digitize a polygon over the desired area and get the WTK coordinates.  
 * In MATLAB, type edit opsGetFramesWithinPolygon.m
-* Append the script with the following code:Then use the MATLAB script
+* Append the script with the following code:
 
 `for idx=1:length(decodedJson.frame)`   
 `seg{idx} = decodedJson.frame{idx}(1:11);`   
@@ -12,7 +12,7 @@ If you would like to load a portion of the database when creating a new build, u
 `unique(seg)`   
 
 
-* After collecting the desired segments, run opsGetInitialData to produce a URL that you will use to download the datapack
+* After collecting the desired segments with the above script, run opsGetInitialData to produce a URL that you will use to download the datapack
 * Import and boot the template VM
 * Download the datapacks from the URLs generated from opsGetInitialData
 * Open a terminal and enter the following code:
