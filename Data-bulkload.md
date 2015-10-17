@@ -22,7 +22,7 @@ If you would like to load a portion of the database when creating a new build, u
 `mkdir -p /vagrant && cd /vagrant`   
 `git clone https://github.com/cresis/OPS.git .`    
 `mv /home/ops/Downloads/*.tar.gz /vagrant/data/postgresql/`  
-`vi /vagrant/provisions.sh`   
+`vi /vagrant/conf/provisions.sh`   
 `i`   
 Set installPgData = 1 (near the top of the file, under 'SET SOME STATIC INPUTS'), then press Esc   
 `:x`   
