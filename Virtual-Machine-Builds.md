@@ -2,9 +2,9 @@
 The OPS is distributed on pre-built VM's. These must be built when changes are made.
 
 ### Template VM
-The OPS template VM is called ops.base.ova and is located on /cresis/scratch1/projects/ops/builds/.
+The OPS template VM is called ops.base.ova and is available [here.](https://data.cresis.ku.edu/data/ops/ops.base.ova) 
 
-This VM has CentOS Linux installed, a few additional packages, and the OPS git repo cloned locally.
+This VM has CentOS Linux installed, a few additional packages.
 
 ### Create a new build from the template VM
 * Import and boot the template VM
