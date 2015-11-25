@@ -1,5 +1,5 @@
 Updating OPS
-In general, it is advised to follow the “if it ain’t broke…” school of thought.  However, occasionally new packages or features are added, efficiency improvements are made, or the current version of the software falls past its support date.  As a best practice, it is best to test upgrades within a virtual machine using the test database.  Before modifying the production box, it is also advisable to create a backup of the database should something go awry.  To do so
+In general, it is advised to follow the “if it ain’t broke…” school of thought.  However, occasionally new packages or features are added, efficiency improvements are made, or the current version of the software falls past its support date.  As a best practice, it is best to test upgrades within a virtual machine using the test database.  Before modifying the production box, it is also advisable to create a backup of the database should something go awry.  To do so [ADD BACKUP page].  To upgrade software, follow the steps outlined below.
 
 
 ## Linux Software
@@ -36,6 +36,17 @@ python manage.py test
 
 If that is successful, change the version number within provions.sh (currently line 480), rebuild the VM (see ## for instructions), create a new image (see ## for instructions), test again, and then add the image to the OPS file.
 
+To upgrade Geoserver
+
+
+To upgrade PostgreSQL/PostGIS
+
+
+To upgrade CentOS/LAMP stack/system
+Do be added
+
+VirtualBox
+Upgrades to virtualBox should not affect the OPS in any way.  However, you should run at least V 4.3.10.  Previous versions WILL affect OPS functionality.
 
 ## Software Upgrade Warnings
 
