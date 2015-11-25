@@ -10,10 +10,10 @@ This VM has CentOS Linux installed, a few additional packages.
 * Import and boot the template VM
 * Open a terminal and enter the following code:
 
-`sudo -i`
-`yum update -y`
-`mkdir -p /vagrant && cd /vagrant`
-`git clone https://github.com/cresis/OPS.git .`
+`sudo -i`  
+`yum update -y`  
+`mkdir -p /vagrant && cd /vagrant`  
+`git clone https://github.com/cresis/OPS.git .`  
 `reboot`
 
 * After the VM is rebooted log in and open the terminal, enter the following code:
@@ -47,12 +47,12 @@ Finally, you will be asked if django should operate in debug mode. The answer to
 
 * To finish up the process enter the following commands in a new terminal (close all others):
 
-`sudo -i`
-`yum clean all`
-`history -c`
-`exit`
-`history -c`
-`sudo -i`
+`sudo -i`  
+`yum clean all`  
+`history -c`  
+`exit`  
+`history -c`  
+`sudo -i`  
 `shutdown -h now`
 
 * In Oracle VirtualBox VM Manager right-click on the bare VM and rename the VM (in settings).
