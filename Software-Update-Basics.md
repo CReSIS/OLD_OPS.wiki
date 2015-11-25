@@ -1,3 +1,7 @@
+Updating OPS
+In general, it is advised to follow the “if it ain’t broke…” school of thought.  However, occasionally new packages or features are added, efficiency improvements are made, or the current version of the software falls past its support date.  As a best practice, it is best to test upgrades within a virtual machine using the test database.  Before modifying the production box, it is also advisable to create a backup of the database should something go awry.  To do so
+
+
 ## Linux Software
 
 Updating ANY software installed with yum is simple:
@@ -19,6 +23,19 @@ Updating ANY software intalled with Python is simple:
 [Some Docs](https://pypi.python.org/pypi/pip)
 
 Generally no reboot is needed on python upgrades.
+
+To upgrade Django:
+As of 11/01/15, dganjo requires no migrations (read more here: https://docs.djangoproject.com/en/1.8/topics/migrations/).  If at all possible, it is advisable to avoid migrations, as they create an extra layer between Django and the database, and have the potential to slow down the system.
+
+cd /var/django/ops
+source /usr/bin/venv/bin/activate
+(venv) pip install -U Django
+
+source /usr/bin/venv/bin/activate
+python manage.py test
+
+If that is successful, change the version number within provions.sh (currently line 480), rebuild the VM (see ## for instructions), create a new image (see ## for instructions), test again, and then add the image to the OPS file.
+
 
 ## Software Upgrade Warnings
 
