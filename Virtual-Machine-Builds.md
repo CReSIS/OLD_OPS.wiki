@@ -39,6 +39,12 @@ Finally, you will be asked if django should operate in debug mode. The answer to
 
 * If all tests pass the OPS VM is provisioned and running. Finally you can make sure the GeoPortal is working by visiting [192.168.111.222](192.168.111.222) on your host machine (your computer, not the VM).
 
+*Secure the geoserver by
+-	Logging into the geoserver (192.168.111.222/geoserver/web/)
+-	log in as the administrator (username: root password: pubMaster)
+-	Navigate to the Passwords tab (left hand bar)
+-	Click on Change password and change it to the standard CReSIS OPS password
+
 * To finish up the process enter the following commands in a new terminal (close all others):
 
 `sudo -i`
