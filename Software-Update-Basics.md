@@ -29,19 +29,19 @@ Generally no reboot is needed on python upgrades.
 ## To upgrade Django:
 As of 11/01/15, Dganjo requires no migrations (read more here: https://docs.djangoproject.com/en/1.8/topics/migrations/).  If at all possible, it is advisable to avoid migrations, as they create an extra layer between Django and the database, and have the potential to slow down the system.
 
-'cd /var/django/ops'
-'source /usr/bin/venv/bin/activate'
-'(venv) pip install -U Django'
-'source /usr/bin/venv/bin/activate'
-'python manage.py test'
+`cd /var/django/ops`  
+`source /usr/bin/venv/bin/activate`  
+`(venv) pip install -U Django`  
+`source /usr/bin/venv/bin/activate`  
+`python manage.py test`  
 
 If that is successful, you can change the version number within provions.sh (currently line 480), rebuild the VM (see ## for instructions), create a new box image (see ## for instructions), test again, and then add the image to the OPS file.
 
 ## To upgrade Geoserver
-In the test box, stop the server with 'service httpd stop'
+In the test box, stop the server with `service httpd stop`
 remove the geoserver.war file from both /vagrant/conf/geoserver/ and /var/lib/tomcat6/webapps/, 
 download the most recent version of the Web Archive (war) for servlet container, and put it in those two locations again. 
-restart the server with 'service httpd start'
+restart the server with `service httpd start`
 Open OPS in your browser, and check to see the map tiles load in (192.168.111.222), you should also see the version number update on the geoserver page (192.168.111.222/geoserver/web)
 If successful, you can add the new war file to the github page (conf/geoserver)
 
