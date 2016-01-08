@@ -101,6 +101,6 @@ More information [here](http://www.mathworks.com/help/map/index.html) under the 
 
 ## Upgrading GeoServer
 
-As GeoServer releases new versions you may want to upgrade. First read the changelog and note any non-backwards compatible changes and address them. If all is well you can simply swap the geoserver.war file with the new one and restart tomcat6. Easy!
+As GeoServer releases new versions you may want to upgrade. First read the changelog and note any non-backwards compatible changes and address them. If all is well you can simply swap the geoserver.war file with the new one, and run updateGeoserver.sh Easy!
 
 Because the GEOSERVER_DATA_DIR linux environment variable is set the new software will automatically recognize the OPS custom configuration and data and continue to run as expected.
