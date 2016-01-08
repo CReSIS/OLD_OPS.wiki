@@ -43,4 +43,4 @@ OPS-GEOPORTAL/
 
 `ol-custom/` is the OPS custom built ol (OpenLayers) library which essentially is a subset of the complete ol source code, but only the pieces the OPS GeoPortal needs/uses. This allows it to load fast. [More Information Here](http://docs.openlayers.org/library/deploying.html)
 
-`opsBuildPortal.py` this python script is used to create new builds of the source code found in `app/`. For more details on this see (GeoPortal-Build-Process)[GeoPortal-Build-Process]
+`opsBuildPortal.py` this python script is used to create new builds of the source code found in `app/`. For more details on this see (GeoPortal-Build-Process)[https://github.com/CReSIS/OPS/wiki/GeoPortal-Build-Process]
