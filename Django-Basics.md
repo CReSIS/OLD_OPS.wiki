@@ -94,7 +94,7 @@ There are a few more files in the ops/ops directory but they are not very import
 
 # Django manage.py
 
-You must have the Virtual Environment activated `source /usr/bin/venv/bin activate`
+You must have the Virtual Environment activated `source /usr/bin/venv/bin/activate`
 
 The file manage.py allows you to manage the Django application. Below are some of the useful functions.
 
