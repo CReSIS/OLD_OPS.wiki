@@ -19,10 +19,14 @@ Once the compiled outputs are pushed into the CReSIS/OPS repository, to update t
 
 `git clone https://github.com/CReSIS/OPS-GEOPORTAL.git [yourLocalDirectory]`
 
+The basic framework for the software came from [OpenLayers](http://openlayers.org/).
+
+It also uses the [Sencha libraries](https://docs.sencha.com/) which are an extension to javascript (these are needed when you compile the javascript).
+
 ## Directory Structure
 
 
-These are the basic pieces (there are more but these are the key ones).
+These are the basic pieces (there is more but these are the key ones).
 
 
 ```
@@ -42,7 +46,7 @@ OPS-GEOPORTAL/
    opsBuildPortal.py
 ```
 
-`app/` this directory contains the actual source code of the application you are creating. Most all of the development you do occurs in this directory.
+`app/` this directory contains the actual source code of the application you are creating. Most of the development you do occurs in this directory.
 
 `app/controller/` this directory contains all of the controllers. Controllers contain the logic of the views. For example a view defines where a button is rendered and what it looks like and a controller defines what happens when the button gets clicked.
 
