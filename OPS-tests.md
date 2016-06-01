@@ -85,7 +85,7 @@ New tests should be added as frequently as the need arises. It is suggested that
 * When unexpected behavior is discovered in an existing view (write a test to make sure it never happens again).
   
 ## How to add new tests
-New tests should be defined in `/var/django/ops/opsTests.py`.
+New tests should be defined in `/var/django/ops/opsTests/testOps.py`.
 
 New tests should follow approximately the same pattern as existing tests. A test for the deleteLayer() view is shown below:
 
