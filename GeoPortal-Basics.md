@@ -1,13 +1,18 @@
-The GeoPortal source code is stored in CReSIS/OPS-GEOPORTAL. The geoportal is built from the source code and then the compiled outputs are copied into the CReSIS/OPS respository at [/conf/geoportal/](https://github.com/CReSIS/OPS/tree/master/conf/geoportal).
+The GeoPortal source code is stored in CReSIS/OPS-GEOPORTAL. The geoportal is built from the source code and then the compiled outputs are pushed into the CReSIS/OPS respository at [/conf/geoportal/](https://github.com/CReSIS/OPS/tree/master/conf/geoportal).
 
 Building the geoportal is explained [here](GeoPortal-Build-Process).
-/vagrant/conf/geoportal
+
+Once the compiled outputs are pushed into the CReSIS/OPS repository, to update the live system:
+<OL>
+<LI>cd /vagrant/
+<LI>git pull
+<LI>sh conf/tools/updateGeoportal.sh
+</OL>
 
 ***
-**[Get the source code](https://github.com/CReSIS/OPS/wiki/GeoPortal-Basics#Get-the-source-code)**
+**[Get the source code](GeoPortal-Basics#Get-the-source-code)**
 
-
-
+**[Directory Structure](GeoPortal-Basics#Directory-Structure)**
 ***
 
 ## Get the source code
