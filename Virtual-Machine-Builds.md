@@ -36,7 +36,9 @@ Finally, you will be asked if django should operate in debug mode. The answer to
 
 * After the VM is provisioned (30-40 minutes) one should run tests to ensure everything is working as expected. First, run the OPS tests using manage.py (see [this](https://github.com/CReSIS/OPS/wiki/OPS-tests#how-to-run-tests) for more info). Next, open MATLAB (cresis only) and run the following command: `opsTests`.
 
-* **CURRENT ISSUE**, a user with create permissions must manually be created.  See: [createUserExample.py](https://github.com/CReSIS/OPS/blob/master/conf/tools/createUserExample.py).  **To start, create an anonymous user.**
+* **CURRENT ISSUE**, a user with create permissions must manually be created.  See: [createUserExample.py](https://github.com/CReSIS/OPS/blob/master/conf/tools/createUserExample.py). You will need to create an anonymous user for the system to work properly: username: "anonymous", email: "anonymous@ku.edu", password: "anonymous".
+First edit the createUserExample.py file with the new user information. Then follow the instructions in the header
+of createUserExample.py to run python. From within python you can run "execfile('createUserExample.py')".
 
 * Before testing, make sure the virtual box network environment is set up to use 192.168.111.222.  See [Virtualbox installation](https://github.com/CReSIS/OPS/wiki/VirtualBox-Installation) for directions on how to set this up. 
 
