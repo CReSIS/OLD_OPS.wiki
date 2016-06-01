@@ -9,6 +9,8 @@ Once the compiled outputs are pushed into the CReSIS/OPS repository, to update t
 <LI>sh conf/tools/updateGeoportal.sh
 </OL>
 
+The updateGeoportal.sh script replaces the contents of /var/www/html/* which is what Apache serves.
+
 ***
 **[Get the source code](GeoPortal-Basics#Get-the-source-code)**
 
