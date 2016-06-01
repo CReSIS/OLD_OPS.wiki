@@ -13,7 +13,7 @@ This VM has CentOS Linux installed, a few additional packages.
 
 `sudo -i`  
 `yum update -y`  
-`mkdir -p /vagrant && cd /vagrant`  
+`mkdir /vagrant && cd /vagrant`  
 `git clone https://github.com/cresis/OPS.git .`  
 `reboot`
 
