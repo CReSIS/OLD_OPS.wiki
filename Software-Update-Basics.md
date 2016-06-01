@@ -40,7 +40,7 @@ If that is successful, you can change the version number within provions.sh (cur
 ## To upgrade Geoserver
 *In the test box, stop the server with `service httpd stop`  
 *Remove the geoserver.war file from both /vagrant/conf/geoserver/ and /var/lib/tomcat6/webapps/  
-*Download the most recent version of the Web Archive (war) for servlet container, and put it in those two locations again   
+*Download the most [recent stable version](http://geoserver.org/release/stable/) of the Web Archive (war) for servlet container, and put it in those two locations.
 *Restart the server with `service httpd start`  
 *Open OPS in your browser, and check to see the map tiles load in (192.168.111.222), you should also see the version number update on the geoserver page (192.168.111.222/geoserver/web)  
 *If successful, you can add the new war file to the github page (conf/geoserver), and rebuild the OPS image.  
