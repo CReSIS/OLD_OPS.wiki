@@ -17,6 +17,10 @@ A python script has been created to simplify the building process. To run it you
 
 [Sencha Cmd (Tested at 4.0.4)](http://www.sencha.com/products/sencha-cmd/download)
 
+A nice Python IDE which can be used for compiling the javascript is PyCharm. It can also be used for editing the javascript files.
+
+[PyCharm](https://www.jetbrains.com/pycharm/download/)
+
 ## Build Types
 
 This script will do a complete build, there are two types of builds.
@@ -109,6 +113,13 @@ logFileObj.close()
 
 This section writes the log entry.
 
+## Build Types
+
+## Using PyCharm
+
+Open the project by choosing the OPS-GEOPORTAL directory/repository.
+Once your edits are completed, to create the .js file right click on opsBuildPortal.py and choose run.
+
 ## Deploying a Build
 
-Once a build is complete it is located in `build/[production/testing]/OPS/*` Everything under the OPS/ directory is what you want to copy to the OPS project (PRODUCTION ONLY) or your local VM (TESTING).
+Once a build is complete it is located in `build/[production/testing]/OPS/*` Everything under the OPS/ directory is what you want to push into the /conf/geoportal/ directory of the OPS repository. See the [GeoPortal Basic](GeoPortal-Basics) page for the remaining steps.
