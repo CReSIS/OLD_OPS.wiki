@@ -8,6 +8,7 @@ This VM has CentOS Linux installed, a few additional packages.
 
 ### Create a new build from the template VM
 * Import and boot the template VM
+* Default login information: username: ops, password: pubOps
 * Open a terminal and enter the following code:
 
 `sudo -i`  
