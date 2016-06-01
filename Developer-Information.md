@@ -1,7 +1,7 @@
 ![](https://www.lucidchart.com/publicSegments/view/53861700-75b4-4b29-a2af-25650a0097f7/image.png)
 
 ## Virtual Machine Documentation
-[Virtual Machine Builds](Virtual-Machine-Build/Installation)
+[Virtual Machine Builds/Installation](Virtual-Machine-Builds)
 
 [Virtual Machine Provisioning](Virtual-Machine-Provisioning)
 
