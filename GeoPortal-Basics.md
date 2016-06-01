@@ -1,3 +1,10 @@
+The GeoPortal source code is stored in CReSIS/OPS-GEOPORTAL. The geoportal is built from the source code and then the compiled outputs are copied into the CReSIS/OPS respository at [/conf/geoportal/](https://github.com/CReSIS/OPS/tree/master/conf/geoportal).
+
+***
+**[Get the source code](https://github.com/CReSIS/OPS/wiki/GeoPortal-Basics#Get-the-source-code)**
+
+***
+
 ## Get the source code
 
 `git clone https://github.com/CReSIS/OPS-GEOPORTAL.git [yourLocalDirectory]`
