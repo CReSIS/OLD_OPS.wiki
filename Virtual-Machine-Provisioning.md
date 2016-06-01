@@ -1,6 +1,6 @@
 Updated 05/27/2014 for [conf/provisions.sh VERSION](https://github.com/CReSIS/OPS/commit/71f2d55501248f2ab4be9ed4587de5e751efee25)
 
-## STATIC INPUT PARAMETERS (USER CAN MODIFY WITH CAUTION)
+## Static Input Parameters (Users can modify with caution)
 
 `preProv` installs basic libraries on linux not included on the CReSIS CentOS template
 
@@ -20,7 +20,7 @@ Updated 05/27/2014 for [conf/provisions.sh VERSION](https://github.com/CReSIS/OP
 
 `webDataDir` controls the path for output data from Django (CSV,KML,etc ...)
 
-## GETTING USER INPUT
+## Getting User Input
 
 `read -s -p "Database User (default=admin): " dbUser && printf "\n";`
 `read -s -p "Database Password (default=pubAdmin): " dbPswd && printf "\n";`
@@ -122,7 +122,7 @@ cd ~ && rm -f mod_wsgi-3.4.tar.gz && rm -rf mod_wsgi-3.4
 
 This section installs Apache HTTP web server (httpd) and Mod-WSGI. Mod WSGI is used by Django (Django takes a WSGI request object from Apache and processes it).
 
-## CONFIGURATION FILES
+## Configuration Files
 
 A series of text configuration files are written to the server. A summary is given here.
 
