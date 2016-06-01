@@ -48,7 +48,14 @@ If that is successful, you can change the version number within provions.sh (cur
 ## To upgrade PostgreSQL/PostGIS
 [To be added]
 
-## To upgrade CentOS/LAMP stack/system
+## Updates to Redhat or CentOS (including Apache)
+yum update -y...
+[To be added]
+
+## Upgrading Redhat or Centos
+[To be added]
+
+## Geoportal (Open Layers, Sencha)
 [To be added]
 
 ## VirtualBox
