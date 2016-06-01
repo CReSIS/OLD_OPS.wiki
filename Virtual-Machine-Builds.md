@@ -38,6 +38,8 @@ Finally, you will be asked if django should operate in debug mode. The answer to
 
 * **CURRENT ISSUE**, a user with create permissions must manually be created.  See: [createUserExample.py](https://github.com/CReSIS/OPS/blob/master/conf/tools/createUserExample.py).  **To start, create an anonymous user.**
 
+* Before testing, make sure the virtual box network environment is set up to use 192.168.111.222.  See [Virtualbox installation](https://github.com/CReSIS/OPS/wiki/VirtualBox-Installation) for directions on how to set this up. 
+
 * If all tests pass the OPS VM is provisioned and running. Finally you can make sure the GeoPortal is working by visiting [192.168.111.222](192.168.111.222) on your host machine (your computer, not the VM).
 
 * Secure the geoserver by:
