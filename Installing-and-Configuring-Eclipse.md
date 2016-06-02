@@ -8,33 +8,46 @@ Eclipse is an integrated development environment that can be useful for editing 
 **[Configuring OPS as a Django Project](https://github.com/CReSIS/OPS/wiki/Installing-and-Configuring-Eclipse#configuring-ops-as-a-django-project)**
 ***
 ## Downloading and installing Eclipse
-1) From the VM, download the latest version of eclipse with firefox [here](http://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/luna/R/eclipse-standard-luna-R-linux-gtk-x86_64.tar.gz&r=1).
+1) From the VM, download the latest 64 bit version for Linux of the [eclipse installer](http://www.eclipse.org/downloads/?osType=linux) using Firefox.
+/download.php?file=/technology/epp/downloads/release/luna/R/eclipse-standard-luna-R-linux-gtk-x86_64.tar.gz&r=1).
 
 2) Enter the following lines of code in a terminal:
 ```bash
 sudo -i # switch to root
-tar -zxf /home/ops/Downloads/eclipse*.tar.gz -C /opt # unzip, untar and send outputs to /opt/ directory
-chmod -R +r /opt/eclipse # allow any user to use eclipse
-# Create a new run script in /usr/bin/ for eclipse:
-touch /usr/bin/eclipse
-chmod 755 /usr/bin/eclipse
+tar -zxf eclipse-inst-linux64.tar.gz -C /opt # unzip, untar and send outputs to /opt/ directory
+/opt/eclipse-installer/eclipse-inst # Run the installer
+# Update the installer (menu in upper right corner)
+# Choose "advanced mode" (menu in upper right corner)
+# Choose "Eclipse Eclipse IDE for Java Developers". Note the Product Version: "Latest Release (VERSION)".
+# Choose "Manage Bundle Pools" and create a new agent at /opt/eclipse-pool/pool
+# Click "Next"
+# Do not change setterings in "Projects". Click "Next"
+# Check "Show all variables"
+# Set "Installation folder name" to match your installation, see  (e.g. "Mars"). Remove any previous installation in that folder (e.g. rm -rf /opt/eclipse/Mars).
+# Set "Root install folder" to "/opt/eclipse/"
+# Click "Finish"
 ```
 3) Open the new /usr/bin/eclipse file with gedit: `gedit /usr/bin/eclipse`
 
-4) Paste the following into the file:
+4) Paste the following into the file (replace VERSION with the "Installation folder name" you used above):
 ```bash
 #!/bin/sh
-export ECLIPSE_HOME="/opt/eclipse"
+export ECLIPSE_HOME="/opt/eclipse/VERSION/eclipse/"
 
 $ECLIPSE_HOME/eclipse $*
 ```
 5) Save the file and exit gedit
 
-6) start eclipse from the terminal: `eclipse&`
+6) Make the file executable by running the following in a terminal:
+```bash
+chmod 755 /usr/bin/eclipse
+```
 
-7) If everything worked propertly, a 'Workspace Launcher' will open. Accepting the default is fine.
+7) start eclipse from the terminal: `eclipse&`
 
-8) Remove eclipse*.tar.gz from /home/ops/Downloads: `rm -f /home/ops/Downloads/eclipse*.tar.gz`
+8) If everything worked propertly, a 'Workspace Launcher' will open. Accepting the default is fine.
+
+9) Remove eclipse*.tar.gz from /home/ops/Downloads: `rm -f /home/ops/Downloads/eclipse*.tar.gz`
 
 ## Installing PyDev
 Pydev is a plugin for Eclipse that enables Python and Django projects. 
