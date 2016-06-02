@@ -8,33 +8,32 @@ Eclipse is an integrated development environment that can be useful for editing 
 **[Configuring OPS as a Django Project](https://github.com/CReSIS/OPS/wiki/Installing-and-Configuring-Eclipse#configuring-ops-as-a-django-project)**
 ***
 ## Downloading and installing Eclipse
-1) Download the latest version of eclipse with firefox [here](http://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/luna/R/eclipse-standard-luna-R-linux-gtk-x86_64.tar.gz&r=1).
+1) From the VM, download the latest version of eclipse with firefox [here](http://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/luna/R/eclipse-standard-luna-R-linux-gtk-x86_64.tar.gz&r=1).
 
 2) Enter the following lines of code in a terminal:
 ```bash
 tar -zxf /home/ops/Downloads/eclipse*.tar.gz -C /opt 
 chmod -R +r /opt/eclipse
+# Create a new run script in /usr/bin/
 touch /usr/bin/eclipse
 chmod 755 /usr/bin/eclipse
 ```
-3) Open the eclipse file with vim: `vim /usr/bin/eclipse`
+3) Open the new /usr/bin/eclipse file with gedit: `gedit /usr/bin/eclipse`
 
-4) Enter insert mode by pressing i. 
-
-5) Paste the following into the file:
+4) Paste the following into the file:
 ```bash
 #!/bin/sh
 export ECLIPSE_HOME="/opt/eclipse"
 
 $ECLIPSE_HOME/eclipse $*
 ```
-6) Press the Esc key and then enter the following: `:x`
+5) Save the file and exit gedit
 
-7) start eclipse from the terminal: `eclipse&`
+6) start eclipse from the terminal: `eclipse&`
 
-8) If everything worked propertly, a 'Workspace Launcher' will open. Accepting the default is fine.
+7) If everything worked propertly, a 'Workspace Launcher' will open. Accepting the default is fine.
 
-9) Remove eclipse*.tar.gz from /home/ops/Downloads: `rm -f /home/ops/Downloads/eclipse*.tar.gz`
+8) Remove eclipse*.tar.gz from /home/ops/Downloads: `rm -f /home/ops/Downloads/eclipse*.tar.gz`
 
 ## Installing PyDev
 Pydev is a plugin for Eclipse that enables Python and Django projects. 
