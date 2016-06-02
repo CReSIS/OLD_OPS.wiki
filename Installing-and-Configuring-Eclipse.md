@@ -33,7 +33,7 @@ tar -zxf eclipse-inst-linux64.tar.gz -C /opt # unzip, untar and send outputs to 
 gedit /usr/bin/eclipse
 ```
 
-4) Paste the following into the file (replace VERSION with the "Installation folder name" you used above):
+4) Paste the following into gedit (replace VERSION with the "Installation folder name" you used above):
 ```bash
 #!/bin/sh
 export ECLIPSE_HOME="/opt/eclipse/VERSION/eclipse/"
