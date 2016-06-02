@@ -1,14 +1,22 @@
+Virtual machine (VM) builds are useful for debugging and learning how to use the OPS environment.
+
+There are pre-built VM's that are useful for taking to the field (NEED TO DESCRIBE WHERE THESE ARE AT). The steps below also describe how to create these pre-built VM's.
+ 
 # Build an OPS VM
-The OPS is distributed on pre-built VM's. These must be built when changes are made.
 
-### Template VM
-The OPS template VM is called ops.base.ova and is available [here.](https://data.cresis.ku.edu/data/ops/ops.base.ova) 
+## Creating a Template VM
+NEED TO DESCRIBE THIS PROCESS
 
-This VM has CentOS Linux installed, a few additional packages.
+## Template VM
+The OPS template VM is called ops.base.ova and is available [here.](https://data.cresis.ku.edu/data/ops/ops.base.ova). This VM has minimal software already installed, but is a good starting place for creating a pre-built VM. This VM has CentOS Linux installed and a few additional packages (NEED TO SPECIFY WHICH HERE). It still needs to be "provisioned". The steps below describe how to provision the VM.
 
-### Create a new build from the template VM
-* Import and boot the template VM
-* Run and login to the VM. Default login information: username: ops, password: pubOps
+## Create a new build from the template VM
+* Download the [template VM](https://data.cresis.ku.edu/data/ops/ops.base.ova)
+* [Install Oracle Virtual Box](https://github.com/CReSIS/OPS/wiki/VirtualBox-Installation)
+* Import the template VM into Oracle Virtual Box
+* Set the shared folder path if you want a convenient way to pass files back and forth from your VM.
+* Run the VM
+* Login to the VM Default login information: username: ops, password: pubOps
 * Open a terminal and enter the following code:
 
 `sudo -i`  
