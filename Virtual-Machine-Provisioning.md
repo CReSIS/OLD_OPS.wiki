@@ -250,7 +250,7 @@ pip install scipy
 yum -y install geos-devel
 ```
 
-Pip and Yum are used to install all of the needed python packages.
+The commands pip and yum are used to install all of the needed python packages.
 
 ## Install and Configure Django
 
