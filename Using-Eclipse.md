@@ -26,7 +26,7 @@ cd /var/django/ops
 source /usr/bin/venv/bin/activate
 python manage.py shell
 ```
-* One can save custom manage.py commands by right clicking the OPS project in the PyDev package Explorer and using the `Django ->  Custom command` interface. This makes executing frequent manage.py commands a snap. [Here](https://docs.djangoproject.com/en/1.6/ref/django-admin/#available-commands) are the Django manage.py commands.
+* One can save custom manage.py commands by right clicking the OPS project in the PyDev package Explorer and using the `Django ->  Custom command` interface. This makes executing frequent manage.py commands a snap. [Here](https://docs.djangoproject.com/en/1.9/ref/django-admin/#available-commands) are the Django manage.py commands.
 
 ## Debugging in Eclipse
 Use the Debug perspective for debugging.
