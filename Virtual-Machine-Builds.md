@@ -1,6 +1,6 @@
 Virtual machine (VM) builds are useful for debugging and learning how to use the OPS environment.
 
-There are pre-built VM's that are useful for taking to the field (NEED TO DESCRIBE WHERE THESE ARE AT). The steps below also describe how to create these pre-built VM's.
+There are pre-built VM's that are useful for taking to the field (https://data.cresis.ku.edu/data/ops/). The steps below also describe how to create these pre-built VM's.
  
 # Build an OPS VM
 
