@@ -90,8 +90,6 @@ git remote set-url origin https://GITHUB_USERNAME@github.com/cresis/OPS.git
 # Create a pre-built VM
 After following the steps in [Build an OPS VM](Build an OPS VM), do the following:
 
-* In Oracle VirtualBox VM Manager click on the VM that you created and rename the VM (in settings). For example:
-
-`ops.build.yyyy.mm.dd` (eg. "ops.build.2014.05.15")
+* In Oracle VirtualBox VM Manager click on the VM that you created and rename the VM. Select the "General" settings. Then select the "Basic" tab under the General settings and then change the Name field. Our typical naming convention is: `ops.build.yyyy.mm.dd` (e.g. "ops.build.2014.05.15")
 
 * In Oracle VirtualBox VM Manager select `File > Export Appliance` and select the renamed VM, decide on an output location, and OVF 1.0 as the format. At CReSIS, these prebuilt VM's are shared at /cresis/snfs1/dataproducts/public/data/ops/ which is https://data.cresis.ku.edu/data/ops/.
