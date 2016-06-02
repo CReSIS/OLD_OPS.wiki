@@ -16,16 +16,17 @@ Eclipse is an integrated development environment that can be useful for editing 
 sudo -i # switch to root
 tar -zxf eclipse-inst-linux64.tar.gz -C /opt # unzip, untar and send outputs to /opt/ directory
 /opt/eclipse-installer/eclipse-inst # Run the installer
+# Do the following in the installer GUI:
 # Update the installer (menu in upper right corner)
 # Choose "advanced mode" (menu in upper right corner)
 # Choose "Eclipse Eclipse IDE for Java Developers". Note the Product Version: "Latest Release (VERSION)".
 # Choose "Manage Bundle Pools" and create a new agent at /opt/eclipse-pool/pool
-# Click "Next"
-# Do not change setterings in "Projects". Click "Next"
+# Click "Next".
+# Do not change setterings in "Projects". Click "Next".
 # Check "Show all variables"
 # Set "Installation folder name" to match your installation, see  (e.g. "Mars"). Remove any previous installation in that folder (e.g. rm -rf /opt/eclipse/Mars).
 # Set "Root install folder" to "/opt/eclipse/"
-# Click "Finish"
+# Click "Finish".
 ```
 3) Open the new /usr/bin/eclipse file with gedit: `gedit /usr/bin/eclipse`
 
