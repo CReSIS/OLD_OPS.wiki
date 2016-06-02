@@ -51,7 +51,7 @@ chmod 755 /usr/bin/eclipse
 
 8) If everything worked propertly, a 'Workspace Launcher' will open. Accepting the default is fine.
 
-9) Remove eclipse*.tar.gz from /home/ops/Downloads: `rm -f /home/ops/Downloads/eclipse*.tar.gz`
+9) Remove eclipse<nowiki>**</nowiki>.tar.gz from /home/ops/Downloads: `rm -f /home/ops/Downloads/eclipse*.tar.gz`
 
 ## Installing PyDev
 Pydev is a plugin for Eclipse that enables Python and Django projects. 
@@ -93,12 +93,10 @@ Pydev is a plugin for Eclipse that enables Python and Django projects.
 
 12) Open one of the OPS files (ops->views.py, for example). Click 'OK' when prompted to set Default Eclipse Preferences for PyDev.
 
-13) Click 'Read it' when prompted to help keep PyDev alive.
+13) Expand the file opened in step 12 so it takes up most of the eclipse window. Leave the directory tree docked to the left side of the window (these can be changed later, but this is a standard view).
 
-14) Expand the file opened in step 12 so it takes up most of the eclipse window. Leave the directory tree docked to the left side of the window (these can be changed later, but this is a standard view).
+14) Right-Click the OPS project at the top of the directory tree. Go to PyDev -> Set as Django Project.
 
-15) Right-Click the OPS project at the top of the directory tree. Go to PyDev -> Set as Django Project.
+15) Right-Click the OPS project again and go to Properties. Select the PyDev-Django properties and put `manage.py` for Django manage.py and `ops.settings` for Django settings module. Press 'Apply' and then 'OK.'
 
-16) Right-Click the OPS project again and go to Properties. Select the PyDev-Django properties and put `manage.py` for Django manage.py and `ops.settings` for Django settings module. Press 'Apply' and then 'OK.'
-
-17) Eclipse and PyDev are now configured to recognize the OPS project as a Django application. See the [Using Eclipse](https://github.com/CReSIS/OPS/wiki/Using-Eclipse) page for more information on how to effectively use Eclipse with OPS (Not available yet).
+16) Eclipse and PyDev are now configured to recognize the OPS project as a Django application. See the [Using Eclipse](https://github.com/CReSIS/OPS/wiki/Using-Eclipse) page for more information on how to effectively use Eclipse with OPS.
