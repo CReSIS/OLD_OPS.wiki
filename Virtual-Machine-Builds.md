@@ -24,21 +24,20 @@ This VM has CentOS Linux installed, a few additional packages.
 `sh conf/provisions.sh`  
 `reboot`
 
-You will be prompted for a database user/password. Accept the defaults be entering `admin` and `pubAdmin`. At some point you will be asked to accept 2 JAVA licence agreements. A `[MORE]` prompt will appear. You can use your space bar to skip to the YES/NO (hit it until you see YES/NO). Type `YES` for both. 
+You will be prompted for a database user/password. Accept the defaults (`admin` and `pubAdmin`) by pressing enter. At some point you will be asked to accept two JAVA license agreements. A `[MORE]` prompt will appear. You can use your space bar to skip to the YES/NO (hit it until you see YES/NO). Type `yes` for both. 
 
 Next, you will be prompted to add django admins. There can be zero or more admins that will be emailed error information if/when django encounters errors. It is recommended that at least one person be on the admin list to receive and deal with such errors.
 
-Finally, you will be asked if django should operate in debug mode. The answer to this question should always be 'no' in a production environment. If working in a development environment, however, activating django's debug mode may provide insight to errors encountered during development. This is the last time you need to give input to the process.
+Finally, you will be asked if django should operate in debug mode. The answer to this question should always be 'no' in a production environment. If working in a development environment, however, activating django's debug mode may provide insight to errors encountered during development. You can change to and from debug mode later by editing /var/django/ops/ops/settings.py and setting DEBUG to true or false.
 
 * Should you want to preload a portion of the database (i.e. for a field deployment), start the process [here](https://github.com/CReSIS/OPS/wiki/Data-bulkload) instead.
 
 * If one wants to have the eclipse IDE pre-installed and configured for the build, follow [these instructions](https://github.com/CReSIS/OPS/wiki/Installing-and-Configuring-Eclipse).
 
-* After the VM is provisioned (30-40 minutes) one should run tests to ensure everything is working as expected. First, run the OPS tests using manage.py (see [this](https://github.com/CReSIS/OPS/wiki/OPS-tests#how-to-run-tests) for more info). Next, open MATLAB (cresis only) and run the following command: `opsTests`.
+* You will need to create an anonymous user for the system to work properly: username: "anonymous", email: "anonymous@ku.edu", password: "anonymous".
+First edit the [createUserExample.py](https://github.com/CReSIS/OPS/blob/master/conf/tools/createUserExample.py) file with the new user information. This file is located at "/vagrant/conf/tools/" on your virtual box. Then follow the instructions in the header of createUserExample.py to run python. From within python, run "execfile('createUserExample.py')".
 
-* **CURRENT ISSUE**, a user with create permissions must manually be created.  See: [createUserExample.py](https://github.com/CReSIS/OPS/blob/master/conf/tools/createUserExample.py). You will need to create an anonymous user for the system to work properly: username: "anonymous", email: "anonymous@ku.edu", password: "anonymous".
-First edit the createUserExample.py file with the new user information. Then follow the instructions in the header
-of createUserExample.py to run python. From within python you can run "execfile('createUserExample.py')".
+* Run the [OPS tests](https://github.com/CReSIS/OPS/wiki/OPS-tests#how-to-run-tests) to verify Django is operational. Next, open MATLAB (cresis only) and run the following command: `opsTests`.
 
 * Before testing, make sure the virtual box network environment is set up to use 192.168.111.222.  See [Virtualbox installation](https://github.com/CReSIS/OPS/wiki/VirtualBox-Installation) for directions on how to set this up. 
 
