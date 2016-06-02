@@ -48,11 +48,15 @@ First edit the [createUserExample.py](https://github.com/CReSIS/OPS/blob/master/
 ** email: "anonymous@ku.edu"
 ** password: "anonymous".
 
-* Run the [OPS tests](https://github.com/CReSIS/OPS/wiki/OPS-tests#how-to-run-tests) to verify Django is operational. Next, open MATLAB (cresis only) and run the following command: `opsTests`.
+* Run the [OPS tests](https://github.com/CReSIS/OPS/wiki/OPS-tests#how-to-run-tests) to verify Django is operational on the VM.
 
-* Before testing, make sure the virtual box network environment is set up to use 192.168.111.222.  See [Virtualbox installation](https://github.com/CReSIS/OPS/wiki/VirtualBox-Installation) for directions on how to set this up. 
+* Next, run MATLAB from your host machine. After setting up the [cresis-toolbox](https://wiki.cresis.ku.edu/cresis/CReSIS_Toolbox), in Matlab:
+** edit opsCmd and set "gOps.sysUrl = 'http://192.168.111.222/';"
+** run "opsTests"
 
-* If all tests pass the OPS VM is provisioned and running. Finally you can make sure the GeoPortal is working by visiting [192.168.111.222](192.168.111.222) on your host machine (your computer, not the VM).
+* Before testing, make sure the virtual box network environment is set up to use 192.168.111.222.  See [Virtualbox installation](https://github.com/CReSIS/OPS/wiki/VirtualBox-Installation) for directions on how to set the host only adapter to use this IP address.
+
+* If all tests pass the OPS VM is provisioned and running. Finally you can make sure the GeoPortal is working by visiting [192.168.111.222](192.168.111.222) on your host machine.
 
 * Secure the geoserver by:
    - Logging into the geoserver (192.168.111.222/geoserver/web/)
@@ -70,8 +74,11 @@ First edit the [createUserExample.py](https://github.com/CReSIS/OPS/blob/master/
 `sudo -i`  
 `shutdown -h now`
 
-* In Oracle VirtualBox VM Manager right-click on the bare VM and rename the VM (in settings).
+# Create a pre-built VM
+After following the steps in [Build an OPS VM](Build an OPS VM), do the following:
+
+* In Oracle VirtualBox VM Manager click on the VM that you created and rename the VM (in settings). For example:
 
 `ops.build.yyyy.mm.dd` (eg. "ops.build.2014.05.15")
 
-* In Oracle VirtualBox VM Manager select `File > Export Appliance` and select the renamed VM. Select the `/cresis/scratch1/projects/ops/builds/[ouputName].ova` as the directory and OVF 1.0 as the format.
+* In Oracle VirtualBox VM Manager select `File > Export Appliance` and select the renamed VM, decide on an output location, and OVF 1.0 as the format. At CReSIS, these prebuilt VM's are shared at /cresis/snfs1/dataproducts/public/data/ops/ which is https://data.cresis.ku.edu/ops/.
