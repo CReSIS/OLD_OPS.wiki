@@ -28,7 +28,10 @@ tar -zxf eclipse-inst-linux64.tar.gz -C /opt # unzip, untar and send outputs to 
 # Set "Root install folder" to "/opt/eclipse/"
 # Click "Finish".
 ```
-3) Open the new /usr/bin/eclipse file with gedit: `gedit /usr/bin/eclipse`
+3) Create a new /usr/bin/eclipse file with gedit by typing this in the terminal:
+```bash
+gedit /usr/bin/eclipse
+```
 
 4) Paste the following into the file (replace VERSION with the "Installation folder name" you used above):
 ```bash
