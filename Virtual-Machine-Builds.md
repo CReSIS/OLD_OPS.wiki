@@ -8,7 +8,7 @@ There are pre-built VM's that are useful for taking to the field (NEED TO DESCRI
 NEED TO DESCRIBE THIS PROCESS
 
 ## Template VM
-The OPS template VM is called ops.base.ova and is available [here.](https://data.cresis.ku.edu/data/ops/ops.base.ova). This VM has minimal software already installed, but is a good starting place for creating a pre-built VM. This VM has CentOS Linux installed and a few additional packages (NEED TO SPECIFY WHICH HERE). It still needs to be "provisioned". The steps below describe how to provision the VM.
+The OPS template VM is called ops.base.ova and is available [here](https://data.cresis.ku.edu/data/ops/ops.base.ova). This VM has minimal software already installed, but is a good starting place for creating a pre-built VM. This VM has CentOS Linux installed and a few additional packages (NEED TO SPECIFY WHICH HERE). It still needs to be "provisioned". The steps below describe how to provision the VM.
 
 ## Create a new build from the template VM
 * Download the [template VM](https://data.cresis.ku.edu/data/ops/ops.base.ova)
@@ -42,8 +42,11 @@ Finally, you will be asked if django should operate in debug mode. The answer to
 
 * If one wants to have the eclipse IDE pre-installed and configured for the build, follow [these instructions](https://github.com/CReSIS/OPS/wiki/Installing-and-Configuring-Eclipse).
 
-* You will need to create an anonymous user for the system to work properly: username: "anonymous", email: "anonymous@ku.edu", password: "anonymous".
-First edit the [createUserExample.py](https://github.com/CReSIS/OPS/blob/master/conf/tools/createUserExample.py) file with the new user information. This file is located at "/vagrant/conf/tools/" on your virtual box. Then follow the instructions in the header of createUserExample.py to run python. From within python, run "execfile('createUserExample.py')".
+* You will need to create an anonymous user for the system to work properly. 
+First edit the [createUserExample.py](https://github.com/CReSIS/OPS/blob/master/conf/tools/createUserExample.py) file with the new user information. This file is located at "/vagrant/conf/tools/" on your virtual box. Then follow the instructions in the header of createUserExample.py to run python. From within python, run "execfile('createUserExample.py')". This anonymous user should have the following properties:
+** username: "anonymous"
+** email: "anonymous@ku.edu"
+** password: "anonymous".
 
 * Run the [OPS tests](https://github.com/CReSIS/OPS/wiki/OPS-tests#how-to-run-tests) to verify Django is operational. Next, open MATLAB (cresis only) and run the following command: `opsTests`.
 
