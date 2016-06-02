@@ -12,9 +12,10 @@ Eclipse is an integrated development environment that can be useful for editing 
 
 2) Enter the following lines of code in a terminal:
 ```bash
-tar -zxf /home/ops/Downloads/eclipse*.tar.gz -C /opt 
-chmod -R +r /opt/eclipse
-# Create a new run script in /usr/bin/
+sudo -i # switch to root
+tar -zxf /home/ops/Downloads/eclipse*.tar.gz -C /opt # unzip, untar and send outputs to /opt/ directory
+chmod -R +r /opt/eclipse # allow any user to use eclipse
+# Create a new run script in /usr/bin/ for eclipse:
 touch /usr/bin/eclipse
 chmod 755 /usr/bin/eclipse
 ```
