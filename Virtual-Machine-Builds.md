@@ -25,7 +25,9 @@ The OPS template VM is called ops.base.ova and is available [here](https://data.
 `git clone https://github.com/cresis/OPS.git .`  
 `reboot`
 
-* After the VM is rebooted log in and open the terminal, enter the following code:
+* If you want to use "Guest Additions", choose "Devices-->Insert Guest Additions CD Image" from the VM window. This should bring up a few prompts to install the Guest Additions. This will usually ask you to reboot after a successful install before proceeding.
+
+* After the VM is rebooted, log in and open the terminal, enter the following code:
 
 `sudo -i`  
 `cd /vagrant`  
@@ -73,6 +75,17 @@ First edit the [createUserExample.py](https://github.com/CReSIS/OPS/blob/master/
 `history -c`  
 `sudo -i`  
 `shutdown -h now`
+
+# Making changes to the VM setup
+
+OPS is open source on github and so authentication is not needed to grab the source code. However, to push changes back to OPS, you need to authenticate. Some additional commands are needed for this:
+
+<PRE>
+sudo -i
+git config --global user.name "FIRST_NAME LAST_NAME"
+git config --global user.email "YOUR@EMAIL.ADDRESS"
+git remote set-url origin https://GITHUB_USERNAME@github.com/cresis/OPS.git
+</PRE>
 
 # Create a pre-built VM
 After following the steps in [Build an OPS VM](Build an OPS VM), do the following:
