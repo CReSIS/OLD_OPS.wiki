@@ -81,4 +81,4 @@ After following the steps in [Build an OPS VM](Build an OPS VM), do the followin
 
 `ops.build.yyyy.mm.dd` (eg. "ops.build.2014.05.15")
 
-* In Oracle VirtualBox VM Manager select `File > Export Appliance` and select the renamed VM, decide on an output location, and OVF 1.0 as the format. At CReSIS, these prebuilt VM's are shared at /cresis/snfs1/dataproducts/public/data/ops/ which is https://data.cresis.ku.edu/ops/.
+* In Oracle VirtualBox VM Manager select `File > Export Appliance` and select the renamed VM, decide on an output location, and OVF 1.0 as the format. At CReSIS, these prebuilt VM's are shared at /cresis/snfs1/dataproducts/public/data/ops/ which is https://data.cresis.ku.edu/data/ops/.
