@@ -5,7 +5,13 @@ There are pre-built VM's that are useful for taking to the field (https://data.c
 # Build an OPS VM
 
 ## Creating a Template VM
-NEED TO DESCRIBE THIS PROCESS
+NEED TO FINISH DESCRIBING THIS PROCESS
+The template VM has only a minimal setup
+1. Centos base install
+2. Username and password setup for root
+3. Username and password setup for pub
+4. Desktop background image
+5. Virtual box guest additions
 
 ## Template VM
 The OPS template VM is called ops.base.ova and is available [here](https://data.cresis.ku.edu/data/ops/ops.base.ova). This VM has minimal software already installed, but is a good starting place for creating a pre-built VM. This VM has CentOS Linux installed and a few additional packages (NEED TO SPECIFY WHICH HERE). It still needs to be "provisioned". The steps below describe how to provision the VM.
