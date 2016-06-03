@@ -22,7 +22,8 @@ A python script has been created to simplify the building process. Currently the
 
 [PyCharm](https://www.jetbrains.com/pycharm/download/). PyCharm is a convenient IDE for running Python and editing the javascript.
 
-In PyCharm:
+To build the software in PyCharm:
+
 1. Open the project by choosing the OPS-GEOPORTAL directory/repository.
 2. Once your Javascript edits are completed, to create the minified .js file right click on opsBuildPortal.py and choose run.
 3. This should execute with no errors. The outputs are placed in `OPS-GEOPORTAL\build\production\OPS`.
