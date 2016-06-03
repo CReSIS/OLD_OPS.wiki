@@ -69,6 +69,9 @@ sh conf/tools/updateGeoportal.sh
 # Choose no to updating geoportal and yes to enable debug page.
 ```
 
+Now changes you make will immediately show up at http://192.168.111.222/debug/ and you can use Google Chrome's developer tools (Ctrl-Shift-I or Menu-->More Tools-->Developer Tools) to debug the page. Choose the 
+"source" tab in the Chrome developer tool and set break points to help to do this. Pressing F5 will reload changes you make on the VM, but break points will stay in place.
+
 # Directory Structure
 
 These are the basic pieces (there is more but these are the key ones).
