@@ -115,12 +115,14 @@ logFileObj.close()
 
 This section writes the log entry.
 
-## Build Types
+## Build Types (i.e. Creating Minified Javascript)
 
 ## Using PyCharm
 
 Open the project by choosing the OPS-GEOPORTAL directory/repository.
-Once your edits are completed, to create the .js file right click on opsBuildPortal.py and choose run.
+Once your edits are completed, to create the minified .js file right click on opsBuildPortal.py and choose run.
+
+This Python script only works under Windows.
 
 ## Deploying a Build
 
