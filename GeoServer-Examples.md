@@ -6,7 +6,7 @@ Copy the file to the server and place it in the data directory:
 
 `/db/geoserver/data/*` and then place it in the correct directory. An arctic GeoTiff would go in `/arctic/raster/`
 
-Note that to permanently include the GeoTIFF you will have to add it to the geoserver.zip file [here](https://ops.cresis.ku.edu/data/geoserver/geoserver.zip). This file is used in provisions.
+Note that to permanently include the GeoTIFF you will have to add it to the geoserver.zip file [here](https://data.cresis.ku.edu/data/ops/geoserver.zip). This file is used in provisions.
 
 Next you need to tell GeoServer about the new file:
 
