@@ -25,7 +25,9 @@ source /usr/bin/venv/bin/activate
 python manage.py test
 ```
 
- A group of tests, such as those shown below:
+If asked, enter "yes" if it asks you to delete the test database. This happens when the test code fails catastrophically and did not clean up the test database on the last run.
+
+A group of tests, such as those shown below:
  
 ```python
 class createPathTests(TestCase):
