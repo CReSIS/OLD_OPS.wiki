@@ -1,6 +1,8 @@
-Virtual machine (VM) builds are useful for debugging and learning how to use the OPS environment.
+Virtual machine (VM) builds are useful for developing, debugging and learning how to use the OPS environment.
 
-There are pre-built VM's that are useful for taking to the field (https://data.cresis.ku.edu/data/ops/). The steps below also describe how to create these pre-built VM's.
+There are pre-built VM's that are useful for taking to the field (https://data.cresis.ku.edu/data/ops/). The steps below also describe how to create these pre-built VM's.  
+
+Alternately (and additionally), there is an image of the most current OPS system, without data, located in the ops projects folder (P:\ops\builds).  This can be imported into the [virtual box](https://github.com/CReSIS/OPS/wiki/VirtualBox-Installation)(File > Import Appliance) to test changes or develop OPS.  This build is virtually identical to what OPS is currently running (the major difference is that OPS is running on redhat and receives system updates).  Whenever changes are made to OPS, they should first be tested on the newest appliance.  Once the changes are made, it is advisable to recreate the appliance and replace the older one in the projects folder.
  
 # Build an OPS VM
 
