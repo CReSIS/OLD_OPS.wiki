@@ -1,31 +1,20 @@
-# Data bulkload
-If you would like to load a portion of the database when creating a new build, use the following procedure:
+This page describes how to bulkload data into a database. The most common usage is to bulkload data into a VM.
 
-### Select the desired data
+# Select and download the desired data
 * Use [OPS](http://ops.cresis.ku.edu/) to digitize a polygon over the desired area and get the WTK coordinates.  
-* In MATLAB, type `edit opsGetFramesWithinPolygon.m`
-* Append the script with the following code (gathers just the unique segments):
+* In MATLAB, type `edit runOpsGetFramesWithinPolygon.m`. Modify the `User Settings` section and then run the script. This script will output the segments that your polygon intersects.
 
-`for idx=1:length(decodedJson.frame)`   
-`seg{idx} = decodedJson.frame{idx}(1:11);`   
-`end`  
-`unique(seg)`   
+* edit runOpsGetInitialData.m. The instructions are in the header of this script, but you will need to set the `USER INPUT` fields and update the parameter spreadsheets for the data that you want to download. Running this script will cause the server to create a datapack on the server that you can download.
 
+* On your VM, download the datapack using Firefox
 
-* After collecting the desired segments with the above script, run opsGetInitialData to produce a URL that you will use to download the datapack
-* Import and boot the template VM
-* Download the datapacks from the URLs generated from opsGetInitialData
-* Open a terminal and enter the following code:
+* Then run the following commands to move the data pack from your downloads folder into the datapack input folder:
 
-`sudo -i`   
-`yum update -y`   
-`mkdir -p /vagrant && cd /vagrant`   
-`git clone https://github.com/cresis/OPS.git .`    
-`mv /home/ops/Downloads/*.tar.gz /vagrant/data/postgresql/`  
-`vi /vagrant/conf/provisions.sh`   
-`i`   
-Set installPgData = 1 (near the top of the file, under 'SET SOME STATIC INPUTS'), then press Esc   
-`:x`   
-`reboot`   
+```bash
+sudo -i
+mv /home/ops/Downloads/*.tar.gz /vagrant/data/postgresql/` 
+```
 
-At this point, you can continue to follow the instructions [here](https://github.com/CReSIS/OPS/wiki/Virtual-Machine-Builds).  Note that this may take significantly longer to build, depending on how much data is being loaded.  A sample datapack has already been created which contains a few frames from each of the radar systems at both the Arctic and Antarctic (current as of 1/1/2016), and can be optionally loaded in at the beginning of the provisions script.
+* If you have not run provisions.sh yet, you can choose to import this data when you run provisions.sh.
+
+* If you have already run provisions.sh, you can import this data using `sh /vagrant/conf/bulkload.sh`. Make sure that the datapack input folder, `/vagrant/data/postgresql/` contains only the datapacks you want to import since the script imports everything in the folder.
