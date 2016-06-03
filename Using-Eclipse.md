@@ -36,12 +36,12 @@ Use the Debug perspective for debugging.
 * The other Debug perspective views provide important information on the status of a debugging session. The 'Variables' view, for example, shows what variables have been initialized and the values they have at any given time. Use `Window -> Show View` to customize what views are shown in a perspective.
 
 * Since the OPS Django application is comprised of a series of functions that take http requests as arguments, it is not possible to simply run/debug a Django view. One should use the debugView.py script found at /var/django/ops/ops/debugView.py to debug a Django view line-by-line in Eclipse. See the debugView.py docstring shown below for information on how to do so.
-```python
 
 * Once changes are made to the USER INPUT fields in debugView.py, add a breakpoint (double click just left of the line number where you want the program to stop), and then start debugging by clicking the "green bug icon" in the toolbar. Choose "Python Run" when asked to Debug As.
 
 * You can pass in arguments to a script (such as manage.py) by choosing "Debug configurations" from the Run menu or the "green bug icon" menu. Then choose the debug configuration you want to modify such as "OPS manage.py" under Python Run (easiest is to run manage.py with no arguments which automatically creates a configuration. Do this before opening "Debug configurations". Select "OPS manage.py". Then select the "Arguments" tab. Then fill in the "Program arguments" with the arguments you want to pass in (e.g. "test").
 
+```python
 # =========================================================================================
 # SCRIPT FOR STARTING A LINE-BY-LINE DEBUGGING OF A DJANGO VIEW.
 #
