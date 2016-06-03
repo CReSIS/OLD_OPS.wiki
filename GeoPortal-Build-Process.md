@@ -17,6 +17,8 @@ A python script has been created to simplify the building process. To run it you
 
 [Sencha Cmd (Tested at 4.0.4)](http://www.sencha.com/products/sencha-cmd/download). Make sure to enable all the extensions including "Compass".
 
+[Ruby](https://www.ruby-lang.org/en/downloads/) is required to run Compass. Here is a more direct link to [Ruby Installer](http://rubyinstaller.org/downloads/) for Windows.
+
 A nice Python IDE which can be used for compiling the javascript is PyCharm. It can also be used for editing the javascript files.
 
 [PyCharm](https://www.jetbrains.com/pycharm/download/)
