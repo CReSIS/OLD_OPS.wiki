@@ -72,6 +72,8 @@ sh conf/tools/updateGeoportal.sh
 Now changes you make will immediately show up at http://192.168.111.222/debug/ and you can use Google Chrome's developer tools (Ctrl-Shift-I or Menu-->More Tools-->Developer Tools) to debug the page. Choose the 
 "source" tab in the Chrome developer tool and set break points to help to do this. Pressing F5 will reload changes you make on the VM, but break points will stay in place.
 
+Switch to the Network tab and select the Preserve Log Upon Navigation toggle button. Now the breakpoints should be there when you refresh. You can also create a hard breakpoint with the javascript command `debugger;`.
+
 # Directory Structure
 
 These are the basic pieces (there is more but these are the key ones).
