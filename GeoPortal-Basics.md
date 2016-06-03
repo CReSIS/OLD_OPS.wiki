@@ -17,7 +17,6 @@ The updateGeoportal.sh script replaces the contents of /var/www/html/* which is 
 **[Get the source code](#Get-the-source-code)**
 
 **[Debugging](#Debugging)**
-***
 
 **[Directory Structure](#Directory-Structure)**
 ***
