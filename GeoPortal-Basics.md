@@ -14,9 +14,12 @@ sh conf/tools/updateGeoportal.sh
 The updateGeoportal.sh script replaces the contents of /var/www/html/* which is what Apache serves with the javascript from /vagrant/conf/geoportal/ (minified Javascript for production).
 
 ***
-**[Get the source code](GeoPortal-Basics#Get-the-source-code)**
+**[Get the source code](#Get-the-source-code)**
 
-**[Directory Structure](GeoPortal-Basics#Directory-Structure)**
+**[Debugging](#Debugging)**
+***
+
+**[Directory Structure](#Directory-Structure)**
 ***
 
 # Get the source code
