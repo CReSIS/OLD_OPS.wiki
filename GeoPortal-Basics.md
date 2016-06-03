@@ -14,11 +14,11 @@ sh conf/tools/updateGeoportal.sh
 The updateGeoportal.sh script replaces the contents of /var/www/html/* which is what Apache serves with the javascript from /vagrant/conf/geoportal/ (minified Javascript for production).
 
 ***
-**[Get the source code](https://github.com/CReSIS/OPS/wiki/#Get-the-source-code)**
+**[Get the source code](https://github.com/CReSIS/OPS/wiki/GeoPortal-Basics#Get-the-source-code)**
 
-**[Debugging](https://github.com/CReSIS/OPS/wiki/#Debugging)**
+**[Debugging](https://github.com/CReSIS/OPS/wiki/GeoPortal-Basics#Debugging)**
 
-**[Directory Structure](https://github.com/CReSIS/OPS/wiki/#Directory-Structure)**
+**[Directory Structure](https://github.com/CReSIS/OPS/wiki/GeoPortal-Basics#Directory-Structure)**
 ***
 
 ## Get the source code
