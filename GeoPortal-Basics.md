@@ -14,14 +14,14 @@ sh conf/tools/updateGeoportal.sh
 The updateGeoportal.sh script replaces the contents of /var/www/html/* which is what Apache serves with the javascript from /vagrant/conf/geoportal/ (minified Javascript for production).
 
 ***
-**[Get the source code](Geoportal-Basics#Get-the-source-code)**
+**[Get the source code](#Get-the-source-code)**
 
-**[Debugging](Geoportal-Basics#Debugging)**
+**[Debugging](#Debugging)**
 
-**[Directory Structure](Geoportal-Basics#Directory-Structure)**
+**[Directory Structure](#Directory-Structure)**
 ***
 
-# Get the source code
+## Get the source code
 
 From Windows you can use TortoiseGit to grab the OPS-GEOPORTAL files. The main reason to have the files on Windows is so you can minify the javascript as described by [GeoPortal Build Process](https://github.com/CReSIS/OPS/wiki/GeoPortal-Build-Process).
 
@@ -37,7 +37,7 @@ It also uses the [Sencha libraries](https://docs.sencha.com/) which are an exten
 
 Many of the scripts are created by Sencha. In addition to minifying the code, Sencha also creates the OPS-all.css file from the scss files.
 
-# Debugging
+## Debugging
 
 Install [PyCharm Community Edition](https://www.jetbrains.com/pycharm/download/#section=linux) on the VM. This software is nice for editing and changing Javascript code. Eclipse with Javascript should be good too. After downloading PyCharm, uncompress it into /opt/ and create an executable:
 
@@ -76,7 +76,7 @@ Now changes you make will immediately show up at http://192.168.111.222/debug/ a
 
 Switch to the Network tab and select the Preserve Log Upon Navigation toggle button. Now the breakpoints should be there when you refresh. You can also create a hard breakpoint with the javascript command `debugger;`.
 
-# Directory Structure
+## Directory Structure
 
 These are the basic pieces (there is more but these are the key ones).
 
