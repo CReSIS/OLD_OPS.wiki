@@ -1,15 +1,17 @@
 This page describes common maintenance tasks.
 
-When the VM is rebooted, you may need to [stop](#To-stop-the-OPS-services) and then [start](#To-start-the-OPS-services) the OPS services.
+When the VM is rebooted, you may need to [stop](#Stop-OPS-services) and then [start](#Start-OPS-services) the OPS services.
 
 ***
-**[To stop the OPS services](#To-stop-the-OPS-services)**
+**[Stop OPS services](#Stop-OPS-services)**
 
-**[To start the OPS services](#To-start-the-OPS-services)**
+**[Start OPS services](#Start-OPS-services)**
+
+**[Check OPS services](#Check-OPS-services)**
 
 ***
 
-# To stop the OPS services:
+# Stop OPS services:
 
 ```bash
 sudo -i
@@ -18,7 +20,7 @@ service tomcat6 stop
 service postgresql-9.3 stop
 ```
 
-# To start the OPS services:
+# Start OPS services:
 
 ```bash
 sudo -i
@@ -28,6 +30,16 @@ service httpd start
 ```
 
 # Check OPS services
+
+To see which services start on bootup, run ```chkconfig --list```. Usually the services should be on for run levels 2 through 5 and off for run levels 0, 1, and 6.
+```
+[root@ops3 ~]# chkconfig --list
+httpd          	0:off	1:off	2:on	3:on	4:on	5:on	6:off
+postgresql-9.3 	0:off	1:off	2:off	3:off	4:off	5:off	6:off
+tomcat6        	0:off	1:off	2:on	3:on	4:on	5:on	6:off
+```
+
+To turn the postgresql service on for example, run ```chkconfig --level 2345 postgresql-9.3 on```.
 
 ## Tomcat (java)
 ```
