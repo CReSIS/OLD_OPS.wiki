@@ -1,13 +1,13 @@
 This page describes common maintenance tasks.
 
-When the VM is rebooted, you may need to [stop](#Stop-OPS-services) and then [start](#Start-OPS-services) the OPS services. You may also need to [check](#Check-OPS-services) the services to make sure they started.
+When the VM is rebooted, you may need to [stop](#stop-ops-services) and then [start](#start-ops-services) the OPS services. You may also need to [check](#check-ops-services) the services to make sure they started.
 
 ***
-**[Stop OPS services](#Stop-OPS-services)**
+**[Stop OPS services](#stop-ops-services)**
 
-**[Start OPS services](#Start-OPS-services)**
+**[Start OPS services](#start-ops-services)**
 
-**[Check OPS services](#Check-OPS-services)**
+**[Check OPS services](#check-ops-services)**
 
 ***
 
