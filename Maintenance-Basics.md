@@ -1,3 +1,14 @@
+This page describes common maintenance tasks.
+
+When the VM is rebooted, you may need to [stop](#To-stop-the-OPS-services) and then [start](#To-start-the-OPS-services) the OPS services.
+
+***
+**[To stop the OPS services](#To-stop-the-OPS-services)**
+
+**[To start the OPS services](#To-start-the-OPS-services)**
+
+***
+
 # To stop the OPS services:
 
 ```bash
@@ -15,7 +26,3 @@ service postgresql-9.3 start
 service tomcat6 start
 service httpd start
 ```
-
-## Why are they different?
-
-OPS2 has root access on the single mount-point on SNFS1, OPS does not. The `service` command must be run as root on CentOS Linux.
