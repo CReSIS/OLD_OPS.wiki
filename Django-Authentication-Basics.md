@@ -74,7 +74,7 @@ Add `'opsuser',` to `INSTALLED_APPS`
 
 ## Creating & Editing Users
 
-Creating users is simple. One can use the createUser() view or follow the procedure outlined below:
+Creating users is simple. One can use the createUser() view or follow the procedure outlined below. This procedure is stored in /vagrant/conf/tools/createUserExample.py which also contains instructions for running the script.
 
 1. Become user root `sudo -i`
 2. Activate the virtual environment `source /usr/bin/venv/bin/activate`
@@ -93,7 +93,7 @@ userPassword=''
 newUser = User.objects.create_user(userName, userEmail, userPassword)
 
 # set the user profile options (example for cresis superuser)
-newUser.profile.rds_layer_groups = [1,2,4] #4=atm(OPS2)
+newUser.profile.rds_layer_groups = [1,2]
 newUser.profile.accum_layer_groups = [1,2]
 newUser.profile.kuband_layer_groups = [1,2]
 newUser.profile.snow_layer_groups = [1,2]
@@ -110,7 +110,7 @@ newUser.profile.seasonRelease = True
 newUser.profile.save()
 ```
 
-To add/remove permissions from an existing user, root users can use the alterUserPermissions() view. Administrators can also execute the following commands in the Django shell:
+To add/remove permissions from an existing user, root users can use the alterUserPermissions() view. User authentication information is stored in the auth_user table. The opsuser_userprofile table maps the auth_user ID to the opsuser ID. The particular layer group can be found in the SYS_layer_groups table (e.g. rds_layer_groups). The SQL command might look like `INSERT INTO opsuser_userprofile_rds_layer_groups (userprofile_id,layer_groups_id) VALUES (38,7)`. Administrators can also execute the following commands in the Django shell using Django:
 
 ```python
 from django.contrib.auth.models import User
