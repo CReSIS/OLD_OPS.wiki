@@ -80,6 +80,33 @@ service tomcat6 start
 service httpd start
 ```
 
+The current CReSIS OPS file system backup settings are:
+```
+<< / >>
+                skip: tmp_mnt
+                +skip: core
+<< /cresis/snfs1 >>
+                +skip: .
+<< /tmp >>
+                skip: .?* *
+<< /export/swap >>
+                swapasm: .
+<< /nsr >>
+                allow
+<< /nsr/logs >>
+                logasm: .
+<< /var >>
+                logasm: .
+<< /usr/adm >>
+                logasm: .
+<< /usr/spool >>
+                logasm: .
+<< /usr/spool/mail >>
+                mailasm: .
+<< /usr/mail >>
+                mailasm: .
+```
+
 ## Database Dump and Restore
 See the documentation on [SQL Dump](http://www.postgresql.org/docs/9.1/static/backup-dump.html), the [pg_dump](http://www.postgresql.org/docs/9.1/static/app-pgdump.html) function, and the [pg_restore](http://www.postgresql.org/docs/9.1/static/app-pgrestore.html) function for more information. 
 
