@@ -17,7 +17,7 @@ This page contains basic information about the Database.
 
 **[Database Monitoring](https://github.com/CReSIS/OPS/wiki/Database-Basics#database-monitoring)**
 
-**[Database Authorization](https://github.com/CReSIS/OPS/wiki/Database-Basics#database-authorization)**
+**[Database IP Authorization](https://github.com/CReSIS/OPS/wiki/Database-Basics#database-ip-authorization)**
 
 ***
 
@@ -156,6 +156,6 @@ SELECT datname,usename,client_addr,waiting,query_start FROM pg_stat_activity;
  ops     | postgres |             | f       | 2014-10-01 10:36:22.515665-05
 </PRE>
 
-## Database Authorization
+## Database IP Authorization
 
-Database access is restricted to the localhost. Authentication is done through [Django IP Authentication](https://github.com/CReSIS/OPS/wiki/Django-Authentication-Basics#ip-authentication).
+Database access is restricted to the localhost. Authentication is done through [Django IP Authorization](https://github.com/CReSIS/OPS/wiki/Django-Authentication-Basics#ip-authorization).
