@@ -16,6 +16,9 @@ This page contains basic information about the Database.
 **[Database Dump and Restore](https://github.com/CReSIS/OPS/wiki/Database-Basics#database-dump-and-restore)**
 
 **[Database Monitoring](https://github.com/CReSIS/OPS/wiki/Database-Basics#database-monitoring)**
+
+**[Database Authorization](https://github.com/CReSIS/OPS/wiki/Database-Basics#database-authorization)**
+
 ***
 
 ## ER Diagram
@@ -151,4 +154,17 @@ SELECT datname,usename,client_addr,waiting,query_start FROM pg_stat_activity;
  ops     | admin    | 127.0.0.1   | f       | 2014-10-01 10:30:04.878004-05
  ops     | admin    | 127.0.0.1   | f       | 2014-10-01 10:29:48.931431-05
  ops     | postgres |             | f       | 2014-10-01 10:36:22.515665-05
+</PRE>
+
+## Database Authorization
+
+Database access is normally open to all IP addresses from the Apache interface (and at the CReSIS firewall at KU). Access to write interfaces is supported by a Django decorator and IP addresses need to be added to the authip.py file located at /var/django/ops/ops.
+
+<PRE>
+Location           | IP Address range
+-------------------+------------------
+Lindley Hall       | 129.237.144.0/23
+Nichols Hall       | 129.237.16[45].0/255, 
+Indiana University | 149.165.2{29,30}.0/255
+VM Net             | 10.0.2.2, 127.0.0.1, 192.168.111.0/255
 </PRE>
