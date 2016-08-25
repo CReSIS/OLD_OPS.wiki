@@ -158,13 +158,4 @@ SELECT datname,usename,client_addr,waiting,query_start FROM pg_stat_activity;
 
 ## Database Authorization
 
-Database access is normally open to all IP addresses from the Apache interface (and at the CReSIS firewall at KU). Access to write interfaces is supported by a Django decorator and IP addresses need to be added to the authip.py file located at /var/django/ops/ops.
-
-<PRE>
-Location           | IP Address range
--------------------+------------------
-Lindley Hall       | 129.237.144.0/23
-Nichols Hall       | 129.237.16[45].0/255, 
-Indiana University | 149.165.2{29,30}.0/255
-VM Net             | 10.0.2.2, 127.0.0.1, 192.168.111.0/255
-</PRE>
+Database access is restricted to the localhost. Authentication is done through [Django IP Authentication](https://github.com/CReSIS/OPS/wiki/Django-Authentication-Basics#ip-authentication).
