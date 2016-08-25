@@ -10,6 +10,8 @@ A VERY BASIC and not very secure cookie-based authentication system has been imp
 
 **[Basic Authentication Example](https://github.com/CReSIS/OPS/wiki/Django-Authentication-Basics#basic-authentication-example)**
 
+**[IP Authorization](https://github.com/CReSIS/OPS/wiki/Django-Authentication-Basics#ip-authorization)**
+
 ***
 
 ## Django Authentication Model
@@ -143,3 +145,16 @@ else:
 ```
 
 The cookies (from whatever client, see `getData` in utility.py) are retrieved in the call to `getInput`. Then the function `getUserProfile(cookies)` is used to retrieve the user profile object. At that point it's just logical checks against permissions.
+
+## IP Authorization
+
+Django is setup to be open to all IP addresses from the Apache interface. Access to write interfaces is supported by a Django decorator and IP addresses need to be added to the authip.py file located at /var/django/ops/ops.
+
+<PRE>
+Location           | IP Address range
+-------------------+------------------
+Lindley Hall       | 129.237.144.0/23
+Nichols Hall       | 129.237.16[45].0/255, 
+Indiana University | 149.165.2{29,30}.0/255
+VM Net             | 10.0.2.2, 127.0.0.1, 192.168.111.0/255
+</PRE>
