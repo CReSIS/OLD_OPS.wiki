@@ -153,8 +153,8 @@ Django is setup to be open to all IP addresses from the Apache interface. Access
 <PRE>
 Location           | IP Address range
 -------------------+------------------
-Lindley Hall       | 129.237.144.0/23
-Nichols Hall       | 129.237.16[45].0/255, 
-Indiana University | 149.165.2{29,30}.0/255
-VM Net             | 10.0.2.2, 127.0.0.1, 192.168.111.0/255
+Lindley Hall       | 129.237.14[45].{0-255}
+Nichols Hall       | 129.237.16[45].{0-255} 
+Indiana University | 149.165.2{29,30}.{0-255}
+VM Net             | 10.0.2.2, 127.0.0.1, 192.168.111.{0-255}
 </PRE>
