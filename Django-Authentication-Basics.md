@@ -10,6 +10,8 @@ A VERY BASIC and not very secure cookie-based authentication system has been imp
 
 **[Adding User to Layer Group](https://github.com/CReSIS/OPS/wiki/Django-Authentication-Basics#adding-user-to-layer-group)**
 
+**[Setting Season Group](https://github.com/CReSIS/OPS/wiki/Django-Authentication-Basics#setting-season-group)**
+
 **[Basic Authentication Example](https://github.com/CReSIS/OPS/wiki/Django-Authentication-Basics#basic-authentication-example)**
 
 **[IP Authorization](https://github.com/CReSIS/OPS/wiki/Django-Authentication-Basics#ip-authorization)**
@@ -137,6 +139,14 @@ userProf.save()
 To add user USERNAME to layer group GROUP, run the following query:
 ```
 INSERT INTO opsuser_userprofile_rds_layer_groups (userprofile_id,layer_groups_id) VALUES ((SELECT opsuser_userprofile.id FROM auth_user,opsuser_userprofile WHERE auth_user.username=''USERNAME'' AND auth_user.id=opsuser_userprofile.user_id),(SELECT id FROM rds_layer_groups WHERE name=''GROUP''))
+```
+
+## Setting Season Group
+
+To make season SEASON private, set its group to 2. To make it public, set its group to 1. The season is usually a string of the form 2011_Greenland_P3. For example:
+
+```
+UPDATE rds_seasons SET season_group_id=2 WHERE name=''SEASON''
 ```
 
 ## Basic Authentication Example
