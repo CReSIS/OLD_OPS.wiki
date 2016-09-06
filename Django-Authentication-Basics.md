@@ -10,7 +10,7 @@ A VERY BASIC and not very secure cookie-based authentication system has been imp
 
 **[Adding User to Layer Group](https://github.com/CReSIS/OPS/wiki/Django-Authentication-Basics#adding-user-to-layer-group)**
 
-**[Setting Season Group](https://github.com/CReSIS/OPS/wiki/Django-Authentication-Basics#setting-season-group)**
+**[Setting Season Group (public/private)](https://github.com/CReSIS/OPS/wiki/Django-Authentication-Basics#setting-season-group)**
 
 **[Basic Authentication Example](https://github.com/CReSIS/OPS/wiki/Django-Authentication-Basics#basic-authentication-example)**
 
