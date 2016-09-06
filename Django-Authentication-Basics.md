@@ -132,7 +132,7 @@ userProf.rds_layer_groups.delete(SOMEGROUPID)
 userProf.save()
 ```
 
-## Adding Users to Layer Group
+## Adding User to Layer Group
 
 To add user USERNAME to layer group GROUP, run the following query:
 ```
