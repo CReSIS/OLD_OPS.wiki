@@ -143,7 +143,7 @@ INSERT INTO opsuser_userprofile_rds_layer_groups (userprofile_id,layer_groups_id
 
 ## Setting Season Group
 
-To make season SEASON private, set its group to 2. To make it public, set its group to 1. The season is usually a string of the form 2011_Greenland_P3. For example:
+Seasons can either be public (group 1) or private (group 2). The season name is usually a string of a form similar to 2011_Greenland_P3. For example, to make season SEASON private:
 
 ```
 UPDATE rds_seasons SET season_group_id=2 WHERE name=''SEASON''
