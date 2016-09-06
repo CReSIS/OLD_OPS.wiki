@@ -8,6 +8,8 @@ A VERY BASIC and not very secure cookie-based authentication system has been imp
 
 **[Creating & Editing New Users](https://github.com/CReSIS/OPS/wiki/Django-Authentication-Basics#creating--editing-users)**
 
+**[Adding User to Layer Group](https://github.com/CReSIS/OPS/wiki/Django-Authentication-Basics#adding-user-to-layer-group)**
+
 **[Basic Authentication Example](https://github.com/CReSIS/OPS/wiki/Django-Authentication-Basics#basic-authentication-example)**
 
 **[IP Authorization](https://github.com/CReSIS/OPS/wiki/Django-Authentication-Basics#ip-authorization)**
@@ -129,6 +131,14 @@ userProf.rds_layer_groups.delete(SOMEGROUPID)
 # TO SAVE CHANGES
 userProf.save()
 ```
+
+## Adding Users to Layer Group
+
+To add user USERNAME to layer group GROUP, run the following query:
+```
+INSERT INTO opsuser_userprofile_rds_layer_groups (userprofile_id,layer_groups_id) VALUES ((SELECT opsuser_userprofile.id FROM auth_user,opsuser_userprofile WHERE auth_user.username=''USERNAME'' AND auth_user.id=opsuser_userprofile.user_id),(SELECT id FROM rds_layer_groups WHERE name=''GROUP''))
+```
+
 ## Basic Authentication Example
 
 An example would be to check if a user is allowed to create data. From createPath in views.py:
