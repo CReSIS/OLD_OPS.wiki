@@ -51,10 +51,6 @@
 
 See the [OPS-MATLAB](https://github.com/CReSIS/OPS-MATLAB) repo for more information. Each function has it's own MATLAB help documentation.
 
-## Wiki Documentation
-
-Test
-
 ## Eclipse Documentation
 
 [Installing and Configuring Eclipse](Installing-and-Configuring-Eclipse)
@@ -62,5 +58,9 @@ Test
 [Using Eclipse](Using-Eclipse)
 
 ## Wiki Documentation
+
+[Installing and Configuring Wiki](Installing-and-Configuring-Wiki)
+
+# Documentation
 
 [Installing and Configuring Wiki](Installing-and-Configuring-Wiki)
