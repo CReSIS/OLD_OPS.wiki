@@ -57,10 +57,10 @@ See the [OPS-MATLAB](https://github.com/CReSIS/OPS-MATLAB) repo for more informa
 
 [Using Eclipse](Using-Eclipse)
 
-## Wiki Documentation
+## Mediawiki Documentation
 
 [Installing and Configuring Wiki](Installing-and-Configuring-Wiki)
 
-# Documentation
+## Documentation
 
 [Installing and Configuring Wiki](Installing-and-Configuring-Wiki)
