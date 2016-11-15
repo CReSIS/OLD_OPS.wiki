@@ -56,3 +56,7 @@ See the [OPS-MATLAB](https://github.com/CReSIS/OPS-MATLAB) repo for more informa
 [Installing and Configuring Eclipse](Installing-and-Configuring-Eclipse)
 
 [Using Eclipse](Using-Eclipse)
+
+## Wiki Documentation
+
+[Installing and Configuring Wiki](Installing-and-Configuring-Wiki)
