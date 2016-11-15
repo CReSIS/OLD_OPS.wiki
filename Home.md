@@ -15,3 +15,4 @@
 ##### [CentOS Documentation](https://github.com/CReSIS/OPS/wiki/Developer-Information#centos-documentation)
 ##### [MATLAB Documentation](https://github.com/CReSIS/OPS/wiki/Developer-Information#matlab-documentation)
 ##### [Eclipse Documentation](https://github.com/CReSIS/OPS/wiki/Developer-Information#eclipse-documentation)
+##### [Wiki Documentation](https://github.com/CReSIS/OPS/wiki/Developer-Information#wiki-documentation)
