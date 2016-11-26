@@ -30,3 +30,12 @@ mysql start at boot
 Go to <host>/wiki. Configure from there.
 Download LocalSettings.php. Place in /usr/share/mediawiki119 and make symlink from /var/www/mediawiki119/
 ```
+
+Append the following configuration to /var/www/mediawiki119/LocalSettings.php file:
+```
+$wgFileExtensions[] = 'pdf';
+$wgFileExtensions[] = 'xls';
+$wgFileExtensions[] = 'xlsx';
+$wgFileExtensions[] = 'ppt';
+$wgFileExtensions[] = 'pptx';
+```
