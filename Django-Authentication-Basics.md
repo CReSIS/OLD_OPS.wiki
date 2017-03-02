@@ -80,13 +80,18 @@ Add `'opsuser',` to `INSTALLED_APPS`
 
 ## Creating & Editing Users
 
-Creating users is simple. One can use the createUser() view or follow the procedure outlined below. This procedure is stored in /vagrant/conf/tools/createUserExample.py which also contains instructions for running the script.
+One can use the createUser() view (Matlab code not completed yet for this) or follow the procedure outlined below.
 
-1. Become user root `sudo -i`
-2. Activate the virtual environment `source /usr/bin/venv/bin/activate`
-3. Start the Django shell `python /var/django/ops/manage.py shell`
-4. Modify the following code (set username,email,password) and paste into the Django shell. You can also edit the default permissions if you want to. The permissions shown are for a default CReSIS internal data user. The code is in /vagrant/conf/tools/createUserExample.py. To run, change directory ``cd /vagrant/conf/tools`` and run from the python command line ``execfile('createUserExample.py')``.
+1. Log on to the OPS server (e.g. ops3)
+2. Become user root `sudo -i`
+3. Activate the virtual environment `source /usr/bin/venv/bin/activate`
+4. Change directory `cd /vagrant/conf/tools/`
+5. Run `gedit createUserExample.py`. Usually this is just changing the username, email, and password fields. To make someone an ordinary user, set the groups to [1]. To make someone a superuser, set the groups to [1,2].
+6. Start the Django shell `python /var/django/ops/manage.py shell`.
+7. Run from the python command line `execfile('createUserExample.py')`
+8. From python command line, enter `quit` when finished.
 
+Adding a superuser is shown below:
 ```python
 from django.contrib.auth.models import User
 
