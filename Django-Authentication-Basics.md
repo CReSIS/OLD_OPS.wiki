@@ -86,7 +86,7 @@ One can use the createUser() view (Matlab code not completed yet for this) or fo
 2. Become user root `sudo -i`
 3. Activate the virtual environment `source /usr/bin/venv/bin/activate`
 4. Change directory `cd /vagrant/conf/tools/`
-5. Run `gedit createUserExample.py`. Usually this is just changing the username, email, and password fields. To make someone an ordinary user, set the groups to [1]. To make someone a superuser, set the groups to [1,2].
+5. Run `gedit createUserExample.py`. Usually this is just changing the userName, userEmail, and userPassword fields. To make someone an ordinary user, set the groups to [1]. To make someone a superuser, set the groups to [1,2].
 6. Start the Django shell `python /var/django/ops/manage.py shell`.
 7. Run from the python command line `execfile('createUserExample.py')`
 8. From python command line, enter `quit` when finished.
