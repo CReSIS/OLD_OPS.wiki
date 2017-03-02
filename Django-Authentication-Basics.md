@@ -96,9 +96,9 @@ Adding a superuser is shown below:
 from django.contrib.auth.models import User
 
 # set new user properties
-userName=''
-userEmail=''
-userPassword=''
+userName='FILL_IN_USERNAME'
+userEmail='real@email.com'
+userPassword='FILL_IN_PASSWORD'
 
 # create the new user
 newUser = User.objects.create_user(userName, userEmail, userPassword)
