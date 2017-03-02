@@ -27,7 +27,7 @@
 
 [Django Basics](Django-Basics)
 
-[Django Authentication Basics](Django-Authentication-Basics): Includes adding/creating users
+[Django Authentication Basics](Django-Authentication-Basics): Includes adding/creating new users
 
 [Debugging Django](Debugging-Django)
 
