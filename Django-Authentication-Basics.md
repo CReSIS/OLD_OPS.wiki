@@ -91,7 +91,7 @@ One can use the createUser() view (Matlab code not completed yet for this) or fo
 7. Run from the python command line `execfile('createUserExample.py')`
 8. From python command line, enter `quit` when finished.
 
-Adding a superuser is shown below:
+Adding a user is shown below:
 ```python
 from django.contrib.auth.models import User
 
