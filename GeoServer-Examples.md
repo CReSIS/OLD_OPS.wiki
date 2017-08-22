@@ -14,7 +14,11 @@ Log into the geoserver [site]/geoserver and click on **stores** then **Add new S
 
 Select the correct workspace and fill out the information, look at other stores for formatting examples. Under connection parameters click browse and go to /data/[YOUR NEW FILE]. Click Save.
 
-Next you need to publish the layer. Click **Publish** (on the right). Fill out the name and projection (Either EPSG:3413 or EPSG:3031) and make sure to click on both "Compute from Data" and "Compute from Native Bounds" a few times. **Make sure SRS handling (projection) is set correctly.**
+EPSG:3413
+
+WGS 84 / NSIDC Sea Ice Polar Stereographic North
+
+Next you need to publish the layer. Click **Publish** (on the right). Fill out the name and projection. The projection must be either EPSG:3413 or EPSG:3031. EPSG:3413 is WGS 84 / NSIDC Sea Ice Polar Stereographic North. EPSG:3031 is WGS 84 / Australian Antarctic Polar Stereographic. Make sure to click on both "Compute from Data" and "Compute from Native Bounds" a few times. **Make sure SRS handling (projection) is set correctly.**
 
 Finally click Save and your done. You can now view it in a layer preview and add the WMS wherever you want to use it (Picker/GeoPortal).  
 
