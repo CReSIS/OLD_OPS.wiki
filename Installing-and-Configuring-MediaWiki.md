@@ -31,7 +31,7 @@ Go to <host>/wiki. Configure from there.
 Download LocalSettings.php. Place in /usr/share/mediawiki119 and make symlink from /var/www/mediawiki119/
 ```
 
-Append the following configuration to /var/www/mediawiki119/LocalSettings.php file:
+Append the following configuration to /var/www/mediawiki119/LocalSettings.php file to allow these files to be uploaded:
 ```
 $wgFileExtensions[] = 'pdf';
 $wgFileExtensions[] = 'xls';
@@ -39,3 +39,8 @@ $wgFileExtensions[] = 'xlsx';
 $wgFileExtensions[] = 'ppt';
 $wgFileExtensions[] = 'pptx';
 ```
+
+Append the following configuration to /var/www/mediawiki119/LocalSettings.php file to only allow registered users with system operator status to edit pages:
+$wgGroupPermissions['*']['edit'] = false;
+$wgGroupPermissions['user']['edit'] = false;
+$wgGroupPermissions['sysop']['edit'] = true;
