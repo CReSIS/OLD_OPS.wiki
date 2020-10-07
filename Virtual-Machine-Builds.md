@@ -104,3 +104,38 @@ After following the steps in [Build an OPS VM](Build an OPS VM), do the followin
 * In Oracle VirtualBox VM Manager click on the VM that you created and rename the VM. Select the "General" settings. Then select the "Basic" tab under the General settings and then change the Name field. Our typical naming convention is: `ops.build.yyyy.mm.dd` (e.g. "ops.build.2014.05.15")
 
 * In Oracle VirtualBox VM Manager select `File > Export Appliance` and select the renamed VM, decide on an output location, and OVF 1.0 as the format. At CReSIS, these prebuilt VM's are shared at /cresis/snfs1/dataproducts/public/data/ops/ which is https://data.cresis.ku.edu/data/ops/.
+
+# Using a pre-built VM
+
+The expected IP address is 192.168.111.222 for the setup scripts in the pre-built VM. The virtual box IP address will be something different than this. For example, it may be 192.168.56.102. The host computer IP address may be 192.168.56.1.
+
+To interact with the pre-built VM at a different IP address and to allow the host computer to access it fully:
+
+#Add these two ip addresses to allowed hosts:
+#*/var/django/ops/ops/settings.py
+#**This allows access to the read only interfaces
+#*/var/django/ops/ops/authip.py
+#**This allows access to the write interfaces
+#Change the last line in: /etc/httpd/conf/httpd.conf
+#*Go to the last line and change IP address to 192.168.56.102 (or whatever your virtual box's IP address is that you will access it on)
+#*Comment out: Include /var/www/sites/192.168.111.222/conf/ops.conf
+#*Add: Include /var/www/sites/192.168.56.102/conf/ops.conf
+#Rename the sites directory from 192.168.111.222 and update IP addresses in:
+#*/var/www/sites/192.168.56.102/conf/ops.conf
+#*/var/www/sites/192.168.56.102/cgi-bin/proxy.cgi
+
+From a Matlab session on the host computer, update your gRadar.ops.url to point to the new server. Usually this involves updating your startup.m to set the OPS URL and rerunning the startup.m:
+<PRE>
+profile(pidx).ops.url = 'http://192.168.56.102/'; % Read-only for outside of CReSIS
+</PRE>
+
+From the Matlab session on the host computer, run opsExploreDatabase.m and it should output:
+<PRE>
+=============================================
+Table opsuser_userprofile_snow_layer_groups:
+id  userprofile_id  layer_groups_id
+-------------------------------------
+3   1               1                
+4   1               2       
+...
+</PRE>
