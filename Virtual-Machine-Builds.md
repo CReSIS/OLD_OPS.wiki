@@ -107,7 +107,7 @@ After following the steps in [Build an OPS VM](Build an OPS VM), do the followin
 
 # Using a pre-built VM
 
-The expected IP address is 192.168.111.222 for the setup scripts in the pre-built VM. The virtual box IP address will be something different than this. For example, it may be 192.168.56.102. The host computer IP address may be 192.168.56.1.
+The expected IP address is 192.168.111.222 for the setup scripts in the pre-built VM. The virtual box IP address will be something different than this. For example, it may be 192.168.56.102 (use ifconfig -a for Linux including VM). The host computer IP address may be 192.168.56.1 (use ipconfig /all for windows).
 
 To interact with the pre-built VM at a different IP address and to allow the host computer to access it fully:
 
