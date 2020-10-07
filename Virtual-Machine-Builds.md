@@ -111,18 +111,18 @@ The expected IP address is 192.168.111.222 for the setup scripts in the pre-buil
 
 To interact with the pre-built VM at a different IP address and to allow the host computer to access it fully:
 
-#Add these two ip addresses to allowed hosts:
-#*/var/django/ops/ops/settings.py
-#**This allows access to the read only interfaces
-#*/var/django/ops/ops/authip.py
-#**This allows access to the write interfaces
-#Change the last line in: /etc/httpd/conf/httpd.conf
-#*Go to the last line and change IP address to 192.168.56.102 (or whatever your virtual box's IP address is that you will access it on)
-#*Comment out: Include /var/www/sites/192.168.111.222/conf/ops.conf
-#*Add: Include /var/www/sites/192.168.56.102/conf/ops.conf
-#Rename the sites directory from 192.168.111.222 and update IP addresses in:
-#*/var/www/sites/192.168.56.102/conf/ops.conf
-#*/var/www/sites/192.168.56.102/cgi-bin/proxy.cgi
+# Add these two ip addresses to allowed hosts:
+#* /var/django/ops/ops/settings.py
+#** This allows access to the read only interfaces
+#* /var/django/ops/ops/authip.py
+#** This allows access to the write interfaces
+# Change the last line in: /etc/httpd/conf/httpd.conf
+#* Go to the last line and change IP address to 192.168.56.102 (or whatever your virtual box's IP address is that you will access it on)
+#* Comment out: Include /var/www/sites/192.168.111.222/conf/ops.conf
+#* Add: Include /var/www/sites/192.168.56.102/conf/ops.conf
+# Rename the sites directory from 192.168.111.222 and update IP addresses in:
+#* /var/www/sites/192.168.56.102/conf/ops.conf
+#* /var/www/sites/192.168.56.102/cgi-bin/proxy.cgi
 
 From a Matlab session on the host computer, update your gRadar.ops.url to point to the new server. Usually this involves updating your startup.m to set the OPS URL and rerunning the startup.m:
 <PRE>
