@@ -3,6 +3,9 @@
 Updating OPS
 In general, it is advised to follow the “if it ain’t broke…” school of thought.  However, occasionally new packages or features are added, efficiency improvements are made, or the current version of the software falls past the support date.  As a best practice, it is best to test upgrades within a virtual machine using the test database.  Before modifying the production box, it is also advisable to create a backup of the database should something go awry.  To do so [ADD BACKUP page].  To upgrade software, follow the steps outlined below.
 
+## 2020 Upgrade Notes
+
+[[2020 Upgrade Notes]]
 
 ## Linux Software
 
