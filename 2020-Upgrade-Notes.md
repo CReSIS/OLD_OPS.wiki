@@ -8,11 +8,13 @@ The VBox's password is `centos`
 Set NAT adapter (port forward TCP 192.168.111.222:80 to 10.0.2.15:80) and host-only adapter
 ![](https://i.imgur.com/X89Tbsk.png)
 
-In a terminal in the vbox:
-> sudo -i
-> yum install git
-> git clone https://github.com/cresis/ops.git
-> mv ops/ /vagrant
-> cd /vagrant
-> git checkout reece/centos7
-> sh conf/provisions.sh
+In a terminal in the box:
+```bash
+sudo -i
+yum install git
+git clone https://github.com/cresis/ops.git
+mv ops/ /vagrant
+cd /vagrant
+git checkout reece/centos7
+sh conf/provisions.sh
+```
