@@ -9,10 +9,10 @@ Set NAT adapter (port forward TCP 192.168.111.222:80 to 10.0.2.15:80) and host-o
 ![](https://i.imgur.com/X89Tbsk.png)
 
 In a terminal in the vbox:
-1. sudo -i
-1. yum install git
-1. git clone https://github.com/cresis/ops.git
-1. mv ops/ /vagrant
-1. cd /vagrant
-1. git checkout reece/centos7
-1. sh conf/provisions.sh
+`sudo -i`
+`yum install git`
+`git clone https://github.com/cresis/ops.git`
+`mv ops/ /vagrant`
+`cd /vagrant`
+`git checkout reece/centos7`
+`sh conf/provisions.sh`
