@@ -2,3 +2,13 @@
 
 https://www.linuxvmimages.com/images/centos-7/
 
+CentOS CentOS 7.8.2003 - Graphical Desktop Installation
+sudo -I
+yum install git
+git clone https://github.com/cresis/ops.git
+mv ops/ /vagrant
+cd /vagrant
+git checkout reece/centos7
+sh conf/provisions.sh
+NAT adapter (port forward TCP 192.168.111.222:80 to 10.0.2.15:80) and host-only adapter
+
