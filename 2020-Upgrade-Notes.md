@@ -15,8 +15,7 @@ In a terminal in the box:
 ```bash
 sudo -i
 yum install git
-git clone https://github.com/cresis/ops.git
-mv ops/ /vagrant
+git clone https://github.com/cresis/ops.git /vagrant
 cd /vagrant
 git checkout reece/centos7
 sh conf/provisions.sh
