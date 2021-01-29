@@ -88,7 +88,7 @@ One can use the createUser() view (Matlab code not completed yet for this) or fo
 4. Change directory `cd /vagrant/conf/tools/`
 5. Run `gedit createUserExample.py`. Usually this is just changing the userName, userEmail, and userPassword fields. Typically all users have access to public (id 1) and private (id 2) seasons and all users have access to uncategorized (id 1) and standard (id 2) groups so the settings [1,2] are good for layer groups and seasons groups for everyone.
 6. Start the Django shell `python /var/django/ops/manage.py shell`.
-7. Run from the python command line `execfile('createUserExample.py')` (or `exec(open("./createUserExample").read())` for python3)
+7. Run from the python command line `execfile('createUserExample.py')` (or `exec(open("./createUserExample.py").read())` for python3)
 8. From python command line, enter `quit` when finished.
 
 Adding a user is shown below:
