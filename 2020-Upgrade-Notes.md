@@ -20,3 +20,9 @@ cd /vagrant
 git checkout reece/centos7
 sh conf/provisions.sh
 ```
+Allow the box to reboot and then rerun the script to finish after-boot steps:
+```bash
+sudo -i
+cd /vagrant
+sh conf/provisions.sh
+```
