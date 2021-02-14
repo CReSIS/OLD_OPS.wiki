@@ -43,4 +43,4 @@ If Python is in the list of options presented, select it and then Django and ent
 
 Finally, create or edit a `.env` file in the open directory and set the `PYTHONPATH` env var to the root of the Django project: `PYTHONPATH=ops/`
 
-Now you can edit ops/ops/debugView.py to target whatever view is desired, add breakpoints to the files that will be run, and launch the debugger by clicking the [Run icon](https://code.visualstudio.com/assets/docs/editor/debugging/debugging_hero.png) in the run (debug) view (or from `Run>Start Debugging`).
+Now you can edit ops/ops/debugView.py to target whatever view is desired, add breakpoints to the files that will be run, and launch the debugger by clicking the [Run icon](https://code.visualstudio.com/assets/docs/python/django-tutorial/debug-continue-arrow.png) in the run (debug) view (or from `Run>Start Debugging`).
