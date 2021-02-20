@@ -14,7 +14,7 @@ Increasing memory is recommended
 In a terminal in the box:
 ```bash
 sudo -i
-yum install git
+yum install -y git
 git clone https://github.com/cresis/ops.git /vagrant
 cd /vagrant
 git checkout reece/centos7
