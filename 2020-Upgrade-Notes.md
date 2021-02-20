@@ -6,7 +6,9 @@ Install Oracle VirtualBox if you do not already have it
 
 1. Download CentOS CentOS 7.8.2003 - Graphical Desktop Installation (about 3 GB uncompressed). https://www.linuxvmimages.com/images/centos-7/  
 2. After download, unzip the VirtualBox Image
-3. Later, you will need the password which you can then change. The VBox's password is `centos`
+3. Later, you will need the password which you can then change. The VBox's username and password is `centos`
+4. The VBox's default IP address is 10.0.2.15
+5. The VBox host only adapter IP address is usually 192.168.?.?
 
 # Import Appliance
 
