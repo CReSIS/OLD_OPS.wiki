@@ -11,7 +11,7 @@ Install Oracle VirtualBox if you do not already have it
 # Import Appliance
 
 1. Run Oracle VirtualBox
-2. Choose "
+2. Consider adjusting CPU and memory to a larger amount than the default. More is better, but needs to be balanced with your available system resources.
 
 # Settings for VirtualBox
 Set NAT adapter ~~(port forward TCP 192.168.111.222:80 to 10.0.2.15:80)~~ _(port forwarding appears to be unnecessary)_ and host-only adapter  
