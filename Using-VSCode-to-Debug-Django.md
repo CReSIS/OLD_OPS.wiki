@@ -20,22 +20,38 @@ Likewise install [Microsoft's Pylance extension](https://marketplace.visualstudi
 
 Open the command pallete (View>Commmand Pallete) and search for and run the `Python: Select Interpreter` command. Enter or select the virtual environment interpreter created by provisions.sh at `/usr/bin/venv/bin/python`  
   
-Open the VSCode run (debug) view from the icon on the left side-bar and click `create a launch.json file`
-If Python is in the list of options presented, select it and then Django and enter the path to the debugView.py file: `${workspaceFolder}/ops/ops/debugView.py`. If for some reason, Python is not an option, close the prompt with Escape and create or open the `.vscode` folder in the open director (`/var/django/.vscode`). Inside .vscode, create or open `launch.json` and insert the following launch configuration:  
+Create or open the `.vscode` folder in the open director (`/var/django/.vscode`). Inside .vscode, create or open `launch.json` and insert the following launch configurations:  
   
 ```JSON
 {
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Python: Django",
+            "name": "Python: Launch Django",
             "type": "python",
             "request": "launch",
-            "program": "${workspaceFolder}/ops/ops/debugView.py",
+            "program": "${workspaceFolder}/ops/ops/wsgi.py",
             "args": [
                 "runserver"
             ],
-            "django": true
+            "django": true,
+            "justMyCode": false
+        },
+        {
+            // settings.DEBUG must be true for this to work
+            "name": "Python: Attach to Django",
+            "type": "python",
+            "request": "attach",
+            "pathMappings": [
+                {
+                    "localRoot": "${workspaceFolder}/ops",
+                    "remoteRoot": "/var/django/ops"
+                }
+            ],
+            "port": 65078,
+            "host": "10.0.2.15",
+            "django": true,
+            "justMyCode": true,  // set false if you want to be able to step into Django code
         }
     ]
 }
@@ -43,4 +59,12 @@ If Python is in the list of options presented, select it and then Django and ent
 
 Finally, create or edit a `.env` file in the open directory and set the `PYTHONPATH` env var to the root of the Django project: `PYTHONPATH=ops/`
 
-Now you can edit ops/ops/debugView.py to target whatever view is desired, add breakpoints to the files that will be run, and launch the debugger by clicking the [Run icon](https://code.visualstudio.com/assets/docs/python/django-tutorial/debug-continue-arrow.png) in the run (debug) view (or from `Run>Start Debugging`).
+Now you can edit ops/ops/debugView.py to target whatever view is desired, add breakpoints to the files that will be run (by clicking in the gutter in VSCode), and launch the debugger (with the `Python: Launch Django` config) by clicking the [Run icon](https://code.visualstudio.com/assets/docs/python/django-tutorial/debug-continue-arrow.png) in the run (debug) view (or from `Run>Start Debugging`).  
+  
+## Attaching to Django instance
+Having completed the above steps, it is possible to attach to a running Django instance (if `settings.DEBUG` is `True`) with the `Python: Attach to Django` configuration. Select this configuration from the run (debug) view.   
+  
+In `views.py`, you must insert `debugpy.debug_this_thread()` at the top of any view you wish to debug. 
+This is because mod_wsgi spawns multiple Python threads to launch requested views. debugpy only debugs threads spawned by the main thread by default, so this call ensures that the view will be debugged regardless of its parent thread.  
+  
+Now you can add breakpoints to the view by clicking in the gutter in VSCode. Restart the httpd service in the Virtual Box to ensure `views.py` is reloaded with the debugpy calls. Run the debugger (after selecting the `Python: Attach to Django` config) in VSCode by clicking the [Run icon](https://code.visualstudio.com/assets/docs/python/django-tutorial/debug-continue-arrow.png). The debugger should show that it is running but not much will happen until you exercise a view containing breakpoints by using Matlab, or by loading the web app, etc.
