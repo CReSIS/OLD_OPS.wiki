@@ -18,6 +18,9 @@ Install Oracle VirtualBox if you do not already have it
 # Settings for VirtualBox
 Set NAT adapter ~~(port forward TCP 192.168.111.222:80 to 10.0.2.15:80)~~ _(port forwarding appears to be unnecessary)_ and host-only adapter  
 ![](https://i.imgur.com/X89Tbsk.png)  
+
+Set 192.168.111.222 to be the IP address that you want the web server to listen to/appear on (since it will be the address that is forwarded to the virtualbox).
+
 Recommend setting General>Advanced>Shared Clipboard to Bidirectional
   
 Increasing CPU cores and memory is recommended 
@@ -51,6 +54,7 @@ sh conf/provisions.sh
 # Just press enter and accept defaults for:
 #Database User (default=admin): 
 #Database Password (default=pubAdmin): 
+#Everything else is straight forward...
 ```
 Allow the box to reboot and then rerun the script to finish after-boot steps:
 ```bash
