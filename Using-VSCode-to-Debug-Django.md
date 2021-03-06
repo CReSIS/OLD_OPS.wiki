@@ -68,3 +68,6 @@ In `views.py`, you must insert `debugpy.debug_this_thread()` at the top of any v
 This is because mod_wsgi spawns multiple Python threads to launch requested views. debugpy only debugs threads spawned by the main thread by default, so this call ensures that the view will be debugged regardless of its parent thread.  
   
 Now you can add breakpoints to the view by clicking in the gutter in VSCode. Restart the httpd service in the Virtual Box to ensure `views.py` is reloaded with the debugpy calls. Run the debugger (after selecting the `Python: Attach to Django` config) in VSCode by clicking the [Run icon](https://code.visualstudio.com/assets/docs/python/django-tutorial/debug-continue-arrow.png). The debugger should show that it is running but not much will happen until you exercise a view containing breakpoints by using Matlab, or by loading the web app, etc.
+
+### Troubleshooting
+If you get an error while trying to attach: "already being debugged", restart httpd with `service httpd restart`
