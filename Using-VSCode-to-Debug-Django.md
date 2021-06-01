@@ -16,7 +16,7 @@ Enter the new root password when prompted (there may be multiple prompts)
 Go to `File>Open Folder` and browse to `/var/django`
 
 Search for and install the [Microsoft Python extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python) to enable Python debugging.
-Likewise install [Microsoft's Pylance extension](https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-pylance) if better intellisense is desired. Install both of these extensions on the remote host as well using the prompts in the extensions view.
+Install this extension on the remote host as well using the prompts in the extensions view.
 
 Open the command pallete (View>Commmand Pallete) and search for and run the `Python: Select Interpreter` command. Enter or select the virtual environment interpreter created by provisions.sh at `/usr/bin/venv/bin/python`  
   
