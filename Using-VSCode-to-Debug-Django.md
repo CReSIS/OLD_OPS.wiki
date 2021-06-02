@@ -27,17 +27,6 @@ Create or open the `.vscode` folder in the open director (`/var/django/.vscode`)
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Python: Launch Django",
-            "type": "python",
-            "request": "launch",
-            "program": "${workspaceFolder}/ops/ops/wsgi.py",
-            "args": [
-                "runserver"
-            ],
-            "django": true,
-            "justMyCode": false
-        },
-        {
             // settings.DEBUG must be true for this to work
             "name": "Python: Attach to Django",
             "type": "python",
@@ -52,6 +41,28 @@ Create or open the `.vscode` folder in the open director (`/var/django/.vscode`)
             "host": "10.0.2.15",
             "django": true,
             "justMyCode": true,  // set false if you want to be able to step into Django code
+        },
+        {
+            "name": "Python: Launch Django",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/ops/ops/wsgi.py",
+            "args": [
+                "runserver"
+            ],
+            "django": true,
+            "justMyCode": false
+        },
+        { 
+             "name": "Python: Run Test Suite", 
+             "type": "python", 
+             "request": "launch", 
+             "program": "${workspaceFolder}/ops/manage.py", 
+              "args": [ 
+                   "test", "ops/opsTests/" 
+              ], 
+              "django": true,
+              "justMyCode": false
         }
     ]
 }
