@@ -46,8 +46,8 @@ Right click on desktop and choose "Open terminal". In the terminal in the box:
 ```bash
 sudo -i
 yum install -y git
-git clone https://github.com/cresis/ops.git /vagrant
-cd /vagrant
+git clone https://github.com/cresis/ops.git /opt/ops
+cd /opt/ops
 git checkout reece/centos7
 sh conf/provisions.sh
 # Answer no to bulkload and yes to sample dataset
@@ -59,7 +59,7 @@ sh conf/provisions.sh
 Allow the box to reboot and then rerun the script to finish after-boot steps:
 ```bash
 sudo -i
-cd /vagrant
+cd /opt/ops
 sh conf/provisions.sh
 ```
 Add Vbox's internal 192... IPv4 to settings.py ALLOWED_HOSTS  
