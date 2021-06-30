@@ -66,3 +66,5 @@ Add Vbox's internal 192... IPv4 to settings.py ALLOWED_HOSTS
 Add host-only adapter's IP (visible from host computer) to authip.py's AUTHORIZED_IPS  
 OPS is then accessible from outside the box at the VBox's internal 192... IPv4 address  
 From within the box, it should be accessible at 10.0.2.15
+
+Root password is `pubMaster`
