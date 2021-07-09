@@ -19,6 +19,8 @@ This page contains basic information about the Database.
 
 **[Database IP Authorization](https://github.com/CReSIS/OPS/wiki/Database-Basics#database-ip-authorization)**
 
+**[Moving the database to a new drive](https://github.com/CReSIS/OPS/wiki/Database-Basics#Moving-the-database-to-a-new-drive)**
+
 ***
 
 ## ER Diagram
