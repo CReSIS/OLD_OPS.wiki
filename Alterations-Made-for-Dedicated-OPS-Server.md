@@ -1,5 +1,3 @@
-# Alterations Made for Dedicated OPS Server
-
 ### postgresql.conf
 _The [postgresql.conf](https://www.postgresql.org/docs/13/config-setting.html#CONFIG-SETTING-CONFIGURATION-FILE) file specifies config options for the postgres database (such as allocated memory). It lives in the data dir at `/db/pgsql/12/postgresql.conf` and is found automatically by postgres. The version of this file used in virtual boxes is present in this repo under [`conf/configs/postgresql.conf`](https://github.com/CReSIS/OPS/blob/reece/centos7/conf/configs/postgresql.conf). That file is used to overwrite the default in the data dir during provisioning._
 
