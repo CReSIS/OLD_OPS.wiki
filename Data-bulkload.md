@@ -12,9 +12,9 @@ This page describes how to bulkload data into a database. The most common usage 
 
 ```bash
 sudo -i
-mv /home/ops/Downloads/*.tar.gz /vagrant/data/postgresql/` 
+mv /home/ops/Downloads/*.tar.gz /opt/ops/data/postgresql/` 
 ```
 
 * If you have not run provisions.sh yet, you can choose to import this data when you run provisions.sh.
 
-* If you have already run provisions.sh, you can import this data using `sh /vagrant/conf/bulkload.sh`. Make sure that the datapack input folder, `/vagrant/data/postgresql/` contains only the datapacks you want to import since the script imports everything in the folder.
+* If you have already run provisions.sh, you can import this data using `sh /opt/ops/conf/bulkload.sh`. Make sure that the datapack input folder, `/opt/ops/data/postgresql/` contains only the datapacks you want to import since the script imports everything in the folder.
