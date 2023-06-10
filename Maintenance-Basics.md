@@ -15,18 +15,19 @@ When the VM is rebooted, you may need to [stop](#stop-ops-services) and then [st
 
 ```bash
 sudo -i
-service httpd stop
-service tomcat6 stop
-service postgresql-9.3 stop
+systemctl stop httpd
+systemctl stop tomcat
+systemctl stop postgresql-12
 ```
 
 # Start OPS services:
 
 ```bash
 sudo -i
-service postgresql-9.3 start
-service tomcat6 start
-service httpd start
+systemctl start postgresql-12
+systemctl start tomcat
+systemctl start httpd
+
 ```
 
 # Check OPS services
